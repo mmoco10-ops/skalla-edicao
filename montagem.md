@@ -15,6 +15,7 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - Transcrição: WhisperX local (grátis), em português, na CPU, com tempo por palavra. Sites autorizados no ambiente: huggingface.co, cdn-lfs.hf.co, cas-bridge.xethub.hf.co, download.pytorch.org (PyTorch para CPU). Passar lista de termos: Skalla, WhatsApp, Mariana, Pedro. Depois de transcrever, procurar trechos com som e sem palavras e retranscrevê-los.
 - Processamento: tudo na CPU (sem GPU) · final libx264
 - Notas faladas: não se usam. O Pedro entrega o vídeo já pré-cortado (erros fora), com os takes seguidos (take 1, 2, 3…) sem sinal falado; o fim de um take e o início do próximo percebem-se pela pausa. Os cortes são ajuste fino nessas passagens.
+- Cortes: ritmo natural no horizontal (pausa curta entre frases, como numa conversa); no vertical um pouco mais apertado. Cortar "ééé" e respirações fortes nas passagens; na dúvida não corta e avisa.
 - Roteiro: existe (doc "Script do vídeo Skalla — página Conhecer"); serve para reconhecer as cenas e a grafia, nunca para mudar o que foi dito.
 - Animação: <…>
 - Câmera: <…>
@@ -32,4 +33,4 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 6: ritmo dos cortes.
+Decisão 7: animações.
