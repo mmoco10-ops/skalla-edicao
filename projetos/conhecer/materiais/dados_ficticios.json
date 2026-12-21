@@ -1,0 +1,39 @@
+{
+ "igreja": "Igreja Exemplo",
+ "nota": "Tudo inventado. Nunca dados reais nem telefones.",
+ "voluntarios": [
+  "Ana Costa",
+  "Bruno Lima",
+  "Carla Dias",
+  "Daniel Reis",
+  "Eva Martins",
+  "Filipe Sousa",
+  "Joana Pires",
+  "Rui Matos"
+ ],
+ "equipas": [
+  "Louvor",
+  "Receção",
+  "Crianças",
+  "Multimédia"
+ ],
+ "culto": "Domingo, 14 · 10h00",
+ "mensagens_grupo": [
+  "Quem pode domingo?",
+  "Eu posso de manhã",
+  "Alguém troca comigo?",
+  "Já não posso ir domingo",
+  "Falta alguém na receção",
+  "Quem fica com as crianças?"
+ ],
+ "whatsapp": {
+  "linhas": [
+   "Olá Bruno! Foste escalado no ministério *Louvor*:",
+   "Dom, 14 dez · 10:00",
+   "Culto de domingo — Guitarra",
+   "Se não puderes, fala com o teu líder."
+  ],
+  "origem": "mesmo formato da mensagem real da app (messages/pt-PT.json), sem emojis"
+ },
+ "avisados": "14 voluntários avisados"
+}
