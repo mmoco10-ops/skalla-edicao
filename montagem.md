@@ -1,6 +1,6 @@
 # Montagem do fluxo de edição
 
-Fase atual: 3 · Atualizado em 21/12/2026
+Fase atual: 4 · Atualizado em 21/12/2026
 
 ## Ambiente
 - Sistema: Linux (sessão na nuvem, temporária) · Python 3.13 · FFmpeg 6.1 · Node.js 22 · Git 2.43
@@ -25,7 +25,7 @@ Fase atual: 3 · Atualizado em 21/12/2026
 - Nomes: prefixo `edit-` (ex.: /edit-cortes); skill mestra /editar
 
 ## Perfil
-- skalla: cores da marca (fundo #0b0a10, roxo #8b5cf6, lilás #c4b5fd, verde WhatsApp #25d366), letra Outfit. Faltam referências.
+- skalla (`perfis/skalla/`): identidade, motion, câmara, cortes e som escritos a partir da entrevista, sem referências. Completar com referências e com o caderno de aprendizados.
 
 ## Fluxo aprovado
 (ainda não)
@@ -34,4 +34,4 @@ Fase atual: 3 · Atualizado em 21/12/2026
 - [ ] regras comuns
 
 ## Próximo passo
-Fase 3: referências e perfil.
+Fase 4: aprovar o plano do fluxo.
