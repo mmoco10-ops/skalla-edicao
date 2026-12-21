@@ -77,7 +77,7 @@ FB, AB = SW * SH * 3, SW * SH
 
 def compor(im, al):
     """palco (STH x STW): fundo novo + pessoa sem auréola + topo do cabelo reconstruído"""
-    a = np.clip((cv2.erode(al, np.ones((3, 3), np.uint8))[..., None] - 0.05) / 0.95, 0, 1)   # aperta ~1-2 px a borda (tira a risca clara)
+    a = np.clip((cv2.erode(al, np.ones((5, 5), np.uint8))[..., None] - 0.08) / 0.92, 0, 1)   # aperta ~1-2 px a borda (tira a risca clara)
     A = np.maximum(a, MESA)
     im = np.clip((im - 0.5) * 1.04 + 0.49, 0, 1)                # um pouco mais de contraste na pessoa
     out = im + (1 - A) * DIF                                    # tira a cor da parede das bordas
@@ -87,16 +87,6 @@ def compor(im, al):
     out[..., 1:2] = np.minimum(out[..., 1:2], np.maximum(out[..., 0:1], out[..., 2:3]) + .03)   # verde da parede (óculos, cabelo)
     out = np.where(A > .01, out, BGsrc)
     ST = BGS.copy(); ST[PADY:, PADX:PADX + SW] = np.clip(out, 0, 1)
-    # cabelo cortado pelo topo da gravação: em vez de um corte a direito, a ponta do cabelo esbate-se em cúpula
-    r0 = (al[:4, :, 0].max(0) > .3).astype(np.uint8)[None, :]
-    r0 = cv2.morphologyEx(r0, cv2.MORPH_CLOSE, np.ones((1, 41), np.uint8))[0].astype(np.int8); d = np.diff(np.concatenate([[0], r0, [0]]))
-    for xa, xb in zip(np.where(d == 1)[0], np.where(d == -1)[0]):
-        w = xb - xa
-        if w < 4: continue
-        R = 26; xa2, xb2 = max(0, xa - 30), min(SW, xb + 30); cxr = (xa + xb) / 2
-        rr = np.arange(R, dtype=np.float32)[:, None]; u = np.clip(np.abs(np.arange(xa2, xb2, dtype=np.float32)[None, :] - cxr) / (w / 2 + 30), 0, 1)
-        f = np.clip((rr - 3 - 16 * u ** 2) / 10, 0, 1)[..., None]
-        reg = ST[PADY:PADY + R, PADX + xa2:PADX + xb2]; reg[:] = reg * f + BGS[PADY:PADY + R, PADX + xa2:PADX + xb2] * (1 - f)
     return ST
 
 # ---------- câmara ----------
@@ -112,7 +102,8 @@ def camara(t):
     if p["trans"] == "desliza" and i > 0 and t < p["ini"] + DESL:
         q = cam[i - 1]
         if not (K == "v" and "aberto" in (p["tipo"], q["tipo"])):
-            u = np.array([q["x0"], q["y0"], q["cw"], q["ch"], q.get("anim_dx", 0)], np.float64); v = u + (v - u) * ease((t - p["ini"]) / DESL)
+            u = np.array([q["x0"], q["y0"], q["cw"], q["ch"], q.get("anim_dx", 0)], np.float64); y0max = max(u[1], v[1]); v = u + (v - u) * ease((t - p["ini"]) / DESL)
+            if y0max >= 0: v[1] = max(v[1], 0.0)      # na passagem nunca se mostra acima do topo da gravação
     return v, p["tipo"]
 
 # ---------- legendas ----------

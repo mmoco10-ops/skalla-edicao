@@ -44,8 +44,7 @@ def topo(quem, a, b, e):
     v = []
     for t in np.arange(a, b + 1e-3, 0.25):
         i = min(int(origem(t, e) / TOP["dt"]), len(TOP[quem]) - 1); v.append(TOP[quem][i])
-    m = min(v) if v else 0
-    return m - CAP if m <= 3 else m
+    return min(v) if v else 0
 def face(n, a, b, e):
     r = ro[n]; o0, o1 = origem(a, e), origem(b, e); i0, i1 = int(o0 / r["dt"]), max(int(o0 / r["dt"]) + 1, int(o1 / r["dt"]))
     return float(np.median(r["cx"][i0:i1]))
@@ -126,8 +125,9 @@ def construir(K):
             ch = 1000 if i % 2 == 0 else 900; cw = ch * 9 / 16
             cx = face(q, a, b, e); quem_vis = (q,)
             folga = 80 * ch / 1920               # 80 px no ecrã
-        topo_ef = min(topo(p, a, b, e) for p in quem_vis)
-        y0 = max(-PADY + 2, min(topo_ef - folga, SH - ch))
+        topos = [topo(p, a, b, e) for p in quem_vis]
+        if min(topos) <= 3: y0 = 0.0       # o cabelo toca no topo da gravação: o quadro fica no topo original (nunca se inventa cabelo)
+        else: y0 = max(-PADY + 2, min(min(topos) - folga, SH - ch))
         x0 = min(max(cx - cw / 2, -PADX + 2), SW + PADX - 2 - cw)
         s.update({"x0": round(x0, 1), "y0": round(y0, 1), "cw": round(cw, 1), "ch": round(ch, 1)})
         # grande plano: a coluna da animação (765..1115 no ecrã) vai para o lado livre, longe da cara
