@@ -17,7 +17,7 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - Notas faladas: não se usam. O Pedro entrega o vídeo já pré-cortado (erros fora), com os takes seguidos (take 1, 2, 3…) sem sinal falado; o fim de um take e o início do próximo percebem-se pela pausa. Os cortes são ajuste fino nessas passagens.
 - Cortes: ritmo natural no horizontal (pausa curta entre frases, como numa conversa); no vertical um pouco mais apertado. Cortar "ééé" e respirações fortes nas passagens; na dúvida não corta e avisa.
 - Roteiro: existe (doc "Script do vídeo Skalla — página Conhecer"); serve para reconhecer as cenas e a grafia, nunca para mudar o que foi dito.
-- Animação: <…>
+- Animação: sim, densidade ALTA para começar (o Pedro quer experimentar; se não gostar, passa à versão simples: ecrã da app, 3–4 frases-chave e final com logótipo). Mais no gancho (início), contínua no corpo. Ferramenta: HyperFrames (HTML/CSS/GSAP → vídeo com transparência, por npx). Tipos: tela cheia (ecrã da app com moldura de telemóvel, final com logótipo) e sobreposição (frases-chave, ícones, setas sobre vocês). Cores e letra do perfil skalla.
 - Câmera: <…>
 - Som: <…>
 - Revisões: <…>
@@ -33,4 +33,4 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 7: animações.
+Decisão 8: câmara (zooms e recorte vertical).
