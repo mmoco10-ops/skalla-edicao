@@ -12,7 +12,7 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - Revisão: vídeo pronto (o Claude renderiza e entrega no Google Drive; o Pedro revê e pede ajustes pelo chat)
 - Tipo e formato: apresentadores (Pedro e Mariana) à mesa a falar para a câmara + imagens do ecrã da app; ~75 s. Duas saídas: horizontal 16:9 (site /conhecer) e vertical 9:16 (Reels/Stories), recortada da mesma gravação (gravar com margem dos lados). Vertical: respeitar a área segura (nada essencial nas bordas, nos botões laterais nem na barra de baixo). Câmara e fps: ver no primeiro vídeo.
 - Pastas: vídeos no Google Drive, uma pasta por vídeo (ex.: `Skalla Vídeos/Conhecer`), todos os ficheiros na raiz; o Claude só cria `_CLAUDE/` lá dentro e nunca mexe nos originais. Ferramentas (skills, scripts, perfil, este caderno): repositório GitHub `mmoco10-ops/skalla-edicao` (público: nada privado aqui; vídeos nunca no repositório).
-- Transcrição: <…>
+- Transcrição: WhisperX local (grátis), em português, na CPU, com tempo por palavra. Sites autorizados no ambiente: huggingface.co, cdn-lfs.hf.co, cas-bridge.xethub.hf.co, download.pytorch.org (PyTorch para CPU). Passar lista de termos: Skalla, WhatsApp, Mariana, Pedro. Depois de transcrever, procurar trechos com som e sem palavras e retranscrevê-los.
 - Processamento: tudo na CPU (sem GPU) · final libx264
 - Notas faladas: <…>
 - Animação: <…>
@@ -31,4 +31,4 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 4: transcrição.
+Decisão 5: notas faladas na gravação.
