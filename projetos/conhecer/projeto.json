@@ -11,13 +11,20 @@
     "camara": "concluido",
     "som": "concluido",
     "legendas": "concluido",
-    "entregar": "em_andamento"
+    "entregar": "aguardando_pedro"
   },
-  "pendencias": [],
+  "pendencias": [
+    {
+      "id": "p01",
+      "etapa": "legendas",
+      "texto": "1:00 do vertical: legenda 'do seu telemóvel' por cima dos cartões (regra já corrigida; entra na v02)",
+      "resolvida": false
+    }
+  ],
   "alertas": [
     "0:58 Pedro diz as/os lembretes: a 2.ª transcrição ouviu os; confirmar na revisão final"
   ],
-  "atualizado": "2026-12-21T20:42:01",
+  "atualizado": "2026-12-21T21:22:28",
   "origem": {
     "drive": "(enviado pelo chat; ainda não está no Drive)"
   },

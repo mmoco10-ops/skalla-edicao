@@ -77,7 +77,7 @@ def imagem_legenda(l):
     th = int(FS * 1.5) + 30
     txt = Image.new("RGBA", (tw, th)); d = ImageDraw.Draw(txt); x = 20
     for i, w in enumerate(ws):
-        d.text((x, 12), w, font=F, fill=(196, 181, 253, 255) if i == l["chave"] else (255, 255, 255, 255)); x += larg[i] + ESP
+        d.text((x, 12), w, font=F, fill=(196, 181, 253, 255) if i == l["chave"] else (255, 255, 255, 255), stroke_width=3 if K == "h" else 4, stroke_fill=(11, 10, 16, 150)); x += larg[i] + ESP
     a = np.asarray(txt)[..., 3]
     sombra = Image.fromarray(a).filter(ImageFilter.GaussianBlur(6)); sombra = Image.fromarray(np.minimum(255, np.asarray(sombra) * 1.1).astype(np.uint8))
     sh = Image.new("RGBA", (tw, th), (0, 0, 0, 0)); sh.putalpha(sombra); sh = sh.transform(sh.size, Image.AFFINE, (1, 0, 0, 0, 1, -3))
@@ -160,6 +160,8 @@ for n in range(N):
             if os.path.exists(png):
                 o = cv2.imread(png, cv2.IMREAD_UNCHANGED)
                 if o is not None:
+                    if o.ndim == 2: o = cv2.cvtColor(o, cv2.COLOR_GRAY2BGR)
+                    if o.shape[2] == 3: o = np.dstack([o, np.full(o.shape[:2], 255, o.dtype)])  # ecrã inteiro: PNG sem alfa
                     o = o[..., [2, 1, 0, 3]].astype(np.float32) / 255; cola(fr, o, 0, 0)
     # legendas (entrada rápida em 4 fotogramas, sem fade de saída)
     for l, img in LEG:

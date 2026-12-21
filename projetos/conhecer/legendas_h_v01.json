@@ -117,17 +117,6 @@
 },
 {
 "id": "l011",
-"ini": 9.092,
-"fim": 9.333,
-"palavras": [
-"e",
-"foi"
-],
-"chave": null,
-"quem": "Pedro"
-},
-{
-"id": "l012",
 "ini": 9.333,
 "fim": 9.673,
 "palavras": [
@@ -138,7 +127,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l013",
+"id": "l012",
 "ini": 9.673,
 "fim": 10.413,
 "palavras": [
@@ -150,9 +139,9 @@
 "quem": "Pedro"
 },
 {
-"id": "l014",
+"id": "l013",
 "ini": 10.413,
-"fim": 12.393,
+"fim": 11.463,
 "palavras": [
 "o",
 "Skalla"
@@ -161,7 +150,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l015",
+"id": "l014",
 "ini": 12.393,
 "fim": 13.094,
 "palavras": [
@@ -173,7 +162,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l016",
+"id": "l015",
 "ini": 13.094,
 "fim": 13.514,
 "palavras": [
@@ -185,7 +174,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l017",
+"id": "l016",
 "ini": 13.514,
 "fim": 14.074,
 "palavras": [
@@ -195,7 +184,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l018",
+"id": "l017",
 "ini": 14.074,
 "fim": 15.074,
 "palavras": [
@@ -206,7 +195,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l019",
+"id": "l018",
 "ini": 15.074,
 "fim": 16.374,
 "palavras": [
@@ -217,9 +206,9 @@
 "quem": "Mariana"
 },
 {
-"id": "l020",
+"id": "l019",
 "ini": 16.374,
-"fim": 17.655,
+"fim": 17.585,
 "palavras": [
 "enviar",
 "mensagens"
@@ -228,7 +217,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l021",
+"id": "l020",
 "ini": 17.655,
 "fim": 18.015,
 "palavras": [
@@ -239,7 +228,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l022",
+"id": "l021",
 "ini": 18.015,
 "fim": 18.575,
 "palavras": [
@@ -251,7 +240,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l023",
+"id": "l022",
 "ini": 18.575,
 "fim": 19.635,
 "palavras": [
@@ -263,7 +252,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l024",
+"id": "l023",
 "ini": 19.635,
 "fim": 20.556,
 "palavras": [
@@ -275,18 +264,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l025",
-"ini": 20.556,
-"fim": 20.836,
-"palavras": [
-"No",
-"meio"
-],
-"chave": null,
-"quem": "Pedro"
-},
-{
-"id": "l026",
+"id": "l024",
 "ini": 20.836,
 "fim": 21.276,
 "palavras": [
@@ -297,9 +275,9 @@
 "quem": "Pedro"
 },
 {
-"id": "l027",
+"id": "l025",
 "ini": 21.276,
-"fim": 22.056,
+"fim": 21.941,
 "palavras": [
 "organização"
 ],
@@ -307,7 +285,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l028",
+"id": "l026",
 "ini": 25.843,
 "fim": 26.343,
 "palavras": [
@@ -318,7 +296,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l029",
+"id": "l027",
 "ini": 26.343,
 "fim": 27.084,
 "palavras": [
@@ -330,9 +308,9 @@
 "quem": "Pedro"
 },
 {
-"id": "l030",
+"id": "l028",
 "ini": 27.084,
-"fim": 27.824,
+"fim": 27.761,
 "palavras": [
 "criada",
 "para"
@@ -341,7 +319,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l031",
+"id": "l029",
 "ini": 33.669,
 "fim": 34.089,
 "palavras": [
@@ -350,6 +328,30 @@
 ],
 "chave": null,
 "quem": "Mariana"
+},
+{
+"id": "l030",
+"ini": 34.089,
+"fim": 34.461,
+"palavras": [
+"uma",
+"escala",
+"nunca"
+],
+"chave": 1,
+"quem": "Mariana"
+},
+{
+"id": "l031",
+"ini": 40.891,
+"fim": 41.346,
+"palavras": [
+"Com",
+"um",
+"toque"
+],
+"chave": 2,
+"quem": "Pedro"
 },
 {
 "id": "l032",
@@ -505,7 +507,7 @@
 {
 "id": "l045",
 "ini": 52.393,
-"fim": 53.654,
+"fim": 53.343,
 "palavras": [
 "diariamente"
 ],
@@ -514,18 +516,6 @@
 },
 {
 "id": "l046",
-"ini": 60.452,
-"fim": 63.755,
-"palavras": [
-"do",
-"seu",
-"telemóvel"
-],
-"chave": null,
-"quem": "Pedro"
-},
-{
-"id": "l047",
 "ini": 63.755,
 "fim": 64.535,
 "palavras": [
@@ -537,7 +527,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l048",
+"id": "l047",
 "ini": 64.535,
 "fim": 65.256,
 "palavras": [
@@ -548,7 +538,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l049",
+"id": "l048",
 "ini": 65.256,
 "fim": 66.036,
 "palavras": [
@@ -559,7 +549,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l050",
+"id": "l049",
 "ini": 66.036,
 "fim": 66.817,
 "palavras": [
@@ -570,7 +560,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l051",
+"id": "l050",
 "ini": 66.817,
 "fim": 67.398,
 "palavras": [
@@ -582,7 +572,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l052",
+"id": "l051",
 "ini": 67.398,
 "fim": 68.178,
 "palavras": [
@@ -592,7 +582,7 @@
 "quem": "Mariana"
 },
 {
-"id": "l053",
+"id": "l052",
 "ini": 68.318,
 "fim": 69.179,
 "palavras": [
@@ -604,7 +594,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l054",
+"id": "l053",
 "ini": 69.179,
 "fim": 69.78,
 "palavras": [
@@ -616,7 +606,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l055",
+"id": "l054",
 "ini": 69.78,
 "fim": 70.66,
 "palavras": [
@@ -626,7 +616,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l056",
+"id": "l055",
 "ini": 70.66,
 "fim": 71.201,
 "palavras": [
@@ -638,7 +628,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l057",
+"id": "l056",
 "ini": 71.201,
 "fim": 72.462,
 "palavras": [
@@ -650,18 +640,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l058",
-"ini": 72.462,
-"fim": 72.622,
-"palavras": [
-"e",
-"os"
-],
-"chave": null,
-"quem": "Pedro"
-},
-{
-"id": "l059",
+"id": "l057",
 "ini": 72.622,
 "fim": 73.643,
 "palavras": [
@@ -672,7 +651,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l060",
+"id": "l058",
 "ini": 73.643,
 "fim": 74.303,
 "palavras": [
@@ -684,9 +663,9 @@
 "quem": "Pedro"
 },
 {
-"id": "l061",
+"id": "l059",
 "ini": 74.303,
-"fim": 75.764,
+"fim": 75.353,
 "palavras": [
 "de",
 "confirmações"
@@ -695,9 +674,9 @@
 "quem": "Pedro"
 },
 {
-"id": "l062",
+"id": "l060",
 "ini": 78.017,
-"fim": 79.299,
+"fim": 78.901,
 "palavras": [
 "Experimente",
 "durante",
@@ -707,7 +686,19 @@
 "quem": "Pedro"
 },
 {
-"id": "l063",
+"id": "l061",
+"ini": 86.801,
+"fim": 87.152,
+"palavras": [
+"a",
+"sua",
+"igreja"
+],
+"chave": 2,
+"quem": "Mariana"
+},
+{
+"id": "l062",
 "ini": 87.192,
 "fim": 87.994,
 "palavras": [
@@ -719,7 +710,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l064",
+"id": "l063",
 "ini": 87.994,
 "fim": 88.455,
 "palavras": [
@@ -730,7 +721,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l065",
+"id": "l064",
 "ini": 88.455,
 "fim": 89.516,
 "palavras": [
@@ -742,7 +733,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l066",
+"id": "l065",
 "ini": 89.516,
 "fim": 90.117,
 "palavras": [
@@ -754,7 +745,7 @@
 "quem": "Pedro"
 },
 {
-"id": "l067",
+"id": "l066",
 "ini": 90.117,
 "fim": 90.938,
 "palavras": [
@@ -764,9 +755,9 @@
 "quem": "Pedro"
 },
 {
-"id": "l068",
+"id": "l067",
 "ini": 91.139,
-"fim": 91.93,
+"fim": 91.701,
 "palavras": [
 "Até",
 "já"

@@ -47,8 +47,12 @@ out = []
 for n, b in enumerate(blocos):
     ini, fim = b[0]["i"] - 0.05, b[-1]["f"] + 0.12
     if n + 1 < len(blocos): fim = min(fim + 0.25, blocos[n + 1][0]["i"] - 0.05)
-    meio = (ini + fim) / 2
-    if any(a - 0.1 <= meio <= z + 0.1 for a, z in esc): continue
+    fim = min(fim, b[-1]["i"] + 0.9)          # o alinhamento às vezes estica a última palavra
+    for a, z in esc:                          # nunca por cima de frase-chave ou ecrã inteiro
+        if ini < z + 0.05 and fim > a - 0.05:
+            if ini < a: fim = min(fim, a - 0.05)
+            else: ini = max(ini, z + 0.05)
+    if fim - ini < 0.3: continue
     txt = [w["p"].strip(",.!") if k == len(b) - 1 else w["p"].rstrip(",") for k, w in enumerate(b)]
     txt = [t.rstrip(",") for t in txt]
     chave = next((k for k, w in enumerate(b) if w["p"].lower().strip(".,?!") in CHAVES), None)

@@ -75,7 +75,7 @@ const ICO = {
 // ---------- frases-chave ----------
 function frase(texto, chave, tIni, tFim, wordTimes){
   const z = zona(); const box = el(`<div class="frase-fundo"></div>`); z.appendChild(box);
-  const fs = H ? 52 : 84; document.documentElement.style.setProperty("--fs", fs+"px");
+  const fs = texto.length > 24 ? (H ? 40 : 68) : (H ? 52 : 84); document.documentElement.style.setProperty("--fs", fs+"px");
   const f = el(`<div class="frase"></div>`); box.appendChild(f);
   const palavras = texto.split(" ");
   const chaves = chave.split(" ");
