@@ -1,0 +1,34 @@
+# Montagem do fluxo de edição
+
+Fase atual: 2 · Atualizado em 21/12/2026
+
+## Ambiente
+- Sistema: Linux (sessão na nuvem, temporária) · Python 3.13 · FFmpeg 6.1 · Node.js 22 · Git 2.43
+- CPU: Intel Xeon 2,3 GHz, 4 núcleos · RAM: 15 GB · GPU: nenhuma · Codificadores de hardware: nenhum utilizável (só libx264/libx265)
+- Instalado nesta montagem: nada ainda
+- A sessão na nuvem é temporária: tudo fica guardado neste repositório (skalla-edicao).
+
+## Decisões
+- Revisão: vídeo pronto (o Claude renderiza e entrega no Google Drive; o Pedro revê e pede ajustes pelo chat)
+- Tipo e formato: apresentadores (Pedro e Mariana) à mesa a falar para a câmara + imagens do ecrã da app; ~75 s. Duas saídas: horizontal 16:9 (site /conhecer) e vertical 9:16 (Reels/Stories), recortada da mesma gravação (gravar com margem dos lados). Vertical: respeitar a área segura (nada essencial nas bordas, nos botões laterais nem na barra de baixo). Câmara e fps: ver no primeiro vídeo.
+- Pastas: vídeos no Google Drive, uma pasta por vídeo (ex.: `Skalla Vídeos/Conhecer`), todos os ficheiros na raiz; o Claude só cria `_CLAUDE/` lá dentro e nunca mexe nos originais. Ferramentas (skills, scripts, perfil, este caderno): repositório GitHub `mmoco10-ops/skalla-edicao` (público: nada privado aqui; vídeos nunca no repositório).
+- Transcrição: <…>
+- Processamento: tudo na CPU (sem GPU) · final libx264
+- Notas faladas: <…>
+- Animação: <…>
+- Câmera: <…>
+- Som: <…>
+- Revisões: <…>
+- Nomes: prefixo <…>; skill mestra /<…>
+
+## Perfil
+- skalla: cores da marca (fundo #0b0a10, roxo #8b5cf6, lilás #c4b5fd, verde WhatsApp #25d366), letra Outfit. Faltam referências.
+
+## Fluxo aprovado
+(ainda não)
+
+## Skills escritas
+- [ ] regras comuns
+
+## Próximo passo
+Decisão 4: transcrição.
