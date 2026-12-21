@@ -1,0 +1,2042 @@
+{
+ "modelo": "large-v3",
+ "segundos_cpu": 97,
+ "segmentos": [
+  {
+   "inicio": 0.709,
+   "fim": 7.131,
+   "texto": "Na sua igreja, organizar escalas ainda significa enviar dezenas de mensagens, esperar respostas e resolver trocas à última da hora.",
+   "palavras": [
+    {
+     "p": "Na",
+     "i": 0.709,
+     "f": 0.809,
+     "conf": 0.688
+    },
+    {
+     "p": "sua",
+     "i": 0.829,
+     "f": 0.889,
+     "conf": 0.027
+    },
+    {
+     "p": "igreja,",
+     "i": 0.969,
+     "f": 1.269,
+     "conf": 0.659
+    },
+    {
+     "p": "organizar",
+     "i": 1.309,
+     "f": 1.709,
+     "conf": 0.871
+    },
+    {
+     "p": "escalas",
+     "i": 1.749,
+     "f": 2.169,
+     "conf": 0.869
+    },
+    {
+     "p": "ainda",
+     "i": 2.229,
+     "f": 2.469,
+     "conf": 0.981
+    },
+    {
+     "p": "significa",
+     "i": 2.53,
+     "f": 2.99,
+     "conf": 0.695
+    },
+    {
+     "p": "enviar",
+     "i": 3.03,
+     "f": 3.27,
+     "conf": 0.877
+    },
+    {
+     "p": "dezenas",
+     "i": 3.31,
+     "f": 3.69,
+     "conf": 0.862
+    },
+    {
+     "p": "de",
+     "i": 3.71,
+     "f": 3.77,
+     "conf": 0.812
+    },
+    {
+     "p": "mensagens,",
+     "i": 3.79,
+     "f": 4.37,
+     "conf": 0.727
+    },
+    {
+     "p": "esperar",
+     "i": 4.39,
+     "f": 4.69,
+     "conf": 0.651
+    },
+    {
+     "p": "respostas",
+     "i": 4.71,
+     "f": 5.33,
+     "conf": 0.846
+    },
+    {
+     "p": "e",
+     "i": 5.61,
+     "f": 5.65,
+     "conf": 0.869
+    },
+    {
+     "p": "resolver",
+     "i": 5.69,
+     "f": 6.03,
+     "conf": 0.981
+    },
+    {
+     "p": "trocas",
+     "i": 6.111,
+     "f": 6.411,
+     "conf": 0.895
+    },
+    {
+     "p": "à",
+     "i": 6.451,
+     "f": 6.511,
+     "conf": 0.574
+    },
+    {
+     "p": "última",
+     "i": 6.551,
+     "f": 6.751,
+     "conf": 0.863
+    },
+    {
+     "p": "da",
+     "i": 6.791,
+     "f": 6.831,
+     "conf": 0.498
+    },
+    {
+     "p": "hora.",
+     "i": 6.851,
+     "f": 7.131,
+     "conf": 0.737
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.2,
+    "Mariana": 0.8
+   },
+   "fala": "Mariana",
+   "id": "s001",
+   "texto_original": "Na sua igreja, organizar escalas ainda significa enviar dezenas de mensagens, esperar respostas e resolver trocas à última da hora."
+  },
+  {
+   "inicio": 7.551,
+   "fim": 12.712,
+   "texto": "Nós conhecemos muito bem essa realidade e foi por isso que nós criamos o Skalla.",
+   "palavras": [
+    {
+     "p": "Nós",
+     "i": 7.551,
+     "f": 7.691,
+     "conf": 0.999
+    },
+    {
+     "p": "conhecemos",
+     "i": 7.731,
+     "f": 8.191,
+     "conf": 0.887
+    },
+    {
+     "p": "muito",
+     "i": 8.251,
+     "f": 8.431,
+     "conf": 0.805
+    },
+    {
+     "p": "bem",
+     "i": 8.471,
+     "f": 8.591,
+     "conf": 0.959
+    },
+    {
+     "p": "essa",
+     "i": 8.631,
+     "f": 8.791,
+     "conf": 0.708
+    },
+    {
+     "p": "realidade",
+     "i": 8.851,
+     "f": 9.291,
+     "conf": 0.854
+    },
+    {
+     "p": "e",
+     "i": 9.551,
+     "f": 9.591,
+     "conf": 0.566
+    },
+    {
+     "p": "foi",
+     "i": 9.631,
+     "f": 9.732,
+     "conf": 0.837
+    },
+    {
+     "p": "por",
+     "i": 9.792,
+     "f": 9.932,
+     "conf": 0.631
+    },
+    {
+     "p": "isso",
+     "i": 9.972,
+     "f": 10.112,
+     "conf": 0.325
+    },
+    {
+     "p": "que",
+     "i": 10.132,
+     "f": 10.192,
+     "conf": 0.87
+    },
+    {
+     "p": "nós",
+     "i": 10.232,
+     "f": 10.472,
+     "conf": 0.769
+    },
+    {
+     "p": "criamos",
+     "i": 10.532,
+     "f": 10.832,
+     "conf": 0.99
+    },
+    {
+     "p": "o",
+     "i": 10.872,
+     "f": 10.912,
+     "conf": 0.438
+    },
+    {
+     "p": "Skalla.",
+     "i": 10.972,
+     "f": 12.712,
+     "conf": 0.956
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.56,
+    "Mariana": 0.44
+   },
+   "fala": "Pedro",
+   "id": "s002",
+   "fala_confirmada_por": "imagem",
+   "texto_original": "Nós conhecemos muito bem essa realidade e foi por isso que nós criamos o Skalla."
+  },
+  {
+   "inicio": 12.852,
+   "fim": 14.233,
+   "texto": "Todos os meses é a mesma coisa.",
+   "palavras": [
+    {
+     "p": "Todos",
+     "i": 12.852,
+     "f": 13.112,
+     "conf": 0.9
+    },
+    {
+     "p": "os",
+     "i": 13.132,
+     "f": 13.232,
+     "conf": 0.864
+    },
+    {
+     "p": "meses",
+     "i": 13.273,
+     "f": 13.513,
+     "conf": 0.462
+    },
+    {
+     "p": "é",
+     "i": 13.553,
+     "f": 13.613,
+     "conf": 0.959
+    },
+    {
+     "p": "a",
+     "i": 13.633,
+     "f": 13.653,
+     "conf": 0.399
+    },
+    {
+     "p": "mesma",
+     "i": 13.673,
+     "f": 13.913,
+     "conf": 0.956
+    },
+    {
+     "p": "coisa.",
+     "i": 13.973,
+     "f": 14.233,
+     "conf": 1.0
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.19,
+    "Mariana": 0.81
+   },
+   "fala": "Mariana",
+   "id": "s003",
+   "texto_original": "Todos os meses é a mesma coisa."
+  },
+  {
+   "inicio": 14.533,
+   "fim": 17.794,
+   "texto": "Criar escalas, confirmar disponibilidades, enviar mensagens.",
+   "palavras": [
+    {
+     "p": "Criar",
+     "i": 14.533,
+     "f": 14.833,
+     "conf": 0.87
+    },
+    {
+     "p": "escalas,",
+     "i": 14.853,
+     "f": 15.353,
+     "conf": 0.907
+    },
+    {
+     "p": "confirmar",
+     "i": 15.533,
+     "f": 15.873,
+     "conf": 0.858
+    },
+    {
+     "p": "disponibilidades,",
+     "i": 15.893,
+     "f": 16.593,
+     "conf": 0.7
+    },
+    {
+     "p": "enviar",
+     "i": 16.833,
+     "f": 17.074,
+     "conf": 0.83
+    },
+    {
+     "p": "mensagens.",
+     "i": 17.094,
+     "f": 17.794,
+     "conf": 0.995
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.36,
+    "Mariana": 0.64
+   },
+   "fala": "Mariana",
+   "id": "s004",
+   "texto_original": "Criar escalas, confirmar disponibilidades, enviar mensagens."
+  },
+  {
+   "inicio": 18.114,
+   "fim": 20.715,
+   "texto": "E basta uma pessoa não poder e começa tudo de novo.",
+   "palavras": [
+    {
+     "p": "E",
+     "i": 18.114,
+     "f": 18.134,
+     "conf": 0.994
+    },
+    {
+     "p": "basta",
+     "i": 18.194,
+     "f": 18.454,
+     "conf": 0.926
+    },
+    {
+     "p": "uma",
+     "i": 18.474,
+     "f": 18.554,
+     "conf": 0.834
+    },
+    {
+     "p": "pessoa",
+     "i": 18.594,
+     "f": 18.854,
+     "conf": 0.838
+    },
+    {
+     "p": "não",
+     "i": 18.894,
+     "f": 18.994,
+     "conf": 0.909
+    },
+    {
+     "p": "poder",
+     "i": 19.034,
+     "f": 19.374,
+     "conf": 0.863
+    },
+    {
+     "p": "e",
+     "i": 19.474,
+     "f": 19.514,
+     "conf": 0.983
+    },
+    {
+     "p": "começa",
+     "i": 19.574,
+     "f": 19.954,
+     "conf": 0.863
+    },
+    {
+     "p": "tudo",
+     "i": 20.094,
+     "f": 20.334,
+     "conf": 0.899
+    },
+    {
+     "p": "de",
+     "i": 20.374,
+     "f": 20.435,
+     "conf": 1.0
+    },
+    {
+     "p": "novo.",
+     "i": 20.495,
+     "f": 20.715,
+     "conf": 0.82
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.66,
+    "Mariana": 0.34
+   },
+   "fala": "Pedro",
+   "id": "s005",
+   "texto_original": "E basta uma pessoa não poder e começa tudo de novo."
+  },
+  {
+   "inicio": 21.015,
+   "fim": 25.816,
+   "texto": "No meio de muita organização, perde-se tempo para o que realmente importa, que é servir.",
+   "palavras": [
+    {
+     "p": "No",
+     "i": 21.015,
+     "f": 21.075,
+     "conf": 0.784
+    },
+    {
+     "p": "meio",
+     "i": 21.095,
+     "f": 21.255,
+     "conf": 0.897
+    },
+    {
+     "p": "de",
+     "i": 21.295,
+     "f": 21.375,
+     "conf": 0.833
+    },
+    {
+     "p": "muita",
+     "i": 21.475,
+     "f": 21.695,
+     "conf": 0.831
+    },
+    {
+     "p": "organização,",
+     "i": 21.735,
+     "f": 22.375,
+     "conf": 0.839
+    },
+    {
+     "p": "perde-se",
+     "i": 22.515,
+     "f": 22.915,
+     "conf": 0.676
+    },
+    {
+     "p": "tempo",
+     "i": 22.975,
+     "f": 23.295,
+     "conf": 0.877
+    },
+    {
+     "p": "para",
+     "i": 23.595,
+     "f": 23.695,
+     "conf": 0.993
+    },
+    {
+     "p": "o",
+     "i": 23.715,
+     "f": 23.735,
+     "conf": 0.001
+    },
+    {
+     "p": "que",
+     "i": 23.755,
+     "f": 23.855,
+     "conf": 0.788
+    },
+    {
+     "p": "realmente",
+     "i": 23.915,
+     "f": 24.296,
+     "conf": 0.914
+    },
+    {
+     "p": "importa,",
+     "i": 24.336,
+     "f": 24.816,
+     "conf": 0.828
+    },
+    {
+     "p": "que",
+     "i": 25.056,
+     "f": 25.156,
+     "conf": 0.997
+    },
+    {
+     "p": "é",
+     "i": 25.196,
+     "f": 25.216,
+     "conf": 0.0
+    },
+    {
+     "p": "servir.",
+     "i": 25.256,
+     "f": 25.816,
+     "conf": 0.928
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.63,
+    "Mariana": 0.37
+   },
+   "fala": "Pedro",
+   "id": "s006",
+   "texto_original": "No meio de muita organização, perde-se tempo para o que realmente importa, que é servir."
+  },
+  {
+   "inicio": 27.682,
+   "fim": 33.286,
+   "texto": "O Skalla é uma aplicação criada para simplificar a gestão dos voluntários e escalas da sua igreja.",
+   "palavras": [
+    {
+     "p": "O",
+     "i": 27.682,
+     "f": 27.722,
+     "conf": 0.729
+    },
+    {
+     "p": "Skalla",
+     "i": 27.762,
+     "f": 28.122,
+     "conf": 0.944
+    },
+    {
+     "p": "é",
+     "i": 28.182,
+     "f": 28.222,
+     "conf": 0.928
+    },
+    {
+     "p": "uma",
+     "i": 28.262,
+     "f": 28.322,
+     "conf": 1.0
+    },
+    {
+     "p": "aplicação",
+     "i": 28.343,
+     "f": 28.843,
+     "conf": 0.851
+    },
+    {
+     "p": "criada",
+     "i": 28.923,
+     "f": 29.303,
+     "conf": 0.831
+    },
+    {
+     "p": "para",
+     "i": 29.463,
+     "f": 29.583,
+     "conf": 0.945
+    },
+    {
+     "p": "simplificar",
+     "i": 29.663,
+     "f": 30.284,
+     "conf": 0.847
+    },
+    {
+     "p": "a",
+     "i": 30.684,
+     "f": 30.724,
+     "conf": 0.981
+    },
+    {
+     "p": "gestão",
+     "i": 30.764,
+     "f": 31.185,
+     "conf": 0.861
+    },
+    {
+     "p": "dos",
+     "i": 31.365,
+     "f": 31.445,
+     "conf": 0.521
+    },
+    {
+     "p": "voluntários",
+     "i": 31.505,
+     "f": 32.105,
+     "conf": 0.968
+    },
+    {
+     "p": "e",
+     "i": 32.205,
+     "f": 32.245,
+     "conf": 0.999
+    },
+    {
+     "p": "escalas",
+     "i": 32.285,
+     "f": 32.626,
+     "conf": 0.973
+    },
+    {
+     "p": "da",
+     "i": 32.646,
+     "f": 32.726,
+     "conf": 0.564
+    },
+    {
+     "p": "sua",
+     "i": 32.766,
+     "f": 32.886,
+     "conf": 0.999
+    },
+    {
+     "p": "igreja.",
+     "i": 32.926,
+     "f": 33.286,
+     "conf": 0.938
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.62,
+    "Mariana": 0.38
+   },
+   "fala": "Pedro",
+   "id": "s007",
+   "texto_original": "O Skalla é uma aplicação criada para simplificar a gestão dos voluntários e escalas da sua igreja."
+  },
+  {
+   "inicio": 33.646,
+   "fim": 35.207,
+   "texto": "Tudo organizado num só lugar.",
+   "palavras": [
+    {
+     "p": "Tudo",
+     "i": 33.646,
+     "f": 33.786,
+     "conf": 0.875
+    },
+    {
+     "p": "organizado",
+     "i": 33.826,
+     "f": 34.367,
+     "conf": 0.938
+    },
+    {
+     "p": "num",
+     "i": 34.607,
+     "f": 34.727,
+     "conf": 0.511
+    },
+    {
+     "p": "só",
+     "i": 34.787,
+     "f": 34.907,
+     "conf": 0.932
+    },
+    {
+     "p": "lugar.",
+     "i": 34.927,
+     "f": 35.207,
+     "conf": 0.903
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.76,
+    "Mariana": 0.24
+   },
+   "fala": "Pedro",
+   "id": "s008",
+   "texto_original": "Tudo organizado num só lugar."
+  },
+  {
+   "inicio": 35.508,
+   "fim": 37.289,
+   "texto": "E criar uma escala nunca foi tão simples.",
+   "palavras": [
+    {
+     "p": "E",
+     "i": 35.508,
+     "f": 35.548,
+     "conf": 0.884
+    },
+    {
+     "p": "criar",
+     "i": 35.588,
+     "f": 35.888,
+     "conf": 0.877
+    },
+    {
+     "p": "uma",
+     "i": 35.928,
+     "f": 36.008,
+     "conf": 0.834
+    },
+    {
+     "p": "escala",
+     "i": 36.048,
+     "f": 36.348,
+     "conf": 0.842
+    },
+    {
+     "p": "nunca",
+     "i": 36.388,
+     "f": 36.548,
+     "conf": 1.0
+    },
+    {
+     "p": "foi",
+     "i": 36.608,
+     "f": 36.728,
+     "conf": 0.859
+    },
+    {
+     "p": "tão",
+     "i": 36.768,
+     "f": 36.869,
+     "conf": 0.824
+    },
+    {
+     "p": "simples.",
+     "i": 36.949,
+     "f": 37.289,
+     "conf": 0.951
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.23,
+    "Mariana": 0.77
+   },
+   "fala": "Mariana",
+   "id": "s009",
+   "texto_original": "E criar uma escala nunca foi tão simples."
+  },
+  {
+   "inicio": 37.549,
+   "fim": 39.17,
+   "texto": "Basta dizer à inteligência artificial.",
+   "palavras": [
+    {
+     "p": "Basta",
+     "i": 37.549,
+     "f": 37.789,
+     "conf": 0.934
+    },
+    {
+     "p": "dizer",
+     "i": 37.829,
+     "f": 38.069,
+     "conf": 1.0
+    },
+    {
+     "p": "à",
+     "i": 38.109,
+     "f": 38.149,
+     "conf": 0.0
+    },
+    {
+     "p": "inteligência",
+     "i": 38.189,
+     "f": 38.65,
+     "conf": 0.914
+    },
+    {
+     "p": "artificial.",
+     "i": 38.69,
+     "f": 39.17,
+     "conf": 0.952
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.11,
+    "Mariana": 0.89
+   },
+   "fala": "Mariana",
+   "id": "s010",
+   "texto_original": "Basta dizer à inteligência artificial."
+  },
+  {
+   "inicio": 39.19,
+   "fim": 42.012,
+   "texto": "A Ana não pode dia 11 e ela gera a escala por si.",
+   "palavras": [
+    {
+     "p": "A",
+     "i": 39.19,
+     "f": 39.21,
+     "conf": 0.0
+    },
+    {
+     "p": "Ana",
+     "i": 39.57,
+     "f": 39.791,
+     "conf": 0.853
+    },
+    {
+     "p": "não",
+     "i": 39.831,
+     "f": 39.931,
+     "conf": 0.689
+    },
+    {
+     "p": "pode",
+     "i": 39.971,
+     "f": 40.151,
+     "conf": 0.708
+    },
+    {
+     "p": "dia",
+     "i": 40.191,
+     "f": 40.351,
+     "conf": 0.711
+    },
+    {
+     "p": "11",
+     "i": 40.571,
+     "f": 40.631,
+     "conf": 0.87
+    },
+    {
+     "p": "e",
+     "i": 40.911,
+     "f": 40.951,
+     "conf": 0.55
+    },
+    {
+     "p": "ela",
+     "i": 40.991,
+     "f": 41.071,
+     "conf": 0.572
+    },
+    {
+     "p": "gera",
+     "i": 41.192,
+     "f": 41.352,
+     "conf": 0.656
+    },
+    {
+     "p": "a",
+     "i": 41.372,
+     "f": 41.392,
+     "conf": 0.473
+    },
+    {
+     "p": "escala",
+     "i": 41.412,
+     "f": 41.652,
+     "conf": 0.994
+    },
+    {
+     "p": "por",
+     "i": 41.692,
+     "f": 41.792,
+     "conf": 0.778
+    },
+    {
+     "p": "si.",
+     "i": 41.892,
+     "f": 42.012,
+     "conf": 0.706
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.16,
+    "Mariana": 0.84
+   },
+   "fala": "Mariana",
+   "id": "s011",
+   "texto_original": "A Ana não pode dia 11 e ela gera a escala por si."
+  },
+  {
+   "inicio": 44.954,
+   "fim": 49.978,
+   "texto": "Com um toque, publica e cada voluntário recebe a sua escala diretamente no seu WhatsApp.",
+   "palavras": [
+    {
+     "p": "Com",
+     "i": 44.954,
+     "f": 45.074,
+     "conf": 0.847
+    },
+    {
+     "p": "um",
+     "i": 45.094,
+     "f": 45.154,
+     "conf": 0.544
+    },
+    {
+     "p": "toque,",
+     "i": 45.214,
+     "f": 45.475,
+     "conf": 0.918
+    },
+    {
+     "p": "publica",
+     "i": 45.535,
+     "f": 45.975,
+     "conf": 0.884
+    },
+    {
+     "p": "e",
+     "i": 46.255,
+     "f": 46.295,
+     "conf": 0.969
+    },
+    {
+     "p": "cada",
+     "i": 46.355,
+     "f": 46.555,
+     "conf": 0.912
+    },
+    {
+     "p": "voluntário",
+     "i": 46.615,
+     "f": 46.996,
+     "conf": 0.727
+    },
+    {
+     "p": "recebe",
+     "i": 47.056,
+     "f": 47.476,
+     "conf": 0.864
+    },
+    {
+     "p": "a",
+     "i": 47.576,
+     "f": 47.616,
+     "conf": 0.946
+    },
+    {
+     "p": "sua",
+     "i": 47.736,
+     "f": 47.936,
+     "conf": 0.924
+    },
+    {
+     "p": "escala",
+     "i": 48.056,
+     "f": 48.477,
+     "conf": 0.921
+    },
+    {
+     "p": "diretamente",
+     "i": 48.577,
+     "f": 49.137,
+     "conf": 0.935
+    },
+    {
+     "p": "no",
+     "i": 49.157,
+     "f": 49.237,
+     "conf": 0.99
+    },
+    {
+     "p": "seu",
+     "i": 49.317,
+     "f": 49.437,
+     "conf": 0.881
+    },
+    {
+     "p": "WhatsApp.",
+     "i": 49.477,
+     "f": 49.978,
+     "conf": 0.892
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.6,
+    "Mariana": 0.4
+   },
+   "fala": "Pedro",
+   "id": "s012",
+   "texto_original": "Com um toque, publica e cada voluntário recebe a sua escala diretamente no seu WhatsApp."
+  },
+  {
+   "inicio": 50.318,
+   "fim": 54.421,
+   "texto": "E atenção, os voluntários não precisam de criar conta nem instalar nenhuma aplicação.",
+   "palavras": [
+    {
+     "p": "E",
+     "i": 50.318,
+     "f": 50.378,
+     "conf": 0.668
+    },
+    {
+     "p": "atenção,",
+     "i": 50.398,
+     "f": 50.858,
+     "conf": 0.938
+    },
+    {
+     "p": "os",
+     "i": 51.179,
+     "f": 51.259,
+     "conf": 0.992
+    },
+    {
+     "p": "voluntários",
+     "i": 51.299,
+     "f": 51.739,
+     "conf": 0.88
+    },
+    {
+     "p": "não",
+     "i": 51.779,
+     "f": 51.899,
+     "conf": 0.652
+    },
+    {
+     "p": "precisam",
+     "i": 51.939,
+     "f": 52.259,
+     "conf": 0.908
+    },
+    {
+     "p": "de",
+     "i": 52.279,
+     "f": 52.319,
+     "conf": 0.968
+    },
+    {
+     "p": "criar",
+     "i": 52.359,
+     "f": 52.56,
+     "conf": 0.927
+    },
+    {
+     "p": "conta",
+     "i": 52.6,
+     "f": 52.98,
+     "conf": 0.857
+    },
+    {
+     "p": "nem",
+     "i": 53.0,
+     "f": 53.14,
+     "conf": 0.832
+    },
+    {
+     "p": "instalar",
+     "i": 53.18,
+     "f": 53.58,
+     "conf": 0.917
+    },
+    {
+     "p": "nenhuma",
+     "i": 53.6,
+     "f": 53.881,
+     "conf": 0.718
+    },
+    {
+     "p": "aplicação.",
+     "i": 53.901,
+     "f": 54.421,
+     "conf": 0.902
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.3,
+    "Mariana": 0.7
+   },
+   "fala": "Mariana",
+   "id": "s013",
+   "texto_original": "E atenção, os voluntários não precisam de criar conta nem instalar nenhuma aplicação."
+  },
+  {
+   "inicio": 54.761,
+   "fim": 57.423,
+   "texto": "Eles recebem tudo no seu WhatsApp que já usam diariamente.",
+   "palavras": [
+    {
+     "p": "Eles",
+     "i": 54.761,
+     "f": 54.881,
+     "conf": 0.842
+    },
+    {
+     "p": "recebem",
+     "i": 54.921,
+     "f": 55.241,
+     "conf": 0.957
+    },
+    {
+     "p": "tudo",
+     "i": 55.302,
+     "f": 55.442,
+     "conf": 1.0
+    },
+    {
+     "p": "no",
+     "i": 55.462,
+     "f": 55.522,
+     "conf": 0.25
+    },
+    {
+     "p": "seu",
+     "i": 55.562,
+     "f": 55.642,
+     "conf": 0.999
+    },
+    {
+     "p": "WhatsApp",
+     "i": 55.662,
+     "f": 56.082,
+     "conf": 0.63
+    },
+    {
+     "p": "que",
+     "i": 56.102,
+     "f": 56.162,
+     "conf": 0.979
+    },
+    {
+     "p": "já",
+     "i": 56.202,
+     "f": 56.302,
+     "conf": 0.874
+    },
+    {
+     "p": "usam",
+     "i": 56.342,
+     "f": 56.522,
+     "conf": 0.996
+    },
+    {
+     "p": "diariamente.",
+     "i": 56.582,
+     "f": 57.423,
+     "conf": 0.971
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.24,
+    "Mariana": 0.76
+   },
+   "fala": "Mariana",
+   "id": "s014",
+   "texto_original": "Eles recebem tudo no seu WhatsApp que já usam diariamente."
+  },
+  {
+   "inicio": 58.786,
+   "fim": 68.254,
+   "texto": "O Skalla envia as lembretes, avisa sobre conflitos na escala e também você pode conectar com o calendário do seu telemóvel.",
+   "palavras": [
+    {
+     "p": "O",
+     "i": 58.786,
+     "f": 58.826,
+     "conf": 0.952
+    },
+    {
+     "p": "Skalla",
+     "i": 58.906,
+     "f": 59.266,
+     "conf": 0.947
+    },
+    {
+     "p": "envia",
+     "i": 59.446,
+     "f": 59.727,
+     "conf": 0.823
+    },
+    {
+     "p": "as",
+     "i": 59.747,
+     "f": 59.847,
+     "conf": 0.75
+    },
+    {
+     "p": "lembretes,",
+     "i": 59.887,
+     "f": 60.407,
+     "conf": 0.963
+    },
+    {
+     "p": "avisa",
+     "i": 60.707,
+     "f": 60.968,
+     "conf": 0.91
+    },
+    {
+     "p": "sobre",
+     "i": 61.028,
+     "f": 61.248,
+     "conf": 0.982
+    },
+    {
+     "p": "conflitos",
+     "i": 61.308,
+     "f": 61.908,
+     "conf": 0.91
+    },
+    {
+     "p": "na",
+     "i": 61.948,
+     "f": 62.009,
+     "conf": 0.754
+    },
+    {
+     "p": "escala",
+     "i": 62.109,
+     "f": 62.469,
+     "conf": 0.933
+    },
+    {
+     "p": "e",
+     "i": 62.769,
+     "f": 62.809,
+     "conf": 0.729
+    },
+    {
+     "p": "também",
+     "i": 62.849,
+     "f": 63.109,
+     "conf": 0.865
+    },
+    {
+     "p": "você",
+     "i": 63.129,
+     "f": 63.35,
+     "conf": 0.917
+    },
+    {
+     "p": "pode",
+     "i": 63.39,
+     "f": 63.57,
+     "conf": 0.908
+    },
+    {
+     "p": "conectar",
+     "i": 63.63,
+     "f": 64.19,
+     "conf": 0.946
+    },
+    {
+     "p": "com",
+     "i": 64.29,
+     "f": 64.39,
+     "conf": 0.836
+    },
+    {
+     "p": "o",
+     "i": 64.431,
+     "f": 64.471,
+     "conf": 0.503
+    },
+    {
+     "p": "calendário",
+     "i": 64.511,
+     "f": 64.951,
+     "conf": 0.862
+    },
+    {
+     "p": "do",
+     "i": 64.991,
+     "f": 65.071,
+     "conf": 0.77
+    },
+    {
+     "p": "seu",
+     "i": 65.131,
+     "f": 65.251,
+     "conf": 0.842
+    },
+    {
+     "p": "telemóvel.",
+     "i": 65.291,
+     "f": 68.254,
+     "conf": 0.893
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.52,
+    "Mariana": 0.48
+   },
+   "fala": "Pedro",
+   "id": "s015",
+   "fala_confirmada_por": "imagem",
+   "texto_original": "O Skalla envia as lembretes, avisa sobre conflitos na escala e também você pode conectar com o calendário do seu telemóvel."
+  },
+  {
+   "inicio": 68.294,
+   "fim": 72.297,
+   "texto": "Seja no louvor, na recepção, nas crianças, na multimédia, em qualquer outra equipa.",
+   "palavras": [
+    {
+     "p": "Seja",
+     "i": 68.294,
+     "f": 68.494,
+     "conf": 0.815
+    },
+    {
+     "p": "no",
+     "i": 68.514,
+     "f": 68.614,
+     "conf": 0.488
+    },
+    {
+     "p": "louvor,",
+     "i": 68.654,
+     "f": 69.054,
+     "conf": 0.964
+    },
+    {
+     "p": "na",
+     "i": 69.074,
+     "f": 69.174,
+     "conf": 0.832
+    },
+    {
+     "p": "recepção,",
+     "i": 69.214,
+     "f": 69.755,
+     "conf": 0.891
+    },
+    {
+     "p": "nas",
+     "i": 69.795,
+     "f": 69.915,
+     "conf": 0.94
+    },
+    {
+     "p": "crianças,",
+     "i": 69.975,
+     "f": 70.555,
+     "conf": 0.933
+    },
+    {
+     "p": "na",
+     "i": 70.575,
+     "f": 70.636,
+     "conf": 0.849
+    },
+    {
+     "p": "multimédia,",
+     "i": 70.676,
+     "f": 71.296,
+     "conf": 0.929
+    },
+    {
+     "p": "em",
+     "i": 71.356,
+     "f": 71.416,
+     "conf": 1.0
+    },
+    {
+     "p": "qualquer",
+     "i": 71.456,
+     "f": 71.736,
+     "conf": 0.796
+    },
+    {
+     "p": "outra",
+     "i": 71.776,
+     "f": 71.917,
+     "conf": 0.835
+    },
+    {
+     "p": "equipa.",
+     "i": 71.937,
+     "f": 72.297,
+     "conf": 0.856
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.46,
+    "Mariana": 0.54
+   },
+   "fala": "Mariana",
+   "id": "s016",
+   "fala_confirmada_por": "imagem",
+   "texto_original": "Seja no louvor, na recepção, nas crianças, na multimédia, em qualquer outra equipa."
+  },
+  {
+   "inicio": 72.857,
+   "fim": 79.883,
+   "texto": "O Skalla ajuda a manter tudo organizado para que todos saibam onde serve e os responsáveis deixem de ir atrás de confirmações.",
+   "palavras": [
+    {
+     "p": "O",
+     "i": 72.857,
+     "f": 72.897,
+     "conf": 0.999
+    },
+    {
+     "p": "Skalla",
+     "i": 72.977,
+     "f": 73.338,
+     "conf": 0.933
+    },
+    {
+     "p": "ajuda",
+     "i": 73.478,
+     "f": 73.698,
+     "conf": 0.797
+    },
+    {
+     "p": "a",
+     "i": 73.718,
+     "f": 73.738,
+     "conf": 0.001
+    },
+    {
+     "p": "manter",
+     "i": 73.778,
+     "f": 73.978,
+     "conf": 0.679
+    },
+    {
+     "p": "tudo",
+     "i": 74.058,
+     "f": 74.258,
+     "conf": 0.996
+    },
+    {
+     "p": "organizado",
+     "i": 74.319,
+     "f": 74.919,
+     "conf": 0.965
+    },
+    {
+     "p": "para",
+     "i": 75.199,
+     "f": 75.339,
+     "conf": 0.944
+    },
+    {
+     "p": "que",
+     "i": 75.359,
+     "f": 75.459,
+     "conf": 0.674
+    },
+    {
+     "p": "todos",
+     "i": 75.499,
+     "f": 75.68,
+     "conf": 0.696
+    },
+    {
+     "p": "saibam",
+     "i": 75.74,
+     "f": 76.08,
+     "conf": 0.766
+    },
+    {
+     "p": "onde",
+     "i": 76.2,
+     "f": 76.34,
+     "conf": 0.698
+    },
+    {
+     "p": "serve",
+     "i": 76.44,
+     "f": 76.74,
+     "conf": 0.996
+    },
+    {
+     "p": "e",
+     "i": 77.001,
+     "f": 77.041,
+     "conf": 0.919
+    },
+    {
+     "p": "os",
+     "i": 77.061,
+     "f": 77.121,
+     "conf": 0.787
+    },
+    {
+     "p": "responsáveis",
+     "i": 77.161,
+     "f": 77.801,
+     "conf": 0.872
+    },
+    {
+     "p": "deixem",
+     "i": 77.841,
+     "f": 78.122,
+     "conf": 0.764
+    },
+    {
+     "p": "de",
+     "i": 78.182,
+     "f": 78.342,
+     "conf": 1.0
+    },
+    {
+     "p": "ir",
+     "i": 78.362,
+     "f": 78.402,
+     "conf": 0.0
+    },
+    {
+     "p": "atrás",
+     "i": 78.462,
+     "f": 78.802,
+     "conf": 0.738
+    },
+    {
+     "p": "de",
+     "i": 78.842,
+     "f": 78.902,
+     "conf": 0.778
+    },
+    {
+     "p": "confirmações.",
+     "i": 78.942,
+     "f": 79.883,
+     "conf": 0.988
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.67,
+    "Mariana": 0.33
+   },
+   "fala": "Pedro",
+   "id": "s017",
+   "texto_original": "O Skalla ajuda a manter tudo organizado para que todos saibam onde serve e os responsáveis deixem de ir atrás de confirmações."
+  },
+  {
+   "inicio": 81.692,
+   "fim": 83.675,
+   "texto": "Quer simplificar a gestão de voluntários da sua igreja?",
+   "palavras": [
+    {
+     "p": "Quer",
+     "i": 81.692,
+     "f": 81.832,
+     "conf": 0.881
+    },
+    {
+     "p": "simplificar",
+     "i": 81.872,
+     "f": 82.393,
+     "conf": 0.885
+    },
+    {
+     "p": "a",
+     "i": 82.413,
+     "f": 82.473,
+     "conf": 0.501
+    },
+    {
+     "p": "gestão",
+     "i": 82.493,
+     "f": 82.654,
+     "conf": 0.694
+    },
+    {
+     "p": "de",
+     "i": 82.674,
+     "f": 82.714,
+     "conf": 0.002
+    },
+    {
+     "p": "voluntários",
+     "i": 82.734,
+     "f": 83.094,
+     "conf": 0.673
+    },
+    {
+     "p": "da",
+     "i": 83.114,
+     "f": 83.175,
+     "conf": 0.364
+    },
+    {
+     "p": "sua",
+     "i": 83.195,
+     "f": 83.295,
+     "conf": 0.51
+    },
+    {
+     "p": "igreja?",
+     "i": 83.315,
+     "f": 83.675,
+     "conf": 0.906
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.3,
+    "Mariana": 0.7
+   },
+   "fala": "Mariana",
+   "id": "s018",
+   "texto_original": "Quer simplificar a gestão de voluntários da sua igreja?"
+  },
+  {
+   "inicio": 83.916,
+   "fim": 88.704,
+   "texto": "Experimente durante 30 dias gratuitamente o Skalla sem a necessidade de colocar o seu cartão.",
+   "palavras": [
+    {
+     "p": "Experimente",
+     "i": 83.916,
+     "f": 84.397,
+     "conf": 0.962
+    },
+    {
+     "p": "durante",
+     "i": 84.457,
+     "f": 84.737,
+     "conf": 0.895
+    },
+    {
+     "p": "30",
+     "i": 84.857,
+     "f": 85.118,
+     "conf": 0.62
+    },
+    {
+     "p": "dias",
+     "i": 85.198,
+     "f": 85.398,
+     "conf": 0.872
+    },
+    {
+     "p": "gratuitamente",
+     "i": 85.478,
+     "f": 86.16,
+     "conf": 0.834
+    },
+    {
+     "p": "o",
+     "i": 86.18,
+     "f": 86.2,
+     "conf": 0.989
+    },
+    {
+     "p": "Skalla",
+     "i": 86.28,
+     "f": 86.6,
+     "conf": 0.932
+    },
+    {
+     "p": "sem",
+     "i": 86.881,
+     "f": 87.021,
+     "conf": 0.916
+    },
+    {
+     "p": "a",
+     "i": 87.061,
+     "f": 87.081,
+     "conf": 1.0
+    },
+    {
+     "p": "necessidade",
+     "i": 87.101,
+     "f": 87.722,
+     "conf": 0.948
+    },
+    {
+     "p": "de",
+     "i": 87.742,
+     "f": 87.782,
+     "conf": 0.96
+    },
+    {
+     "p": "colocar",
+     "i": 87.822,
+     "f": 88.143,
+     "conf": 0.933
+    },
+    {
+     "p": "o",
+     "i": 88.163,
+     "f": 88.203,
+     "conf": 0.499
+    },
+    {
+     "p": "seu",
+     "i": 88.243,
+     "f": 88.343,
+     "conf": 0.945
+    },
+    {
+     "p": "cartão.",
+     "i": 88.363,
+     "f": 88.704,
+     "conf": 0.923
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.58,
+    "Mariana": 0.42
+   },
+   "fala": "Pedro",
+   "id": "s019",
+   "texto_original": "Experimente durante 30 dias gratuitamente o Skalla sem a necessidade de colocar o seu cartão."
+  },
+  {
+   "inicio": 89.025,
+   "fim": 90.427,
+   "texto": "E não precisa de começar sozinho.",
+   "palavras": [
+    {
+     "p": "E",
+     "i": 89.025,
+     "f": 89.065,
+     "conf": 0.605
+    },
+    {
+     "p": "não",
+     "i": 89.085,
+     "f": 89.165,
+     "conf": 0.833
+    },
+    {
+     "p": "precisa",
+     "i": 89.185,
+     "f": 89.425,
+     "conf": 0.863
+    },
+    {
+     "p": "de",
+     "i": 89.445,
+     "f": 89.485,
+     "conf": 1.0
+    },
+    {
+     "p": "começar",
+     "i": 89.525,
+     "f": 89.826,
+     "conf": 0.928
+    },
+    {
+     "p": "sozinho.",
+     "i": 89.886,
+     "f": 90.427,
+     "conf": 0.575
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.28,
+    "Mariana": 0.72
+   },
+   "fala": "Mariana",
+   "id": "s020",
+   "texto_original": "E não precisa de começar sozinho."
+  },
+  {
+   "inicio": 90.447,
+   "fim": 92.631,
+   "texto": "Nós estamos aqui para o ajudar a configurar a sua igreja.",
+   "palavras": [
+    {
+     "p": "Nós",
+     "i": 90.447,
+     "f": 90.567,
+     "conf": 0.921
+    },
+    {
+     "p": "estamos",
+     "i": 90.607,
+     "f": 90.888,
+     "conf": 0.9
+    },
+    {
+     "p": "aqui",
+     "i": 90.928,
+     "f": 91.088,
+     "conf": 0.79
+    },
+    {
+     "p": "para",
+     "i": 91.128,
+     "f": 91.228,
+     "conf": 0.878
+    },
+    {
+     "p": "o",
+     "i": 91.328,
+     "f": 91.348,
+     "conf": 0.128
+    },
+    {
+     "p": "ajudar",
+     "i": 91.369,
+     "f": 91.569,
+     "conf": 0.972
+    },
+    {
+     "p": "a",
+     "i": 91.589,
+     "f": 91.629,
+     "conf": 0.488
+    },
+    {
+     "p": "configurar",
+     "i": 91.649,
+     "f": 92.03,
+     "conf": 0.95
+    },
+    {
+     "p": "a",
+     "i": 92.07,
+     "f": 92.09,
+     "conf": 0.027
+    },
+    {
+     "p": "sua",
+     "i": 92.15,
+     "f": 92.23,
+     "conf": 0.342
+    },
+    {
+     "p": "igreja.",
+     "i": 92.25,
+     "f": 92.631,
+     "conf": 0.934
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.26,
+    "Mariana": 0.74
+   },
+   "fala": "Mariana",
+   "id": "s021",
+   "texto_original": "Nós estamos aqui para o ajudar a configurar a sua igreja."
+  },
+  {
+   "inicio": 93.091,
+   "fim": 96.417,
+   "texto": "Clique no botão e descubra uma forma simples de ajudar quem serve.",
+   "palavras": [
+    {
+     "p": "Clique",
+     "i": 93.091,
+     "f": 93.292,
+     "conf": 0.398
+    },
+    {
+     "p": "no",
+     "i": 93.312,
+     "f": 93.392,
+     "conf": 0.79
+    },
+    {
+     "p": "botão",
+     "i": 93.432,
+     "f": 93.753,
+     "conf": 0.85
+    },
+    {
+     "p": "e",
+     "i": 93.893,
+     "f": 93.933,
+     "conf": 0.969
+    },
+    {
+     "p": "descubra",
+     "i": 93.953,
+     "f": 94.334,
+     "conf": 0.941
+    },
+    {
+     "p": "uma",
+     "i": 94.354,
+     "f": 94.414,
+     "conf": 0.037
+    },
+    {
+     "p": "forma",
+     "i": 94.454,
+     "f": 94.734,
+     "conf": 0.953
+    },
+    {
+     "p": "simples",
+     "i": 94.895,
+     "f": 95.315,
+     "conf": 0.86
+    },
+    {
+     "p": "de",
+     "i": 95.415,
+     "f": 95.496,
+     "conf": 0.938
+    },
+    {
+     "p": "ajudar",
+     "i": 95.516,
+     "f": 95.756,
+     "conf": 0.453
+    },
+    {
+     "p": "quem",
+     "i": 95.796,
+     "f": 95.936,
+     "conf": 0.524
+    },
+    {
+     "p": "serve.",
+     "i": 96.016,
+     "f": 96.417,
+     "conf": 0.848
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.53,
+    "Mariana": 0.47
+   },
+   "fala": "Pedro",
+   "id": "s022",
+   "fala_confirmada_por": "imagem",
+   "texto_original": "Clique no botão e descubra uma forma simples de ajudar quem serve."
+  },
+  {
+   "inicio": 97.038,
+   "fim": 97.659,
+   "texto": "Até já!",
+   "palavras": [
+    {
+     "p": "Até",
+     "i": 97.038,
+     "f": 97.279,
+     "conf": 0.865
+    },
+    {
+     "p": "já!",
+     "i": 97.399,
+     "f": 97.659,
+     "conf": 0.683
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.5,
+    "Mariana": 0.5
+   },
+   "fala": "ambos",
+   "id": "s023",
+   "fala_confirmada_por": "imagem",
+   "texto_original": "Até já!"
+  },
+  {
+   "inicio": 99.162,
+   "fim": 99.863,
+   "texto": "Boa!",
+   "palavras": [
+    {
+     "p": "Boa!",
+     "i": 99.162,
+     "f": 99.863,
+     "conf": 0.987
+    }
+   ],
+   "movimento": {
+    "Pedro": 0.46,
+    "Mariana": 0.54
+   },
+   "fala": "Pedro",
+   "id": "s024",
+   "fala_confirmada_por": "imagem",
+   "texto_original": "Boa!"
+  }
+ ],
+ "pausas": [
+  {
+   "inicio": 7.13,
+   "fim": 7.55,
+   "dur": 0.42
+  },
+  {
+   "inicio": 25.82,
+   "fim": 27.68,
+   "dur": 1.87
+  },
+  {
+   "inicio": 30.28,
+   "fim": 30.68,
+   "dur": 0.4
+  },
+  {
+   "inicio": 33.29,
+   "fim": 33.65,
+   "dur": 0.36
+  },
+  {
+   "inicio": 39.21,
+   "fim": 39.57,
+   "dur": 0.36
+  },
+  {
+   "inicio": 42.01,
+   "fim": 44.95,
+   "dur": 2.94
+  },
+  {
+   "inicio": 57.42,
+   "fim": 58.79,
+   "dur": 1.36
+  },
+  {
+   "inicio": 72.3,
+   "fim": 72.86,
+   "dur": 0.56
+  },
+  {
+   "inicio": 79.88,
+   "fim": 81.69,
+   "dur": 1.81
+  },
+  {
+   "inicio": 92.63,
+   "fim": 93.09,
+   "dur": 0.46
+  },
+  {
+   "inicio": 96.42,
+   "fim": 97.04,
+   "dur": 0.62
+  },
+  {
+   "inicio": 97.66,
+   "fim": 99.16,
+   "dur": 1.5
+  }
+ ]
+}
