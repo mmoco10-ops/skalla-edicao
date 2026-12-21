@@ -5,7 +5,7 @@
     "iniciar": "concluido",
     "preparar": "concluido",
     "cortes": "concluido",
-    "animacoes_plano": "pendente",
+    "animacoes_plano": "concluido",
     "materiais": "pendente",
     "animacoes": "pendente",
     "camara": "pendente",
@@ -17,7 +17,7 @@
   "alertas": [
     "0:58 Pedro diz as/os lembretes: a 2.ª transcrição ouviu os; confirmar na revisão final"
   ],
-  "atualizado": "2026-12-21T20:14:21",
+  "atualizado": "2026-12-21T20:15:33",
   "origem": {
     "drive": "(enviado pelo chat; ainda não está no Drive)"
   },
@@ -89,5 +89,9 @@
     "duracao_v": 91.19,
     "verificacao": "rascunhos re-transcritos: nenhuma palavra perdida (só variações de grafia)",
     "cortado": "pausas longas entre takes; Boa! final"
+  },
+  "animacoes_plano": {
+    "ficheiro": "_CLAUDE/animacoes_plano_v01.json",
+    "total": 19
   }
 }
