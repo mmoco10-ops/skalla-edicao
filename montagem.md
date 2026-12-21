@@ -20,6 +20,7 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - Animação: sim, densidade ALTA para começar (o Pedro quer experimentar; se não gostar, passa à versão simples: ecrã da app, 3–4 frases-chave e final com logótipo). Mais no gancho (início), contínua no corpo. Ferramenta: HyperFrames (HTML/CSS/GSAP → vídeo com transparência, por npx). Tipos: tela cheia (ecrã da app com moldura de telemóvel, final com logótipo) e sobreposição (frases-chave, ícones, setas sobre vocês). Cores e letra do perfil skalla.
 - Câmara: feita depois das animações e casada com elas. Horizontal: zoom leve (~10%) alternando nos cortes; zoom de ênfase limitado para os dois ficarem sempre no quadro (aproximar só de quem fala se o Pedro pedir). Vertical 9:16: seguir quem fala (deteção de caras, ex.: YuNet do OpenCV), um de cada vez com a cara grande; quando falam os dois juntos, abrir para os dois.
 - Som: só voz + efeitos sonoros, SEM música de fundo. Efeitos discretos por baixo da voz, alinhados às animações (whoosh na entrada do ecrã da app, pop nas frases escritas, notificação no WhatsApp, impacto no logótipo). Fonte: Artlist do Pedro (search_sfx); mostrar e pedir "sim" antes de descarregar. Voz: nivelar e limpar ruído leve.
+- Legendas: sim, nos dois formatos (horizontal e vertical). Até 3 palavras, uma linha, logo abaixo do queixo de quem fala; Outfit grossa, branca, sombra leve; palavra-chave a roxo #8b5cf6; entrada rápida, sem fade de saída. Não duplicar: quando uma frase-chave animada está no ecrã, a legenda dessa frase não aparece. Vertical: dentro da área segura.
 - Revisões: <…>
 - Nomes: prefixo <…>; skill mestra /<…>
 
@@ -33,4 +34,4 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 10: legendas.
+Decisão 11: revisões e aprovação.
