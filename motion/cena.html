@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Outfit;src:url("fonts/Outfit.ttf");font-weight:100 900}
+:root{--bg:#0b0a10;--s1:#15131d;--s2:#1d1a28;--bd:#2a2638;--tx:#f4f2fa;--tx2:#a19bb5;--roxo:#8b5cf6;--roxo2:#c4b5fd;--wa:#25d366;--verm:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;overflow:hidden;font-family:Outfit,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
+#palco{position:absolute;left:0;top:0;overflow:hidden}
+.zona{position:absolute;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:var(--gap)}
+.card{background:rgba(21,19,29,.94);border:1.5px solid var(--bd);border-radius:calc(22px*var(--k));box-shadow:0 calc(18px*var(--k)) calc(50px*var(--k)) rgba(0,0,0,.45),0 0 calc(40px*var(--k)) rgba(139,92,246,.18);padding:calc(18px*var(--k)) calc(22px*var(--k))}
+.bolha{background:rgba(29,26,40,.96);border:1.5px solid var(--bd);border-radius:calc(20px*var(--k)) calc(20px*var(--k)) calc(20px*var(--k)) calc(6px*var(--k));padding:calc(12px*var(--k)) calc(18px*var(--k));box-shadow:0 calc(10px*var(--k)) calc(30px*var(--k)) rgba(0,0,0,.4);font-size:calc(25px*var(--k));font-weight:500;line-height:1.25;align-self:flex-start;max-width:92%}
+.bolha b{display:block;font-size:calc(17px*var(--k));color:var(--roxo2);font-weight:600;margin-bottom:calc(3px*var(--k))}
+.bolha.dir{align-self:flex-end;border-radius:calc(20px*var(--k)) calc(20px*var(--k)) calc(6px*var(--k)) calc(20px*var(--k))}
+.bolha.mau{border-color:rgba(248,113,113,.7);box-shadow:0 0 calc(30px*var(--k)) rgba(248,113,113,.35)}
+.badge{position:absolute;background:var(--verm);color:#fff;font-weight:700;border-radius:999px;font-size:calc(30px*var(--k));min-width:calc(64px*var(--k));height:calc(64px*var(--k));display:flex;align-items:center;justify-content:center;padding:0 calc(16px*var(--k));box-shadow:0 0 calc(30px*var(--k)) rgba(248,113,113,.5)}
+.frase{font-weight:700;font-size:var(--fs);line-height:1.08;letter-spacing:-.02em;text-align:center;text-shadow:0 calc(4px*var(--k)) calc(24px*var(--k)) rgba(0,0,0,.55)}
+.frase .w{display:inline-block;margin:0 .12em}
+.frase .chave{color:var(--roxo);text-shadow:0 0 calc(28px*var(--k)) rgba(139,92,246,.65),0 calc(4px*var(--k)) calc(24px*var(--k)) rgba(0,0,0,.5)}
+.frase-fundo{background:rgba(11,10,16,.72);border:1.5px solid var(--bd);border-radius:calc(26px*var(--k));padding:calc(22px*var(--k)) calc(26px*var(--k));backdrop-filter:blur(6px)}
+.linha{display:flex;align-items:center;gap:calc(14px*var(--k));font-size:calc(26px*var(--k));font-weight:500;padding:calc(10px*var(--k)) 0}
+.chk{width:calc(34px*var(--k));height:calc(34px*var(--k));border-radius:calc(10px*var(--k));border:2.5px solid var(--bd);flex:none;display:flex;align-items:center;justify-content:center;position:relative}
+.chk svg{width:70%;height:70%}
+.titulo{font-size:calc(17px*var(--k));letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:calc(12px*var(--k));background:rgba(29,26,40,.96);border:1.5px solid var(--bd);border-radius:999px;padding:calc(14px*var(--k)) calc(26px*var(--k));font-size:calc(28px*var(--k));font-weight:600;box-shadow:0 calc(10px*var(--k)) calc(30px*var(--k)) rgba(0,0,0,.4)}
+.ico{width:calc(30px*var(--k));height:calc(30px*var(--k));flex:none}
+.btn{background:var(--roxo);color:#fff;font-weight:700;border-radius:calc(18px*var(--k));padding:calc(20px*var(--k)) calc(34px*var(--k));font-size:calc(30px*var(--k));text-align:center;box-shadow:0 0 calc(40px*var(--k)) rgba(139,92,246,.55)}
+.av{width:calc(42px*var(--k));height:calc(42px*var(--k));border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:calc(17px*var(--k));font-weight:700;color:#fff}
+/* ecrã inteiro */
+.ei{position:absolute;inset:0;background:var(--bg);overflow:hidden}
+.ei .glow{position:absolute;border-radius:50%;filter:blur(calc(120px*var(--k)));background:radial-gradient(circle,rgba(139,92,246,.55),rgba(139,92,246,0) 70%)}
+.app{position:absolute;background:var(--s1);border:1.5px solid var(--bd);border-radius:calc(28px*var(--k));overflow:hidden;box-shadow:0 calc(40px*var(--k)) calc(120px*var(--k)) rgba(0,0,0,.6),0 0 calc(80px*var(--k)) rgba(139,92,246,.2)}
+.row{display:flex;align-items:center;gap:calc(16px*var(--k));background:var(--s2);border:1.5px solid var(--bd);border-radius:calc(16px*var(--k));padding:calc(16px*var(--k)) calc(20px*var(--k));font-size:calc(24px*var(--k))}
+.tag{font-size:calc(17px*var(--k));font-weight:600;border-radius:999px;padding:calc(6px*var(--k)) calc(14px*var(--k));background:rgba(139,92,246,.18);color:var(--roxo2);white-space:nowrap}
+.tag.ok{background:rgba(37,211,102,.15);color:#6ee7a0}
+.tag.no{background:rgba(248,113,113,.15);color:var(--verm)}
+.big{font-weight:700;letter-spacing:-.02em}
+.cursor{position:absolute;width:calc(40px*var(--k));height:calc(40px*var(--k))}
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<script>
+const CFG = window.__CFG || {id:"mo01",fmt:"h",dur:6,ev:[0.3,0.9,1.5,2.6,5.4]};
+const H = CFG.fmt === "h";
+const W = H ? 1920 : 1080, HH = H ? 1080 : 1920;
+const palco = document.getElementById("palco");
+palco.style.width = W + "px"; palco.style.height = HH + "px";
+// zona de sobreposição: H = coluna entre as cabeças; V = faixa do peito
+const Z = H ? {l:765,t:70,w:350,h:590,k:1} : {l:90,t:990,w:860,h:500,k:1.75};
+document.documentElement.style.setProperty("--k", Z.k);
+document.documentElement.style.setProperty("--gap", (12*Z.k)+"px");
+const k = Z.k, E = CFG.ev, T = CFG.dur;
+const tl = gsap.timeline({paused:true});
+const IN = 0.45, OUT = 0.3;               // 13-14 f entrada, 9 f saída (30 fps)
+const el = (h) => { const d=document.createElement("div"); d.innerHTML=h.trim(); return d.firstElementChild; };
+function zona(extra=""){ const z=el(`<div class="zona" style="left:${Z.l}px;top:${Z.t}px;width:${Z.w}px;height:${Z.h}px;${extra}"></div>`); palco.appendChild(z); return z; }
+function entra(node,t,o={}){ tl.fromTo(node,{opacity:0,y:o.y??24*k,scale:o.s??0.92},{opacity:1,y:0,scale:1,duration:o.d??IN,ease:o.ease??"back.out(1.4)"},t); }
+function sai(node,t){ tl.to(node,{opacity:0,y:-14*k,scale:.96,duration:OUT,ease:"power2.in"},t); }
+const CHECK = `<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const WA = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#25d366"/><path fill="#fff" d="M50 20a29 29 0 0 0-25 43.7L21 79l15.8-4.1A29 29 0 1 0 50 20zm0 53a24 24 0 0 1-12.2-3.4l-.9-.5-9.3 2.4 2.5-9-.6-1A24 24 0 1 1 50 73zm13.2-17.9c-.7-.4-4.3-2.1-5-2.3s-1.2-.4-1.7.4-1.9 2.3-2.3 2.8-.9.5-1.6.2a19.7 19.7 0 0 1-9.8-8.6c-.7-1.3.7-1.2 2.1-3.9.2-.5.1-.9-.1-1.2l-2.2-5.4c-.6-1.4-1.2-1.2-1.7-1.2h-1.4a2.7 2.7 0 0 0-2 .9 8.2 8.2 0 0 0-2.6 6.1 14.3 14.3 0 0 0 3 7.6c.4.5 5.2 8 12.6 11.2 4.7 2 6.5 2.2 8.9 1.8 1.4-.2 4.3-1.8 4.9-3.5a6 6 0 0 0 .4-3.5c-.2-.3-.6-.5-1.3-.9z"/></svg>`;
+const LOGO = (fs) => `<div class="big" style="font-size:${fs}px;letter-spacing:-.03em;line-height:1">SKALLA<span style="color:var(--roxo)">.</span></div>`;
+const AVC = ["#7c3aed","#2563eb","#db2777","#059669","#d97706","#0891b2","#9333ea","#e11d48"];
+const av = (n,i) => `<div class="av" style="background:${AVC[i%8]}">${n.split(" ").map(x=>x[0]).join("")}</div>`;
+const ICO = {
+  sino:`<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>`,
+  alerta:`<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>`,
+  cal:`<svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  conta:`<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/><path d="M3 3l18 18" stroke="#f87171"/></svg>`,
+  inst:`<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/><path d="M3 3l18 18" stroke="#f87171"/></svg>`,
+  rep:`<svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+};
+// ---------- frases-chave ----------
+function frase(texto, chave, tIni, tFim, wordTimes){
+  const z = zona(); const box = el(`<div class="frase-fundo"></div>`); z.appendChild(box);
+  const fs = H ? 52 : 84; document.documentElement.style.setProperty("--fs", fs+"px");
+  const f = el(`<div class="frase"></div>`); box.appendChild(f);
+  const palavras = texto.split(" ");
+  const chaves = chave.split(" ");
+  const nodes = palavras.map(p => { const limpo=p.replace(/[.,:?·]/g,""); const s=el(`<span class="w${chaves.includes(limpo)?" chave":""}">${p}</span>`); f.appendChild(s); f.appendChild(document.createTextNode(" ")); return s; });
+  tl.fromTo(box,{opacity:0,scale:.94},{opacity:1,scale:1,duration:IN,ease:"power3.out"},tIni);
+  nodes.forEach((n,i)=> tl.fromTo(n,{opacity:0,y:18*k},{opacity:1,y:0,duration:.38,ease:"back.out(1.4)"}, (wordTimes? wordTimes[i] : tIni + 0.06*i)));
+  nodes.filter(n=>n.classList.contains("chave")).forEach(n=> tl.fromTo(n,{scale:1},{scale:1.08,duration:.25,yoyo:true,repeat:1,ease:"power2.out"}, (wordTimes? wordTimes[nodes.indexOf(n)] : tIni)+0.3));
+  sai(box, tFim - OUT);
+}
+// ---------- cenas ----------
+const S = {};
+S.mo01 = () => {
+  const z0 = zona("justify-content:flex-end");
+  const z = el(`<div style="position:relative;display:flex;flex-direction:column;gap:${10*k}px"></div>`); z0.appendChild(z);
+  const msgs = [["Grupo Louvor","Quem pode domingo?"],["Bruno","Eu posso de manhã",1],["Carla","Alguém troca comigo?"],["Daniel","Falta alguém na receção"],["Eva","Quem fica com as crianças?",1],["Filipe","Já não posso ir domingo",0,1]];
+  const ts = [E[0],E[1],E[2],E[3],E[3]+0.35,E[4]];
+  const nodes = msgs.map(([n,t,dir,mau],i)=>{ const b=el(`<div class="bolha${dir?" dir":""}${mau?" mau":""}"><b>${n}</b>${t}</div>`); z.appendChild(b); return b; });
+  nodes.forEach((b,i)=>{ tl.fromTo(b,{opacity:0,y:30*k,scale:.85},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.6)"},ts[i]); });
+  // bolhas mais antigas sobem e escurecem (a pilha cresce)
+  nodes.forEach((b,i)=>{ if(i<nodes.length-1) tl.set(b,{display:"block"},0); });
+  tl.set(nodes,{display:"none"},0); nodes.forEach((b,i)=>tl.set(b,{display:"block"},ts[i]-0.001));
+  const badge = el(`<div class="badge" style="right:${-18*k}px;top:${-30*k}px;z-index:2">3</div>`); z.appendChild(badge);
+  tl.fromTo(badge,{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},E[0]+0.2);
+  const cnt={v:3}; tl.to(cnt,{v:47,duration:1.3,ease:"power2.out",onUpdate:()=>badge.textContent=Math.round(cnt.v)},E[3]);
+  tl.to(badge,{scale:1.18,duration:.18,yoyo:true,repeat:1},E[3]+1.3);
+  tl.to(nodes[5],{x:"+=7",duration:.06,repeat:7,yoyo:true,ease:"none"},E[4]+0.35);
+  tl.to(nodes.slice(0,5),{opacity:.55,duration:.4},E[4]+0.2);
+  tl.to([z0],{opacity:0,y:-20*k,scale:.95,duration:OUT,ease:"power2.in"},T-OUT);
+};
+S.mo02 = () => {
+  const z = zona("align-items:center");
+  const g = el(`<div style="position:absolute;width:${300*k}px;height:${300*k}px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.6),rgba(139,92,246,0) 70%);filter:blur(${20*k}px)"></div>`); z.appendChild(g);
+  const c = el(`<div class="card" style="text-align:center;padding:${26*k}px ${34*k}px">${LOGO(H?78:130)}<div class="titulo" style="margin-top:${10*k}px">Escalas para igrejas</div></div>`); z.appendChild(c);
+  tl.fromTo(g,{opacity:0,scale:.5},{opacity:1,scale:1.1,duration:.7,ease:"expo.out"},E[1]-0.1);
+  tl.fromTo(c,{opacity:0,scale:.7,y:10*k},{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.5)"},E[1]-0.15);
+  tl.to(g,{opacity:.55,scale:1.25,duration:.8,yoyo:true,repeat:1,ease:"sine.inOut"},E[1]+0.5);
+  sai(c,T-OUT); tl.to(g,{opacity:0,duration:OUT},T-OUT);
+};
+function listaTarefas(z, itens){
+  const c = el(`<div class="card"></div>`); z.appendChild(c);
+  const rows = itens.map(t=>{ const r=el(`<div class="linha"><div class="chk">${CHECK}</div><span>${t}</span></div>`); c.appendChild(r); return r; });
+  return {c, rows};
+}
+S.mo03 = () => {
+  const z = zona();
+  const top = el(`<div class="card" style="display:flex;align-items:center;gap:${16*k}px"><div style="width:${70*k}px;height:${76*k}px;border-radius:${14*k}px;background:var(--s2);border:1.5px solid var(--bd);overflow:hidden;text-align:center;flex:none"><div style="background:var(--roxo);font-size:${15*k}px;font-weight:700;padding:${3*k}px 0" class="mes">JAN</div><div class="dia big" style="font-size:${36*k}px;line-height:${50*k}px">1</div></div><div><div class="titulo">Todos os meses</div><div style="font-size:${26*k}px;font-weight:600">a mesma coisa</div></div></div>`);
+  z.appendChild(top);
+  const {c,rows} = listaTarefas(z,["Criar escalas","Confirmar disponibilidades","Enviar mensagens"]);
+  entra(top,E[0]-0.1);
+  const mes = top.querySelector(".mes"); const nomes=["JAN","FEV","MAR","ABR","MAI"];
+  const m={v:0}; tl.to(m,{v:4,duration:1.4,ease:"power1.inOut",onUpdate:()=>mes.textContent=nomes[Math.round(m.v)]},E[0]+0.3);
+  tl.fromTo(c,{opacity:0,y:20*k},{opacity:1,y:0,duration:IN,ease:"power3.out"},E[1]-0.25);
+  rows.forEach((r,i)=>{ tl.fromTo(r,{opacity:0,x:-20*k},{opacity:1,x:0,duration:.35,ease:"power3.out"},E[i+1]-0.1);
+    const b=r.querySelector(".chk"); tl.to(b,{background:"#8b5cf6",borderColor:"#8b5cf6",duration:.2},E[i+1]+0.35);
+    tl.fromTo(b.querySelector("svg"),{scale:0},{scale:1,duration:.3,ease:"back.out(2)"},E[i+1]+0.35); });
+  tl.to([top,c],{opacity:0,y:-14*k,duration:OUT,ease:"power2.in",stagger:.05},T-OUT);
+};
+S.mo04 = () => {
+  const z = zona();
+  const pessoa = el(`<div class="card" style="display:flex;align-items:center;gap:${14*k}px">${av("Carla Dias",2)}<div style="flex:1"><div style="font-size:${24*k}px;font-weight:600">Carla Dias</div><div style="font-size:${18*k}px;color:var(--tx2)">Domingo · Receção</div></div><span class="tag no">Não pode</span></div>`);
+  z.appendChild(pessoa);
+  const {c,rows} = listaTarefas(z,["Criar escalas","Confirmar disponibilidades","Enviar mensagens"]);
+  rows.forEach(r=>{ const b=r.querySelector(".chk"); b.style.background="#8b5cf6"; b.style.borderColor="#8b5cf6"; });
+  const rep = el(`<div style="position:absolute;right:${12*k}px;bottom:${-8*k}px;width:${64*k}px;height:${64*k}px">${ICO.rep}</div>`); c.style.position="relative"; c.appendChild(rep);
+  tl.fromTo(c,{opacity:0},{opacity:1,duration:.25},0);
+  entra(pessoa,E[0]-0.35);
+  tl.to(pessoa,{x:"+=6",duration:.06,repeat:5,yoyo:true},E[0]+0.15);
+  rows.slice().reverse().forEach((r,i)=>{ const b=r.querySelector(".chk"); tl.to(b,{background:"rgba(0,0,0,0)",borderColor:"#2a2638",duration:.18},E[1]+0.12*i); tl.to(b.querySelector("svg"),{scale:0,duration:.18},E[1]+0.12*i); tl.to(r,{opacity:.6,duration:.2},E[1]+0.12*i); });
+  tl.fromTo(rep,{opacity:0,rotation:0},{opacity:1,rotation:-360,duration:1,ease:"power2.inOut"},E[1]);
+  tl.to([pessoa,c],{opacity:0,y:-14*k,duration:OUT,ease:"power2.in",stagger:.05},T-OUT);
+};
+S.mo05 = () => frase("O que realmente importa: servir.","servir",0,T,[0.05,0.15,0.25,0.35,E[0]-0.1]);
+S.mo07 = () => frase("Nunca foi tão simples.","simples",0,T,null);
+S.mo15 = () => frase("Quer simplificar?","simplificar",0,T,[0.02,E[0]-0.05]);
+S.mo16 = () => frase("30 dias grátis · sem cartão","30 dias",0,T,[E[0]-0.12,E[0]-0.02,E[0]+0.12,E[1]-0.2,E[1]-0.1,E[1]]);
+S.mo17 = () => frase("Ajudamos a configurar a sua igreja.","Ajudamos",0,T,null);
+// ecrã inteiro: base
+function base(){ const ei = el(`<div class="ei"></div>`); palco.appendChild(ei);
+  const g1 = el(`<div class="glow" style="width:${900*k}px;height:${900*k}px;left:${W*0.55}px;top:${-300*k}px"></div>`), g2 = el(`<div class="glow" style="width:${700*k}px;height:${700*k}px;left:${-250*k}px;top:${HH*0.6}px;opacity:.6"></div>`);
+  ei.append(g1,g2);
+  tl.fromTo(ei,{opacity:0},{opacity:1,duration:.3,ease:"power2.out"},0);
+  tl.to(g1,{x:-60*k,y:40*k,duration:T,ease:"sine.inOut"},0); tl.to(g2,{x:50*k,y:-30*k,duration:T,ease:"sine.inOut"},0);
+  tl.to(ei,{opacity:0,duration:OUT,ease:"power2.in"},T-OUT);
+  return ei; }
+S.mo06 = () => {
+  const ei = base();
+  const aw = H?1380:940;
+  const app = el(`<div class="app" style="width:${aw}px;left:${(W-aw)/2}px;top:${H?190:560}px;display:flex"></div>`); ei.appendChild(app);
+  if (H){ const side = el(`<div style="width:300px;background:var(--bg);border-right:1.5px solid var(--bd);padding:34px 28px;display:flex;flex-direction:column;gap:12px">${LOGO(42)}<div style="height:22px"></div>${["Escalas","Voluntários","Ministérios","Calendário"].map((x,i)=>`<div style="font-size:22px;padding:12px 16px;border-radius:12px;${i==0?"background:rgba(139,92,246,.18);color:var(--roxo2);font-weight:600":"color:var(--tx2)"}">${x}</div>`).join("")}</div>`); app.appendChild(side); }
+  const main = el(`<div style="flex:1;padding:${H?36:40}px;display:flex;flex-direction:column;gap:${14*k*(H?1:0.7)}px"></div>`); app.appendChild(main);
+  const kk = H?1:1.25;
+  main.appendChild(el(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:${8*kk}px">${H?"":LOGO(48)}<div><div class="titulo" style="font-size:${17*kk}px">Igreja Exemplo</div><div class="big" style="font-size:${40*kk}px">Escalas de janeiro</div></div><span class="tag ok" style="font-size:${18*kk}px">Publicada</span></div>`));
+  const ev = [["3 jan","Culto de domingo","Louvor · Receção · Crianças","12/12"],["10 jan","Culto de domingo","Louvor · Multimédia","9/9"],["11 jan","Ensaio","Louvor","5/5"],["17 jan","Culto de domingo","Louvor · Receção · Crianças","12/12"],["24 jan","Culto de domingo","Louvor · Multimédia","9/9"]];
+  const nomes=["Ana Costa","Bruno Lima","Carla Dias","Daniel Reis","Eva Martins"];
+  const rows = ev.map((e,i)=>{ const r=el(`<div class="row" style="font-size:${24*kk}px;padding:${16*kk}px ${20*kk}px"><div style="width:${86*kk}px;text-align:center"><div class="big" style="font-size:${30*kk}px;line-height:1">${e[0].split(" ")[0]}</div><div style="font-size:${15*kk}px;color:var(--tx2)">JAN</div></div><div style="flex:1"><div style="font-weight:600">${e[1]}</div><div style="font-size:${18*kk}px;color:var(--tx2)">${e[2]}</div></div><div style="display:flex">${nomes.slice(0,H?4:3).map((n,j)=>`<div style="margin-left:${-10*kk}px;border:2px solid var(--s2);border-radius:50%">${av(n,i+j).replace('class="av"',`class="av" style="width:${38*kk}px;height:${38*kk}px;font-size:${14*kk}px;background:${AVC[(i+j)%8]}"`)}</div>`).join("")}</div><span class="tag ok" style="font-size:${17*kk}px">${e[3]}</span></div>`); main.appendChild(r); return r; });
+  tl.fromTo(app,{opacity:0,y:60*k,scale:.96},{opacity:1,y:0,scale:1,duration:.6,ease:"expo.out"},0.05);
+  rows.forEach((r,i)=>tl.fromTo(r,{opacity:0,x:30},{opacity:1,x:0,duration:.4,ease:"power3.out"},0.35+0.12*i));
+  // "Tudo num só lugar"
+  const t = el(`<div class="frase" style="position:absolute;left:0;right:0;top:${H?60:120}px;font-size:${H?60:92}px">Tudo num só <span class="chave">lugar.</span></div>`); ei.appendChild(t);
+  tl.to(app,{y:H?60:120,scale:.94,duration:.5,ease:"power3.inOut"},E[1]-0.25);
+  tl.fromTo(t,{opacity:0,y:-20},{opacity:1,y:0,duration:IN,ease:"back.out(1.4)"},E[1]-0.1);
+};
+S.mo08 = () => {
+  const ei = base();
+  const aw = H?1100:940;
+  const box = el(`<div class="app" style="width:${aw}px;left:${(W-aw)/2}px;top:${H?110:380}px;padding:${H?36:44}px;display:flex;flex-direction:column;gap:${H?18:26}px"></div>`); ei.appendChild(box);
+  const kk = H?1:1.3;
+  box.appendChild(el(`<div style="display:flex;align-items:center;gap:${14*kk}px"><div style="width:${46*kk}px;height:${46*kk}px;border-radius:${12*kk}px;background:linear-gradient(135deg,#8b5cf6,#c4b5fd);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="${26*kk}" height="${26*kk}" fill="#fff"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg></div><div class="big" style="font-size:${32*kk}px">Assistente IA</div></div>`));
+  const input = el(`<div class="row" style="font-size:${30*kk}px;padding:${22*kk}px ${24*kk}px;border-color:#8b5cf6;box-shadow:0 0 0 ${4*kk}px rgba(139,92,246,.18)"><span class="txt"></span><span class="caret" style="display:inline-block;width:${3*kk}px;height:${34*kk}px;background:var(--roxo2);margin-left:2px"></span></div>`); box.appendChild(input);
+  const btn = el(`<div class="btn" style="align-self:flex-end;font-size:${26*kk}px;padding:${16*kk}px ${30*kk}px">Gerar escala</div>`); box.appendChild(btn);
+  const grid = el(`<div style="display:grid;grid-template-columns:repeat(${H?4:2},1fr);gap:${14*kk}px"></div>`); box.appendChild(grid);
+  const dias = [["3 jan","Culto",["Ana Costa","Bruno Lima","Joana Pires"]],["10 jan","Culto",["Ana Costa","Rui Matos","Eva Martins"]],["11 jan","Ensaio",["Carla Dias","Bruno Lima","Filipe Sousa"],"Ana não pode"],["17 jan","Culto",["Ana Costa","Daniel Reis","Joana Pires"]]];
+  const cells = dias.map(([d,n,p,obs],i)=>{ const c=el(`<div style="background:var(--s2);border:1.5px solid ${obs?"rgba(248,113,113,.55)":"var(--bd)"};border-radius:${16*kk}px;padding:${16*kk}px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big" style="font-size:${26*kk}px">${d}</span><span style="font-size:${16*kk}px;color:var(--tx2)">${n}</span></div>${obs?`<div class="tag no" style="display:inline-block;margin-top:${8*kk}px;font-size:${15*kk}px">${obs}</div>`:""}<div class="ppl" style="display:flex;flex-direction:column;gap:${8*kk}px;margin-top:${12*kk}px">${p.map((x,j)=>`<div class="pp" style="display:flex;align-items:center;gap:${10*kk}px;font-size:${19*kk}px">${av(x,i*3+j).replace('class="av"',`class="av" style="width:${32*kk}px;height:${32*kk}px;font-size:${13*kk}px;background:${AVC[(i*3+j)%8]}"`)}<span>${x}</span></div>`).join("")}</div></div>`); grid.appendChild(c); return c; });
+  tl.fromTo(box,{opacity:0,y:50,scale:.96},{opacity:1,y:0,scale:1,duration:.6,ease:"expo.out"},0.05);
+  // escrever ao ritmo da fala
+  const txt = "A Ana não pode dia 11", span = input.querySelector(".txt"), caret = input.querySelector(".caret");
+  const o={n:0}; tl.to(o,{n:txt.length,duration:Math.max(0.6,E[1]+1.8-E[1]),ease:"none",onUpdate:()=>span.textContent=txt.slice(0,Math.round(o.n))},E[1]);
+  tl.to(caret,{opacity:0,duration:.01,repeat:Math.floor(T/0.5),yoyo:true,repeatDelay:.49},0);
+  tl.fromTo(btn,{scale:1},{scale:.92,duration:.12,yoyo:true,repeat:1},E[2]-0.15);
+  tl.set(cells,{opacity:0},0);
+  cells.forEach((c,i)=>{ tl.fromTo(c,{opacity:0,y:24,scale:.9},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.5)"},E[2]+0.1+0.14*i);
+    tl.fromTo(c.querySelectorAll(".pp"),{opacity:0,x:-10},{opacity:1,x:0,duration:.25,stagger:.07},E[2]+0.25+0.14*i); });
+};
+S.mo09 = () => {
+  const z = zona("align-items:center");
+  const btn = el(`<div class="btn" style="width:${300*k}px">Publicar escala</div>`); z.appendChild(btn);
+  const ph = el(`<div style="width:${H?330:560}px;background:#0b141a;border:${6*k}px solid #2a2638;border-radius:${36*k}px;padding:${16*k}px;box-shadow:0 ${20*k}px ${60*k}px rgba(0,0,0,.6)"><div style="display:flex;align-items:center;gap:${10*k}px;padding-bottom:${12*k}px;border-bottom:1px solid #1f2c34"><div style="width:${36*k}px;height:${36*k}px">${WA}</div><div><div style="font-size:${18*k}px;font-weight:600">Igreja Exemplo</div><div style="font-size:${13*k}px;color:#8696a0">agora mesmo</div></div></div><div class="msg" style="margin-top:${14*k}px;background:#1f2c34;border-radius:${4*k}px ${14*k}px ${14*k}px ${14*k}px;padding:${12*k}px ${14*k}px;font-size:${17*k}px;line-height:1.4;font-weight:400">Olá Bruno! Foste escalado no ministério <b>Louvor</b>:<br><b>Dom, 10 jan · 10:00</b><br>Culto de domingo — Guitarra<br><span style="color:#8696a0">Se não puderes, fala com o teu líder.</span></div></div>`);
+  z.appendChild(ph);
+  const pill = el(`<div class="pill" style="font-size:${20*k}px;padding:${10*k}px ${18*k}px"><span style="width:${12*k}px;height:${12*k}px;border-radius:50%;background:var(--wa)"></span>14 voluntários avisados</div>`); z.appendChild(pill);
+  entra(btn,0.0);
+  tl.to(btn,{scale:.9,duration:.1,yoyo:true,repeat:1,ease:"power2.out"},E[0]);
+  tl.to(btn,{boxShadow:"0 0 80px rgba(139,92,246,.9)",duration:.2,yoyo:true,repeat:1},E[0]);
+  tl.to(btn,{opacity:0,scale:.9,height:0,paddingTop:0,paddingBottom:0,marginBottom:-12*k,duration:.35,ease:"power2.in"},E[0]+0.45);
+  tl.fromTo(ph,{opacity:0,y:40*k,scale:.9},{opacity:1,y:0,scale:1,duration:.5,ease:"expo.out"},E[0]+0.6);
+  tl.set(ph.querySelector(".msg"),{opacity:0},0);
+  tl.fromTo(ph.querySelector(".msg"),{opacity:0,y:16*k,scale:.9},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.6)"},E[1]-0.35);
+  entra(pill,E[1]+0.1);
+  tl.to([btn,ph,pill],{opacity:0,y:-14*k,duration:OUT,ease:"power2.in",stagger:.04},T-OUT);
+};
+S.mo10 = () => {
+  const z = zona("align-items:center");
+  const a = el(`<div class="pill"><div class="ico">${ICO.conta}</div>Sem criar conta</div>`), b = el(`<div class="pill"><div class="ico">${ICO.inst}</div>Sem instalar nada</div>`);
+  z.append(a,b); entra(a,E[0]-0.15); entra(b,E[1]-0.15);
+  tl.to([a,b],{opacity:0,y:-14*k,duration:OUT,ease:"power2.in",stagger:.05},T-OUT);
+};
+S.mo11 = () => {
+  const z = zona("align-items:center");
+  const ring = el(`<div style="position:absolute;width:${170*k}px;height:${170*k}px;border-radius:50%;border:${3*k}px solid var(--wa)"></div>`);
+  const ic = el(`<div style="width:${150*k}px;height:${150*k}px;filter:drop-shadow(0 0 ${30*k}px rgba(37,211,102,.55))">${WA}</div>`);
+  const holder = el(`<div style="position:relative;display:flex;align-items:center;justify-content:center;height:${190*k}px"></div>`); holder.append(ring,ic); z.appendChild(holder);
+  const t = el(`<div class="pill" style="align-self:center">A app que já usam</div>`); z.appendChild(t);
+  tl.fromTo(ic,{opacity:0,scale:.4,rotation:-20},{opacity:1,scale:1,rotation:0,duration:.55,ease:"back.out(1.8)"},E[0]-0.4);
+  tl.fromTo(ring,{opacity:.9,scale:.9},{opacity:0,scale:1.6,duration:1,ease:"power2.out",repeat:2},E[0]-0.1);
+  entra(t,E[0]+0.2);
+  tl.to([holder,t],{opacity:0,y:-14*k,duration:OUT,ease:"power2.in",stagger:.05},T-OUT);
+};
+S.mo12 = () => {
+  const ei = base();
+  const itens = [["sino","Lembretes","Cada voluntário recebe um lembrete antes de servir."],["alerta","Conflitos","Avisa se alguém está em duas escalas ao mesmo tempo."],["cal","Calendário","Liga a escala ao calendário do telemóvel."]];
+  const wrap = el(`<div style="position:absolute;left:0;right:0;top:0;bottom:0;display:flex;${H?"flex-direction:row;":"flex-direction:column;"}align-items:center;justify-content:center;gap:${H?36:44}px;padding:${H?"140px 120px 80px":"260px 90px 300px"}"></div>`); ei.appendChild(wrap);
+  const head = el(`<div class="frase" style="position:absolute;left:0;right:0;top:${H?90:150}px;font-size:${H?54:84}px">O Skalla <span class="chave">trata do resto</span></div>`); ei.appendChild(head);
+  const cards = itens.map(([ic,t,d])=>{ const c=el(`<div class="card" style="${H?"flex:1;height:420px;":"flex:none;width:100%;"}display:flex;flex-direction:${H?"column":"row"};gap:${H?22:30}px;padding:${H?"40px 36px":"40px 44px"};align-items:${H?"flex-start":"center"}"><div style="width:${H?96:130}px;height:${H?96:130}px;border-radius:${H?24:32}px;background:var(--s2);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;flex:none"><div style="width:55%;height:55%">${ICO[ic]}</div></div><div><div class="big" style="font-size:${H?44:64}px">${t}</div><div style="font-size:${H?24:36}px;color:var(--tx2);margin-top:10px;line-height:1.35">${d}</div></div></div>`); wrap.appendChild(c); return c; });
+  tl.fromTo(head,{opacity:0,y:-20},{opacity:1,y:0,duration:IN,ease:"power3.out"},0.15);
+  cards.forEach((c,i)=>{ tl.set(c,{opacity:0},0); tl.fromTo(c,{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.5,ease:"back.out(1.3)"},E[i]-0.3); tl.to(c,{boxShadow:"0 0 90px rgba(139,92,246,.45)",duration:.3,yoyo:true,repeat:1},E[i]); });
+};
+S.mo13 = () => {
+  const z = zona("align-items:center");
+  const ts = ["Louvor","Receção","Crianças","Multimédia"];
+  const t0 = el(`<div class="titulo" style="text-align:center">Para todas as equipas</div>`); z.appendChild(t0);
+  const nodes = ts.map((t,i)=>{ const p=el(`<div class="pill" style="width:${300*k}px;justify-content:center"><span style="width:${14*k}px;height:${14*k}px;border-radius:50%;background:${AVC[i]}"></span>${t}</div>`); z.appendChild(p); return p; });
+  const mais = el(`<div class="pill" style="width:${300*k}px;justify-content:center;border-style:dashed;color:var(--roxo2)">+ qualquer equipa</div>`); z.appendChild(mais);
+  entra(t0,E[0]-0.3);
+  [...nodes,mais].forEach((n,i)=> tl.fromTo(n,{opacity:0,x:(i%2?30:-30)*k,scale:.85},{opacity:1,x:0,scale:1,duration:.4,ease:"back.out(1.6)"},E[i]-0.15));
+  tl.to([t0,...nodes,mais],{opacity:0,y:-14*k,duration:OUT,ease:"power2.in",stagger:.03},T-OUT);
+};
+S.mo14 = () => {
+  const z = zona();
+  const c = el(`<div class="card"><div class="titulo" style="margin-bottom:${8*k}px">Domingo · 10:00</div></div>`); z.appendChild(c);
+  const p = [["Ana Costa","Louvor"],["Bruno Lima","Receção"],["Joana Pires","Crianças"],["Rui Matos","Multimédia"]];
+  const rows = p.map(([n,m],i)=>{ const r=el(`<div class="linha" style="font-size:${22*k}px">${av(n,i)}<div style="flex:1"><div style="font-weight:600">${n}</div><div style="font-size:${16*k}px;color:var(--tx2)">${m}</div></div><div class="chk">${CHECK}</div></div>`); c.appendChild(r); return r; });
+  entra(c,0);
+  rows.forEach((r,i)=>{ tl.fromTo(r,{opacity:0,x:-16*k},{opacity:1,x:0,duration:.3},0.1+0.08*i); const b=r.querySelector(".chk"); tl.set(b.querySelector("svg"),{scale:0},0); tl.to(b,{background:"#25d366",borderColor:"#25d366",duration:.2},E[i]); tl.to(b.querySelector("svg"),{scale:1,duration:.3,ease:"back.out(2)"},E[i]); });
+  sai(c,T-OUT);
+};
+S.mo18 = () => {
+  const z = zona("align-items:center");
+  const btn = el(`<div class="btn" style="width:${320*k}px;position:relative">Começar grátis</div>`); z.appendChild(btn);
+  const sub = el(`<div style="text-align:center;font-size:${20*k}px;color:var(--tx2)">30 dias · sem cartão</div>`); z.appendChild(sub);
+  const cur = el(`<svg class="cursor" viewBox="0 0 24 24" style="left:${Z.w*0.75}px;top:${Z.h*0.75}px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))"><path d="M4 2l15 9-6.5 1.5L16 20l-3 1.4-3.4-7.4L4 18z" fill="#fff" stroke="#0b0a10" stroke-width="1.2"/></svg>`); z.appendChild(cur);
+  entra(btn,0); entra(sub,0.12);
+  tl.fromTo(cur,{opacity:0,x:60*k,y:70*k},{opacity:1,x:-40*k,y:-110*k,duration:.6,ease:"power3.out"},E[0]-0.6);
+  tl.to(btn,{scale:.92,duration:.1,yoyo:true,repeat:1},E[0]); tl.to(cur,{scale:.85,duration:.1,yoyo:true,repeat:1},E[0]);
+  tl.to(btn,{boxShadow:"0 0 90px rgba(139,92,246,.95)",duration:.25,yoyo:true,repeat:3},E[0]);
+  tl.to([btn,sub,cur],{opacity:0,y:-14*k,duration:OUT,ease:"power2.in"},T-OUT);
+};
+S.mo19 = () => {
+  const ei = el(`<div class="ei"></div>`); palco.appendChild(ei);
+  const g = el(`<div class="glow" style="width:${1000*(H?1:1.3)}px;height:${1000*(H?1:1.3)}px;left:${W/2-500*(H?1:1.3)}px;top:${HH/2-500*(H?1:1.3)}px"></div>`); ei.appendChild(g);
+  const c = el(`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${H?18:30}px"><div class="lg">${LOGO(H?170:200)}</div><div class="titulo lt" style="font-size:${H?28:36}px;letter-spacing:.35em">Escalas para igrejas</div><div class="pill url" style="margin-top:${H?30:50}px;font-size:${H?34:46}px;padding:${H?"18px 36px":"24px 44px"}">skalla.pt<span style="color:var(--roxo)">·</span>30 dias grátis</div></div>`); ei.appendChild(c);
+  tl.fromTo(ei,{opacity:0},{opacity:1,duration:.35},0);
+  tl.fromTo(g,{opacity:0,scale:.6},{opacity:1,scale:1,duration:1.2,ease:"expo.out"},0.05);
+  tl.fromTo(c.querySelector(".lg"),{opacity:0,scale:.85,y:20},{opacity:1,scale:1,y:0,duration:.6,ease:"back.out(1.4)"},0.1);
+  tl.fromTo(c.querySelector(".lt"),{opacity:0,letterSpacing:"0.6em"},{opacity:1,letterSpacing:"0.35em",duration:.7,ease:"expo.out"},0.35);
+  tl.fromTo(c.querySelector(".url"),{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"back.out(1.4)"},0.6);
+  tl.to(g,{scale:1.1,opacity:.8,duration:1.5,yoyo:true,repeat:1,ease:"sine.inOut"},1.0);
+};
+S[CFG.id]();
+tl.duration(); // garante a duração
+window.seek = (t) => { tl.seek(Math.min(t, T - 1e-4), false); };
+window.ready = true;
+</script>
+</body>
+</html>
