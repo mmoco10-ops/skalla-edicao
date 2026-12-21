@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Blocos de legenda (até 3 palavras, uma linha) em tempo de saída, com palavra-chave e visibilidade.
-Uso: legendas.py <pasta> <h|v>  -> _CLAUDE/legendas_<k>_v01.json"""
+Uso: legendas.py <pasta> <h|v>  -> _CLAUDE/legendas_<k>_v02.json"""
 import sys, json, re
 P, K = sys.argv[1], sys.argv[2]; C = f"{P}/_CLAUDE"
-edl = json.load(open(f"{C}/cortes_v01.json"))[K]; tr = json.load(open(f"{C}/transcricao.json"))
+edl = json.load(open(f"{C}/cortes_atual.json"))[K]; tr = json.load(open(f"{C}/transcricao.json"))
 plano = {a["id"]: a for a in json.load(open(f"{C}/animacoes_plano_v01.json"))["animacoes"]}
 jobs = json.load(open(f"{C}/animacoes/jobs_{K}.json"))
 fim_corte = sum(c["fim"] - c["inicio"] for c in edl)
@@ -57,5 +57,5 @@ for n, b in enumerate(blocos):
     txt = [t.rstrip(",") for t in txt]
     chave = next((k for k, w in enumerate(b) if w["p"].lower().strip(".,?!") in CHAVES), None)
     out.append({"id": f"l{len(out)+1:03d}", "ini": round(ini, 3), "fim": round(fim, 3), "palavras": txt, "chave": chave, "quem": b[0]["quem"]})
-json.dump(out, open(f"{C}/legendas_{K}_v01.json", "w"), ensure_ascii=False, indent=0)
+json.dump(out, open(f"{C}/legendas_{K}_v02.json", "w"), ensure_ascii=False, indent=0)
 print(K, len(out), "blocos;", " | ".join(" ".join(o["palavras"]) for o in out[:12]))

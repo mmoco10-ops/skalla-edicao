@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Som: voz cortada e tratada + efeitos sonoros sintetizados (sem música). Uso: som.py <pasta> <h|v>
-Saída: _CLAUDE/som/mix_<k>_v01.wav (48 kHz estéreo) e _CLAUDE/som_v01_<k>.json (o quê, onde, nível)."""
+Saída: _CLAUDE/som/mix_<k>_v02.wav (48 kHz estéreo) e _CLAUDE/som_v02_<k>.json (o quê, onde, nível)."""
 import sys, json, subprocess, numpy as np, wave, os
 P, K = sys.argv[1], sys.argv[2]; C = f"{P}/_CLAUDE"; SR = 48000; os.makedirs(f"{C}/som", exist_ok=True)
-edl = json.load(open(f"{C}/cortes_v01.json"))[K]; jobs = {j["id"]: j for j in json.load(open(f"{C}/animacoes/jobs_{K}.json"))}
+edl = json.load(open(f"{C}/cortes_atual.json"))[K]; jobs = {j["id"]: j for j in json.load(open(f"{C}/animacoes/jobs_{K}.json"))}
 rng = np.random.default_rng(7)
 def env(n, a, r): t = np.arange(n) / SR; return np.minimum(1, t / a) * np.exp(-t / r)
 def pop(f0=900, f1=420, d=.09):
@@ -30,7 +30,8 @@ def brilho():
     n = int(.8 * SR); t = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * fr * t) * env(n, .01 + i * .03, .25) for i, fr in enumerate([1568, 2093, 2637, 3136]))
     return y / np.abs(y).max()
 def erro(): n = int(.28 * SR); t = np.arange(n) / SR; y = np.sign(np.sin(2 * np.pi * 220 * t)) * .4 * ((t < .1) | (t > .15)) * env(n, .002, .2); return y
-LIB = {"pop": (pop, .22), "tick": (tick, .16), "click": (click, .25), "tecla": (tecla, .12), "whoosh": (whoosh, .18), "sino": (sino, .2), "brilho": (brilho, .14), "erro": (erro, .12)}
+def swipe(): return whoosh(.3)
+LIB = {"swipe": (swipe, .16), "pop": (pop, .22), "tick": (tick, .16), "click": (click, .25), "tecla": (tecla, .12), "whoosh": (whoosh, .18), "sino": (sino, .2), "brilho": (brilho, .14), "erro": (erro, .12)}
 TIPOS = {"mo01": "pop", "mo02": ["whoosh", "brilho"], "mo03": ["whoosh", "tick", "tick", "tick"], "mo04": ["erro", "whoosh"], "mo05": "pop", "mo06": "whoosh", "mo07": "pop",
          "mo08": ["whoosh", "TECLAS", "brilho"], "mo09": ["click", "sino"], "mo10": "pop", "mo11": "pop", "mo12": "whoosh", "mo13": "pop", "mo14": "tick", "mo15": "pop", "mo16": "pop", "mo17": "pop", "mo18": "click", "mo19": "brilho"}
 # voz cortada (10 ms de fade em cada junção), tratada e normalizada
@@ -55,8 +56,10 @@ for mid, j in jobs.items():
             for q in np.arange(0, 1.8, 0.085): poe("tecla", t + q + rng.uniform(-.015, .015), 1)
         elif tp == "whoosh": poe("whoosh", t - 0.2, 1)   # o whoosh acaba no momento da entrada
         else: poe(tp, t + (0.05 if tp == "pop" else 0), 1, pan=float(rng.uniform(-.15, .15)))
+cam = json.load(open(f"{C}/camara_v02.json"))[K]   # transições entre takes (slide): whoosh a acompanhar o deslize
+for tj, dr in zip(cam["juncoes"], cam["dirs"]): poe("swipe", tj - 0.06, 1, pan=-0.35 * dr)
 pk = np.abs(M).max(); M = np.tanh(M * 1.0) if pk > 0.95 else M
-out = f"{C}/som/mix_{K}_v01.wav"; ww = wave.open(out, "wb"); ww.setnchannels(2); ww.setsampwidth(2); ww.setframerate(SR)
+out = f"{C}/som/mix_{K}_v02.wav"; ww = wave.open(out, "wb"); ww.setnchannels(2); ww.setsampwidth(2); ww.setframerate(SR)
 ww.writeframes((np.clip(M, -1, 1) * 32767).astype(np.int16).tobytes()); ww.close()
-json.dump({"voz": "highpass 80 Hz, compressor 2.5:1, loudnorm -14 LUFS / TP -1.5", "musica": "nenhuma", "efeitos": reg, "duracao": round(len(M) / SR, 3)}, open(f"{C}/som_v01_{K}.json", "w"), indent=0)
+json.dump({"voz": "highpass 80 Hz, compressor 2.5:1, loudnorm -14 LUFS / TP -1.5", "musica": "nenhuma", "efeitos": reg, "duracao": round(len(M) / SR, 3)}, open(f"{C}/som_v02_{K}.json", "w"), indent=0)
 print(K, "efeitos:", len(reg), "duração:", round(len(M) / SR, 2), "pico:", round(float(pk), 2))

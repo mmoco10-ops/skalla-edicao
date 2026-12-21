@@ -4,7 +4,7 @@ Uso: folha_animacoes.py <pasta> <h|v> <saida.jpg> [ids]"""
 import sys, json, glob, os, subprocess
 from PIL import Image, ImageDraw
 P, K, OUT = sys.argv[1:4]; ids = sys.argv[4].split(",") if len(sys.argv) > 4 else None
-edl = json.load(open(f"{P}/_CLAUDE/cortes_v01.json"))[K]; jobs = json.load(open(f"{P}/_CLAUDE/animacoes/jobs_{K}.json"))
+edl = json.load(open(f"{P}/_CLAUDE/cortes_atual.json"))[K]; jobs = json.load(open(f"{P}/_CLAUDE/animacoes/jobs_{K}.json"))
 def origem(t):
     acc = 0
     for c in edl:

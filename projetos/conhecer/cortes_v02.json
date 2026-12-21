@@ -1,0 +1,202 @@
+{
+ "versao": "v02",
+ "nota": "tempos da origem (cam01); take_depois = transi\u00e7\u00e3o na jun\u00e7\u00e3o seguinte",
+ "h": [
+  {
+   "id": "c01",
+   "inicio": 0.459,
+   "fim": 7.29
+  },
+  {
+   "id": "c02",
+   "inicio": 7.44,
+   "fim": 11.46,
+   "take_depois": true
+  },
+  {
+   "id": "c03",
+   "inicio": 12.75,
+   "fim": 14.37
+  },
+  {
+   "id": "c04",
+   "inicio": 14.45,
+   "fim": 17.89
+  },
+  {
+   "id": "c05",
+   "inicio": 17.99,
+   "fim": 20.79
+  },
+  {
+   "id": "c06",
+   "inicio": 20.9,
+   "fim": 25.72,
+   "take_depois": true
+  },
+  {
+   "id": "c07",
+   "inicio": 27.56,
+   "fim": 30.45
+  },
+  {
+   "id": "c08",
+   "inicio": 30.55,
+   "fim": 33.4
+  },
+  {
+   "id": "c09",
+   "inicio": 33.56,
+   "fim": 37.38
+  },
+  {
+   "id": "c10",
+   "inicio": 37.46,
+   "fim": 42.19,
+   "take_depois": true
+  },
+  {
+   "id": "c11",
+   "inicio": 44.86,
+   "fim": 49.79
+  },
+  {
+   "id": "c12",
+   "inicio": 50.19,
+   "fim": 57.25,
+   "take_depois": true
+  },
+  {
+   "id": "c13",
+   "inicio": 58.66,
+   "fim": 65.88,
+   "take_depois": true
+  },
+  {
+   "id": "c14",
+   "inicio": 68.13,
+   "fim": 79.51,
+   "take_depois": true
+  },
+  {
+   "id": "c15",
+   "inicio": 81.6,
+   "fim": 88.63
+  },
+  {
+   "id": "c16",
+   "inicio": 88.9,
+   "fim": 92.72
+  },
+  {
+   "id": "c17",
+   "inicio": 92.99,
+   "fim": 96.51
+  },
+  {
+   "id": "c18",
+   "inicio": 96.86,
+   "fim": 98.259
+  }
+ ],
+ "v": [
+  {
+   "id": "c01",
+   "inicio": 0.459,
+   "fim": 7.265
+  },
+  {
+   "id": "c02",
+   "inicio": 7.465,
+   "fim": 11.435,
+   "take_depois": true
+  },
+  {
+   "id": "c03",
+   "inicio": 12.775,
+   "fim": 14.345
+  },
+  {
+   "id": "c04",
+   "inicio": 14.475,
+   "fim": 17.865
+  },
+  {
+   "id": "c05",
+   "inicio": 18.015,
+   "fim": 20.765
+  },
+  {
+   "id": "c06",
+   "inicio": 20.925,
+   "fim": 25.695,
+   "take_depois": true
+  },
+  {
+   "id": "c07",
+   "inicio": 27.585,
+   "fim": 30.425
+  },
+  {
+   "id": "c08",
+   "inicio": 30.575,
+   "fim": 33.375
+  },
+  {
+   "id": "c09",
+   "inicio": 33.585,
+   "fim": 37.355
+  },
+  {
+   "id": "c10",
+   "inicio": 37.485,
+   "fim": 42.165,
+   "take_depois": true
+  },
+  {
+   "id": "c11",
+   "inicio": 44.885,
+   "fim": 49.765
+  },
+  {
+   "id": "c12",
+   "inicio": 50.215,
+   "fim": 57.225,
+   "take_depois": true
+  },
+  {
+   "id": "c13",
+   "inicio": 58.685,
+   "fim": 65.855,
+   "take_depois": true
+  },
+  {
+   "id": "c14",
+   "inicio": 68.155,
+   "fim": 79.485,
+   "take_depois": true
+  },
+  {
+   "id": "c15",
+   "inicio": 81.625,
+   "fim": 88.605
+  },
+  {
+   "id": "c16",
+   "inicio": 88.925,
+   "fim": 92.695
+  },
+  {
+   "id": "c17",
+   "inicio": 93.015,
+   "fim": 96.485
+  },
+  {
+   "id": "c18",
+   "inicio": 96.885,
+   "fim": 98.109
+  }
+ ],
+ "duracao_h": 84.18,
+ "duracao_v": 83.18
+}

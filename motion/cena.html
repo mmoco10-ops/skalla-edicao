@@ -49,7 +49,7 @@ const W = H ? 1920 : 1080, HH = H ? 1080 : 1920;
 const palco = document.getElementById("palco");
 palco.style.width = W + "px"; palco.style.height = HH + "px";
 // zona de sobreposição: H = coluna entre as cabeças; V = faixa do peito
-const Z = H ? {l:765,t:70,w:350,h:590,k:1} : {l:90,t:990,w:860,h:500,k:1.75};
+const Z = H ? {l:765,t:250,w:350,h:580,k:1} : {l:90,t:860,w:860,h:520,k:1.75};
 document.documentElement.style.setProperty("--k", Z.k);
 document.documentElement.style.setProperty("--gap", (12*Z.k)+"px");
 const k = Z.k, E = CFG.ev, T = CFG.dur;

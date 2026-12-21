@@ -1,11 +1,30 @@
 #!/usr/bin/env python3
-"""Planos de câmara por formato (tempo de saída).
-H: zoom alternado 1.00 / 1.10 em cada bloco do corte, ancorado em cima (as cabeças nunca saem).
-V: recorte 9:16 que segue quem fala (centro = mediana da cara dessa pessoa nesse trecho); 'ambos' = plano aberto.
+"""Planos de câmara v02 (tempo de saída), em coordenadas da imagem de origem (x0/y0 podem ser negativos:
+o palco tem fundo sintético à volta, por isso a câmara pode deixar folga por cima das cabeças).
+REGRA: a cabeça nunca é cortada — y0 fica sempre com folga acima do topo do cabelo
+(topo medido no recorte; se o cabelo toca no topo da gravação, conta com o cabelo reconstruído, CAP px).
+H: dinâmica — plano aberto, plano médio, grande plano de quem fala (z 1.4), passagens deslizadas.
+   Durante animações do meio no grande plano, a animação passa para o lado livre (anim_dx em montar.py).
+V: segue quem fala (recorte 9:16), passagem deslizada quando muda quem fala; 'ambos' = plano aberto.
 Uso: camara.py <pasta>"""
-import sys, json, numpy as np
-P = sys.argv[1]; C = f"{P}/_CLAUDE"
-edl = json.load(open(f"{C}/cortes_v01.json")); tr = json.load(open(f"{C}/transcricao.json")); ro = json.load(open(f"{C}/rostos.json"))
+import sys, json, os, subprocess, numpy as np
+P = sys.argv[1]; C = f"{P}/_CLAUDE"; SW, SH = 1920, 1080
+PADX, PADY, CAP = 200, 160, 40          # palco: margem de fundo sintético; altura máxima do cabelo reconstruído
+edl_all = json.load(open(f"{C}/cortes_atual.json")); tr = json.load(open(f"{C}/transcricao.json"))
+ro = json.load(open(f"{C}/rostos.json")); plano = json.load(open(f"{C}/animacoes_plano_v01.json"))["animacoes"]
+# ---- topo do cabelo (cache) ----
+tp = f"{C}/topos.json"
+if not os.path.exists(tp):
+    pr = subprocess.Popen(["ffmpeg", "-v", "error", "-i", f"{C}/alfa_v01.mkv", "-vf", "fps=4", "-f", "rawvideo", "-pix_fmt", "gray", "-"], stdout=subprocess.PIPE)
+    T = {"Pedro": [], "Mariana": [], "dt": 0.25}
+    while True:
+        b = pr.stdout.read(SW * SH)
+        if len(b) < SW * SH: break
+        a = np.frombuffer(b, np.uint8).reshape(SH, SW)
+        for n, (x0, x1) in (("Pedro", (300, 960)), ("Mariana", (960, 1700))):
+            rows = np.where((a[:, x0:x1] > 128).sum(1) > 3)[0]; T[n].append(int(rows[0]) if len(rows) else 200)
+    json.dump(T, open(tp, "w"))
+TOP = json.load(open(tp))
 def mapa(t, e):
     acc = 0
     for c in e:
@@ -13,30 +32,118 @@ def mapa(t, e):
         if t <= c["fim"]: return acc + t - c["inicio"]
         acc += c["fim"] - c["inicio"]
     return acc
-def face(n, a, b):
-    r = ro[n]; i0, i1 = int(a / r["dt"]), max(int(a / r["dt"]) + 1, int(b / r["dt"]))
-    return float(np.median(r["cx"][i0:i1])), float(np.median(r["cy"][i0:i1]))
-out = {}
-# horizontal
-e = edl["h"]; acc = 0; planos = []
-for i, c in enumerate(e):
-    d = c["fim"] - c["inicio"]; planos.append({"ini": round(acc, 3), "fim": round(acc + d, 3), "zoom": 1.0 if i % 2 == 0 else 1.10, "ancora": "topo-centro"}); acc += d
-out["h"] = planos
-# vertical: um plano por segmento de fala, desde o início desse segmento até ao início do seguinte
-e = edl["v"]; segs = [s for s in tr["segmentos"] if s["inicio"] < e[-1]["fim"]]; pl = []
-for j, s in enumerate(segs):
-    a = 0 if j == 0 else mapa(s["inicio"] - 0.12, e)
-    b = mapa(segs[j + 1]["inicio"] - 0.12, e) if j + 1 < len(segs) else sum(c["fim"] - c["inicio"] for c in e)
-    if s["fala"] in ("Pedro", "Mariana"):
-        cx, cy = face(s["fala"], s["inicio"], s["fim"]); pl.append({"ini": round(a, 3), "fim": round(b, 3), "tipo": "segue", "quem": s["fala"], "cx": round(cx), "cy": round(cy)})
-    else:
-        pl.append({"ini": round(a, 3), "fim": round(b, 3), "tipo": "aberto"})
-# juntar planos seguidos da mesma pessoa
-m = []
-for p in pl:
-    if m and p.get("quem") and m[-1].get("quem") == p["quem"]: m[-1]["fim"] = p["fim"]; m[-1]["cx"] = round((m[-1]["cx"] + p["cx"]) / 2)
-    else: m.append(p)
-for i, p in enumerate(m): p["zoom"] = 1.055 if i % 2 == 0 else 1.12
-out["v"] = m
-json.dump(out, open(f"{C}/camara_v01.json", "w"), indent=1)
-print(len(out["h"]), "planos H;", len(out["v"]), "planos V:", [(p["ini"], p.get("quem", "aberto")) for p in out["v"]])
+def origem(t, e):
+    acc = 0
+    for c in e:
+        d = c["fim"] - c["inicio"]
+        if t <= acc + d: return c["inicio"] + t - acc
+        acc += d
+    return e[-1]["fim"]
+def topo(quem, a, b, e):
+    """topo efetivo do cabelo (origem) entre os tempos de saída a..b"""
+    v = []
+    for t in np.arange(a, b + 1e-3, 0.25):
+        i = min(int(origem(t, e) / TOP["dt"]), len(TOP[quem]) - 1); v.append(TOP[quem][i])
+    m = min(v) if v else 0
+    return m - CAP if m <= 3 else m
+def face(n, a, b, e):
+    r = ro[n]; o0, o1 = origem(a, e), origem(b, e); i0, i1 = int(o0 / r["dt"]), max(int(o0 / r["dt"]) + 1, int(o1 / r["dt"]))
+    return float(np.median(r["cx"][i0:i1]))
+
+def ext(n, a, b, e, lado):
+    """limite horizontal da cabeça (cara + cabelo) de n entre a..b: lado +1 = direita, -1 = esquerda"""
+    r = ro[n]; o0, o1 = origem(a, e), origem(b, e); i0, i1 = int(o0 / r["dt"]), max(int(o0 / r["dt"]) + 1, int(o1 / r["dt"]))
+    cx = np.array(r["cx"][i0:i1], float); w = np.array(r["w"][i0:i1], float); k = 0.85
+    return float(np.max(cx + k * w)) if lado > 0 else float(np.min(cx - k * w))
+
+def construir(K):
+    e = edl_all[K]; total = sum(c["fim"] - c["inicio"] for c in e)
+    juncoes = []; acc = 0
+    for c in e:
+        acc += c["fim"] - c["inicio"]
+        if c.get("take_depois"): juncoes.append(round(acc, 3))
+    blocos = []
+    for s in tr["segmentos"]:
+        a, b = mapa(s["inicio"] - 0.1, e), mapa(s["fim"], e)
+        if b - a < 0.05: continue
+        q = s["fala"] if s["fala"] in ("Pedro", "Mariana") else "ambos"
+        if blocos and blocos[-1][2] == q and a - blocos[-1][1] < 0.6: blocos[-1][1] = b
+        else: blocos.append([a, b, q])
+    cortes = sorted(set([0.0] + juncoes + [total]))
+    pedacos = []
+    for k in range(len(cortes) - 1):
+        A, B = cortes[k], cortes[k + 1]; dentro = [[max(a, A), min(b, B), q] for a, b, q in blocos if min(b, B) - max(a, A) > 0.05]
+        if not dentro: dentro = [[A, B, "ambos"]]
+        dentro[0][0] = A; dentro[-1][1] = B
+        for i in range(len(dentro) - 1): m = (dentro[i][1] + dentro[i + 1][0]) / 2; dentro[i][1] = m; dentro[i + 1][0] = m
+        for i, d in enumerate(dentro): pedacos.append(d + [i == 0])
+    shots = []; n = 0
+    def add(a, b, tipo, quem, trans):
+        if b - a < 0.05: return
+        shots.append({"ini": round(a, 3), "fim": round(b, 3), "tipo": tipo, "quem": quem, "trans": trans})
+    for a, b, q, novo_take in pedacos:
+        t0 = "take" if novo_take and a > 0 else ("corte" if not shots else "desliza")
+        if K == "h":
+            if q == "ambos": add(a, b, "aberto", None, t0); continue
+            L = b - a; n += 1
+            if L > 7.5:
+                add(a, a + L * .3, "aberto" if n % 2 else "fecha", q, t0); add(a + L * .3, a + L * .7, "fecha" if n % 2 else "aberto", q, "desliza"); add(a + L * .7, b, "medio", q, "corte")
+            elif L > 3.6:
+                add(a, a + L * .4, "aberto" if n % 2 else "medio", q, t0); add(a + L * .4, b, "fecha", q, "desliza" if n % 2 else "corte")
+            else:
+                add(a, b, "fecha" if n % 2 else "medio", q, t0)
+        else:
+            add(a, b, "aberto" if q == "ambos" else "segue", None if q == "ambos" else q, t0)
+    sobre = [(mapa(a["ini"], e), mapa(a["fim"], e)) for a in plano if a["tipo"] == "sobreposicao"]
+    if K == "h":                                 # plano médio por baixo de animação do meio: a coluna tapava a cara -> aberto
+        for s in shots:
+            if s["tipo"] == "medio" and any(s["ini"] < b + .3 and s["fim"] > a - .3 for a, b in sobre): s["tipo"] = "aberto"
+    j = 0                                        # planos muito curtos (< 0,6 s) juntam-se ao seguinte
+    while j < len(shots) - 1:
+        if shots[j]["fim"] - shots[j]["ini"] < 0.6:
+            shots[j + 1]["ini"] = shots[j]["ini"]; shots[j + 1]["trans"] = shots[j]["trans"]; del shots[j]
+        else: j += 1
+    for i, s in enumerate(shots):
+        a, b, q = s["ini"], s["fim"], s["quem"]
+        if K == "h":
+            z = {"aberto": 1.0, "medio": 1.18, "fecha": 1.5}[s["tipo"]]
+            cw, ch = SW / z, SH / z
+            pd_r = ext("Pedro", a, b, e, +1); mr_l = ext("Mariana", a, b, e, -1)      # limites das cabeças (com cabelo)
+            pd_l = ext("Pedro", a, b, e, -1); mr_r = ext("Mariana", a, b, e, +1)
+            if s["tipo"] == "aberto": cx = SW / 2
+            elif s["tipo"] == "medio":         # os dois inteiros, um pouco mais perto de quem fala
+                L, R = pd_l - 60, mr_r + 60; lo, hi = R - cw, L
+                x0 = lo + (0.2 if q == "Pedro" else 0.8) * (hi - lo) if hi >= lo else (L + R) / 2 - cw / 2; cx = x0 + cw / 2
+            else:                              # grande plano: a outra pessoa fica totalmente fora (nunca meia cabeça)
+                x0 = (mr_l - 25 - cw) if q == "Pedro" else (pd_r + 25)
+                fx = face(q, a, b, e)
+                if not (x0 + 150 < fx < x0 + cw - 150): x0 = fx - cw / 2       # se não der, centra em quem fala
+                cx = x0 + cw / 2
+            quem_vis = ("Pedro", "Mariana") if s["tipo"] != "fecha" else (q,)
+            folga = 70 / z                       # 70 px no ecrã
+        else:
+            if s["tipo"] == "aberto": s.update({"x0": 0, "y0": 0, "cw": SW, "ch": SH, "anim_dx": 0}); continue
+            ch = 1000 if i % 2 == 0 else 900; cw = ch * 9 / 16
+            cx = face(q, a, b, e); quem_vis = (q,)
+            folga = 80 * ch / 1920               # 80 px no ecrã
+        topo_ef = min(topo(p, a, b, e) for p in quem_vis)
+        y0 = max(-PADY + 2, min(topo_ef - folga, SH - ch))
+        x0 = min(max(cx - cw / 2, -PADX + 2), SW + PADX - 2 - cw)
+        s.update({"x0": round(x0, 1), "y0": round(y0, 1), "cw": round(cw, 1), "ch": round(ch, 1)})
+        # grande plano: a coluna da animação (765..1115 no ecrã) vai para o lado livre, longe da cara
+        if K == "v" or s["tipo"] != "fecha": s["anim_dx"] = 0
+        else:
+            fx = (face(q, a, b, e) - x0) * z; fw = 260 * z
+            s["anim_dx"] = round(min(1920 - 60 - 1115, fx + fw * .9 - 765)) if fx < 960 else round(max(60 - 765, fx - fw * .9 - 1115))
+    dirs = []                                    # direção do deslize em cada junção: +1 = a câmara vai para a direita
+    for k, tj in enumerate(juncoes):
+        ant = [s for s in shots if s["ini"] < tj - 1e-3][-1]; nov = [s for s in shots if s["ini"] >= tj - 1e-3][0]
+        ca, cn = ant["x0"] + ant["cw"] / 2, nov["x0"] + nov["cw"] / 2
+        dirs.append(1 if cn > ca + 20 else (-1 if cn < ca - 20 else (1 if k % 2 == 0 else -1)))
+    return {"planos": shots, "juncoes": juncoes, "dirs": dirs, "pad": [PADX, PADY], "cap": CAP}
+
+out = {"h": construir("h"), "v": construir("v")}
+json.dump(out, open(f"{C}/camara_v02.json", "w"), indent=1)
+for k in ("h", "v"):
+    print(k, len(out[k]["planos"]), "planos; junções", out[k]["juncoes"])
+    print("  ", [(p["ini"], p["tipo"], (p["quem"] or "")[:1], p["trans"][:3], p.get("y0")) for p in out[k]["planos"]])
