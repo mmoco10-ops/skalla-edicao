@@ -1,6 +1,6 @@
 # Montagem do fluxo de edição
 
-Fase atual: 2 · Atualizado em 21/12/2026
+Fase atual: 3 · Atualizado em 21/12/2026
 
 ## Ambiente
 - Sistema: Linux (sessão na nuvem, temporária) · Python 3.13 · FFmpeg 6.1 · Node.js 22 · Git 2.43
@@ -22,7 +22,7 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - Som: só voz + efeitos sonoros, SEM música de fundo. Efeitos discretos por baixo da voz, alinhados às animações (whoosh na entrada do ecrã da app, pop nas frases escritas, notificação no WhatsApp, impacto no logótipo). Fonte: Artlist do Pedro (search_sfx); mostrar e pedir "sim" antes de descarregar. Voz: nivelar e limpar ruído leve.
 - Legendas: sim, nos dois formatos (horizontal e vertical). Até 3 palavras, uma linha, logo abaixo do queixo de quem fala; Outfit grossa, branca, sombra leve; palavra-chave a roxo #8b5cf6; entrada rápida, sem fade de saída. Não duplicar: quando uma frase-chave animada está no ecrã, a legenda dessa frase não aparece. Vertical: dentro da área segura.
 - Revisões: só no fim (versão final, nos dois formatos). Sem prévias intermédias. As etapas seguem uma de cada vez, com um "avança" curto do Pedro no chat entre elas (sem vídeo para rever). Correções pelo chat com o tempo ("no 0:32…"). Risco aceite: um erro de cortes visto só no fim obriga a refazer animações, câmara, som e legendas desse trecho.
-- Nomes: prefixo <…>; skill mestra /<…>
+- Nomes: prefixo `edit-` (ex.: /edit-cortes); skill mestra /editar
 
 ## Perfil
 - skalla: cores da marca (fundo #0b0a10, roxo #8b5cf6, lilás #c4b5fd, verde WhatsApp #25d366), letra Outfit. Faltam referências.
@@ -34,4 +34,4 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 12: nomes das skills.
+Fase 3: referências e perfil.
