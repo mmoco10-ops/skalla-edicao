@@ -14,7 +14,8 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - Pastas: vídeos no Google Drive, uma pasta por vídeo (ex.: `Skalla Vídeos/Conhecer`), todos os ficheiros na raiz; o Claude só cria `_CLAUDE/` lá dentro e nunca mexe nos originais. Ferramentas (skills, scripts, perfil, este caderno): repositório GitHub `mmoco10-ops/skalla-edicao` (público: nada privado aqui; vídeos nunca no repositório).
 - Transcrição: WhisperX local (grátis), em português, na CPU, com tempo por palavra. Sites autorizados no ambiente: huggingface.co, cdn-lfs.hf.co, cas-bridge.xethub.hf.co, download.pytorch.org (PyTorch para CPU). Passar lista de termos: Skalla, WhatsApp, Mariana, Pedro. Depois de transcrever, procurar trechos com som e sem palavras e retranscrevê-los.
 - Processamento: tudo na CPU (sem GPU) · final libx264
-- Notas faladas: <…>
+- Notas faladas: não se usam. O Pedro entrega o vídeo já pré-cortado (erros fora), com os takes seguidos (take 1, 2, 3…) sem sinal falado; o fim de um take e o início do próximo percebem-se pela pausa. Os cortes são ajuste fino nessas passagens.
+- Roteiro: existe (doc "Script do vídeo Skalla — página Conhecer"); serve para reconhecer as cenas e a grafia, nunca para mudar o que foi dito.
 - Animação: <…>
 - Câmera: <…>
 - Som: <…>
@@ -31,4 +32,4 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 5: notas faladas na gravação.
+Decisão 6: ritmo dos cortes.
