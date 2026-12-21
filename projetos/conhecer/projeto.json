@@ -4,7 +4,7 @@
   "etapas": {
     "iniciar": "concluido",
     "preparar": "concluido",
-    "cortes": "pendente",
+    "cortes": "concluido",
     "animacoes_plano": "pendente",
     "materiais": "pendente",
     "animacoes": "pendente",
@@ -14,8 +14,10 @@
     "entregar": "pendente"
   },
   "pendencias": [],
-  "alertas": [],
-  "atualizado": "2026-12-21T20:08:57",
+  "alertas": [
+    "0:58 Pedro diz as/os lembretes: a 2.ª transcrição ouviu os; confirmar na revisão final"
+  ],
+  "atualizado": "2026-12-21T20:14:21",
   "origem": {
     "drive": "(enviado pelo chat; ainda não está no Drive)"
   },
@@ -80,5 +82,12 @@
     "ficheiro": "_CLAUDE/transcricao.json",
     "modelo": "large-v3",
     "nota": "Sem frases repetidas: 1 take por bloco. Fronteiras = pausas longas (25.8, 42.0, 57.4, 79.9, 97.7)."
+  },
+  "cortes": {
+    "ficheiro": "_CLAUDE/cortes_v01.json",
+    "duracao_h": 92.71,
+    "duracao_v": 91.19,
+    "verificacao": "rascunhos re-transcritos: nenhuma palavra perdida (só variações de grafia)",
+    "cortado": "pausas longas entre takes; Boa! final"
   }
 }
