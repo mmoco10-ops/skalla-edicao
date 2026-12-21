@@ -19,7 +19,7 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - Roteiro: existe (doc "Script do vídeo Skalla — página Conhecer"); serve para reconhecer as cenas e a grafia, nunca para mudar o que foi dito.
 - Animação: sim, densidade ALTA para começar (o Pedro quer experimentar; se não gostar, passa à versão simples: ecrã da app, 3–4 frases-chave e final com logótipo). Mais no gancho (início), contínua no corpo. Ferramenta: HyperFrames (HTML/CSS/GSAP → vídeo com transparência, por npx). Tipos: tela cheia (ecrã da app com moldura de telemóvel, final com logótipo) e sobreposição (frases-chave, ícones, setas sobre vocês). Cores e letra do perfil skalla.
 - Câmara: feita depois das animações e casada com elas. Horizontal: zoom leve (~10%) alternando nos cortes; zoom de ênfase limitado para os dois ficarem sempre no quadro (aproximar só de quem fala se o Pedro pedir). Vertical 9:16: seguir quem fala (deteção de caras, ex.: YuNet do OpenCV), um de cada vez com a cara grande; quando falam os dois juntos, abrir para os dois.
-- Som: <…>
+- Som: só voz + efeitos sonoros, SEM música de fundo. Efeitos discretos por baixo da voz, alinhados às animações (whoosh na entrada do ecrã da app, pop nas frases escritas, notificação no WhatsApp, impacto no logótipo). Fonte: Artlist do Pedro (search_sfx); mostrar e pedir "sim" antes de descarregar. Voz: nivelar e limpar ruído leve.
 - Revisões: <…>
 - Nomes: prefixo <…>; skill mestra /<…>
 
@@ -33,4 +33,4 @@ Fase atual: 2 · Atualizado em 21/12/2026
 - [ ] regras comuns
 
 ## Próximo passo
-Decisão 9: som (efeitos e música).
+Decisão 10: legendas.
