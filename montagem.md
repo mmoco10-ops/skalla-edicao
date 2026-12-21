@@ -1,6 +1,6 @@
 # Montagem do fluxo de edição
 
-Fase atual: 4 · Atualizado em 21/12/2026
+Fase atual: 5 concluída → Fase 6 (teste com o vídeo Conhecer)
 
 ## Ambiente
 - Sistema: Linux (sessão na nuvem, temporária) · Python 3.13 · FFmpeg 6.1 · Node.js 22 · Git 2.43
@@ -35,3 +35,13 @@ Fase atual: 4 · Atualizado em 21/12/2026
 
 ## Próximo passo
 Fase 4: aprovar o plano do fluxo.
+
+
+## Fluxo aprovado (21/12/2026)
+/editar (mestra) + regras comuns → edit-iniciar → edit-preparar → edit-cortes → edit-animacoes-plano → edit-materiais → edit-animacoes → edit-camara → edit-som → edit-legendas → edit-entregar
+
+## Skills escritas
+Todas (21/12/2026), em `skills/`. Scripts ainda por escrever: nascem na Fase 6, no primeiro vídeo real (estado.py, tempo.py, render.py…).
+
+## Próximo passo
+Fase 6: Pedro põe o vídeo em `Skalla Vídeos/Conhecer` no Drive → /editar → edit-iniciar.
