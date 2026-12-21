@@ -88,7 +88,7 @@ function frase(texto, chave, tIni, tFim, wordTimes){
 // ---------- cenas ----------
 const S = {};
 S.mo01 = () => {
-  const z0 = zona("justify-content:flex-end");
+  const z0 = zona("justify-content:flex-end;" + (H ? "" : "overflow:hidden;"));
   const z = el(`<div style="position:relative;display:flex;flex-direction:column;gap:${10*k}px"></div>`); z0.appendChild(z);
   const msgs = [["Grupo Louvor","Quem pode domingo?"],["Bruno","Eu posso de manhã",1],["Carla","Alguém troca comigo?"],["Daniel","Falta alguém na receção"],["Eva","Quem fica com as crianças?",1],["Filipe","Já não posso ir domingo",0,1]];
   const ts = [E[0],E[1],E[2],E[3],E[3]+0.35,E[4]];
@@ -97,7 +97,7 @@ S.mo01 = () => {
   // bolhas mais antigas sobem e escurecem (a pilha cresce)
   nodes.forEach((b,i)=>{ if(i<nodes.length-1) tl.set(b,{display:"block"},0); });
   tl.set(nodes,{display:"none"},0); nodes.forEach((b,i)=>tl.set(b,{display:"block"},ts[i]-0.001));
-  const badge = el(`<div class="badge" style="right:${-18*k}px;top:${-30*k}px;z-index:2">3</div>`); z.appendChild(badge);
+  const badge = el(`<div class="badge" style="right:${H ? -18*k : 0}px;top:${H ? -30*k : 0}px;z-index:2">3</div>`); (H ? z : z0).appendChild(badge);
   tl.fromTo(badge,{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},E[0]+0.2);
   const cnt={v:3}; tl.to(cnt,{v:47,duration:1.3,ease:"power2.out",onUpdate:()=>badge.textContent=Math.round(cnt.v)},E[3]);
   tl.to(badge,{scale:1.18,duration:.18,yoyo:true,repeat:1},E[3]+1.3);

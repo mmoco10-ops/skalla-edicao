@@ -7,17 +7,17 @@
     "cortes": "concluido",
     "animacoes_plano": "concluido",
     "materiais": "concluido",
-    "animacoes": "pendente",
-    "camara": "pendente",
-    "som": "pendente",
-    "legendas": "pendente",
-    "entregar": "pendente"
+    "animacoes": "concluido",
+    "camara": "concluido",
+    "som": "concluido",
+    "legendas": "concluido",
+    "entregar": "em_andamento"
   },
   "pendencias": [],
   "alertas": [
     "0:58 Pedro diz as/os lembretes: a 2.ª transcrição ouviu os; confirmar na revisão final"
   ],
-  "atualizado": "2026-12-21T20:16:33",
+  "atualizado": "2026-12-21T20:42:01",
   "origem": {
     "drive": "(enviado pelo chat; ainda não está no Drive)"
   },
@@ -103,5 +103,40 @@
       "dados_ficticios.json": "igreja, voluntários e mensagens inventados",
       "ecras": "feitos em HTML na etapa animacoes (ecra_painel, ecra_ia)"
     }
+  },
+  "animacoes": {
+    "pasta": "_CLAUDE/animacoes",
+    "motor": "motion/cena.html (HTML+GSAP) gravado por motion/render.js (Playwright)",
+    "formatos": [
+      "h",
+      "v"
+    ],
+    "total": 19
+  },
+  "fundo": {
+    "pedido": "trocar parede verde por fundo Skalla",
+    "recorte": "_CLAUDE/alfa_v01.mkv (RobustVideoMatting resnet50, CPU ~2-4 fps)",
+    "mesa": "mantida do original (linha y=799+10x/1920)",
+    "despill": "verde nas bordas"
+  },
+  "camara": {
+    "ficheiro": "_CLAUDE/camara_v01.json",
+    "rostos": "_CLAUDE/rostos.json (Haar, OpenCV 4)"
+  },
+  "som": {
+    "ficheiros": [
+      "_CLAUDE/som/mix_h_v01.wav",
+      "_CLAUDE/som/mix_v_v01.wav"
+    ],
+    "loudness": "-14.5 LUFS",
+    "efeitos": "64 sintetizados localmente; Artlist não usado"
+  },
+  "legendas": {
+    "ficheiros": [
+      "_CLAUDE/legendas_h_v01.json",
+      "_CLAUDE/legendas_v_v01.json"
+    ],
+    "blocos": 68,
+    "nota": "palavra-chave em #c4b5fd (o roxo #8b5cf6 perdia-se no fundo roxo)"
   }
 }

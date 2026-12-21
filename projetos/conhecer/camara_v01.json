@@ -1,0 +1,168 @@
+{
+ "h": [
+  {
+   "ini": 0,
+   "fim": 25.626,
+   "zoom": 1.0,
+   "ancora": "topo-centro"
+  },
+  {
+   "ini": 25.626,
+   "fim": 40.576,
+   "zoom": 1.1,
+   "ancora": "topo-centro"
+  },
+  {
+   "ini": 40.576,
+   "fim": 54.036,
+   "zoom": 1.0,
+   "ancora": "topo-centro"
+  },
+  {
+   "ini": 54.036,
+   "fim": 75.616,
+   "zoom": 1.1,
+   "ancora": "topo-centro"
+  },
+  {
+   "ini": 75.616,
+   "fim": 92.71,
+   "zoom": 1.0,
+   "ancora": "topo-centro"
+  }
+ ],
+ "v": [
+  {
+   "ini": 0,
+   "fim": 7.022,
+   "tipo": "segue",
+   "quem": "Mariana",
+   "cx": 1320,
+   "cy": 218,
+   "zoom": 1.055
+  },
+  {
+   "ini": 7.022,
+   "fim": 12.323,
+   "tipo": "segue",
+   "quem": "Pedro",
+   "cx": 647,
+   "cy": 221,
+   "zoom": 1.12
+  },
+  {
+   "ini": 12.323,
+   "fim": 17.585,
+   "tipo": "segue",
+   "quem": "Mariana",
+   "cx": 1300,
+   "cy": 229,
+   "zoom": 1.055
+  },
+  {
+   "ini": 17.585,
+   "fim": 33.399,
+   "tipo": "segue",
+   "quem": "Pedro",
+   "cx": 616,
+   "cy": 223,
+   "zoom": 1.12
+  },
+  {
+   "ini": 33.399,
+   "fim": 40.295,
+   "tipo": "segue",
+   "quem": "Mariana",
+   "cx": 1302,
+   "cy": 227,
+   "zoom": 1.055
+  },
+  {
+   "ini": 40.295,
+   "fim": 45.659,
+   "tipo": "segue",
+   "quem": "Pedro",
+   "cx": 638,
+   "cy": 154,
+   "zoom": 1.12
+  },
+  {
+   "ini": 45.659,
+   "fim": 53.577,
+   "tipo": "segue",
+   "quem": "Mariana",
+   "cx": 1364,
+   "cy": 224,
+   "zoom": 1.055
+  },
+  {
+   "ini": 53.577,
+   "fim": 63.085,
+   "tipo": "segue",
+   "quem": "Pedro",
+   "cx": 642,
+   "cy": 204,
+   "zoom": 1.12
+  },
+  {
+   "ini": 63.085,
+   "fim": 67.648,
+   "tipo": "segue",
+   "quem": "Mariana",
+   "cx": 1287,
+   "cy": 224,
+   "zoom": 1.055
+  },
+  {
+   "ini": 67.648,
+   "fim": 74.923,
+   "tipo": "segue",
+   "quem": "Pedro",
+   "cx": 649,
+   "cy": 200,
+   "zoom": 1.12
+  },
+  {
+   "ini": 74.923,
+   "fim": 77.147,
+   "tipo": "segue",
+   "quem": "Mariana",
+   "cx": 1306,
+   "cy": 223,
+   "zoom": 1.055
+  },
+  {
+   "ini": 77.147,
+   "fim": 82.256,
+   "tipo": "segue",
+   "quem": "Pedro",
+   "cx": 605,
+   "cy": 187,
+   "zoom": 1.12
+  },
+  {
+   "ini": 82.256,
+   "fim": 86.152,
+   "tipo": "segue",
+   "quem": "Mariana",
+   "cx": 1332,
+   "cy": 224,
+   "zoom": 1.055
+  },
+  {
+   "ini": 86.152,
+   "fim": 89.849,
+   "tipo": "segue",
+   "quem": "Pedro",
+   "cx": 610,
+   "cy": 207,
+   "zoom": 1.12
+  },
+  {
+   "ini": 89.849,
+   "fim": 91.19,
+   "tipo": "aberto",
+   "zoom": 1.055
+  }
+ ]
+}

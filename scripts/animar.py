@@ -26,5 +26,12 @@ for a in plano["animacoes"]:
     if amostra:
         n = round(dur * FPS); j["frames"] = sorted({min(n - 1, round(t * FPS) + 8) for t in ev} | {12, n // 2, n - 12}); j["out"] = out + "_amostra"
     jobs.append(j)
-jp = f"{P}/_CLAUDE/animacoes/jobs_{K}.json"; os.makedirs(os.path.dirname(jp), exist_ok=True); json.dump(jobs, open(jp, "w"), indent=1)
-subprocess.run(["node", "/home/user/skalla-edicao/motion/render.js", jp, "3"], check=True)
+jp = f"{P}/_CLAUDE/animacoes/jobs_{K}.json"; os.makedirs(os.path.dirname(jp), exist_ok=True)
+tmp = jp.replace(".json", "_agora.json"); json.dump(jobs, open(tmp, "w"), indent=1)
+if not amostra:  # a lista oficial junta o que foi gravado agora com o que já existia
+    antigos = {j["id"]: j for j in json.load(open(jp))} if os.path.exists(jp) else {}
+    for j in jobs: antigos[j["id"]] = j
+    ordem = [a["id"] for a in plano["animacoes"]]
+    json.dump([antigos[i] for i in ordem if i in antigos], open(jp, "w"), indent=1)
+if "--so-lista" not in sys.argv:
+    subprocess.run(["node", "/home/user/skalla-edicao/motion/render.js", tmp, "3"], check=True)

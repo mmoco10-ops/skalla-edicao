@@ -1,0 +1,777 @@
+[
+{
+"id": "l001",
+"ini": 0.25,
+"fim": 0.85,
+"palavras": [
+"Na",
+"sua",
+"igreja"
+],
+"chave": 2,
+"quem": "Mariana"
+},
+{
+"id": "l002",
+"ini": 0.85,
+"fim": 2.071,
+"palavras": [
+"organizar",
+"escalas",
+"ainda"
+],
+"chave": 1,
+"quem": "Mariana"
+},
+{
+"id": "l003",
+"ini": 2.071,
+"fim": 3.251,
+"palavras": [
+"significa",
+"enviar",
+"dezenas"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l004",
+"ini": 3.251,
+"fim": 3.931,
+"palavras": [
+"de",
+"mensagens"
+],
+"chave": 1,
+"quem": "Mariana"
+},
+{
+"id": "l005",
+"ini": 3.931,
+"fim": 5.151,
+"palavras": [
+"esperar",
+"respostas"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l006",
+"ini": 5.151,
+"fim": 5.992,
+"palavras": [
+"e",
+"resolver",
+"trocas"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l007",
+"ini": 5.992,
+"fim": 6.332,
+"palavras": [
+"à",
+"última"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l008",
+"ini": 6.332,
+"fim": 7.092,
+"palavras": [
+"da",
+"hora"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l009",
+"ini": 7.092,
+"fim": 8.012,
+"palavras": [
+"Nós",
+"conhecemos",
+"muito"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l010",
+"ini": 8.012,
+"fim": 9.092,
+"palavras": [
+"bem",
+"essa",
+"realidade"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l011",
+"ini": 9.092,
+"fim": 9.333,
+"palavras": [
+"e",
+"foi"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l012",
+"ini": 9.333,
+"fim": 9.673,
+"palavras": [
+"por",
+"isso"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l013",
+"ini": 9.673,
+"fim": 10.413,
+"palavras": [
+"que",
+"nós",
+"criamos"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l014",
+"ini": 10.413,
+"fim": 12.393,
+"palavras": [
+"o",
+"Skalla"
+],
+"chave": 1,
+"quem": "Pedro"
+},
+{
+"id": "l015",
+"ini": 12.393,
+"fim": 13.094,
+"palavras": [
+"Todos",
+"os",
+"meses"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l016",
+"ini": 13.094,
+"fim": 13.514,
+"palavras": [
+"é",
+"a",
+"mesma"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l017",
+"ini": 13.514,
+"fim": 14.074,
+"palavras": [
+"coisa"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l018",
+"ini": 14.074,
+"fim": 15.074,
+"palavras": [
+"Criar",
+"escalas"
+],
+"chave": 1,
+"quem": "Mariana"
+},
+{
+"id": "l019",
+"ini": 15.074,
+"fim": 16.374,
+"palavras": [
+"confirmar",
+"disponibilidades"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l020",
+"ini": 16.374,
+"fim": 17.655,
+"palavras": [
+"enviar",
+"mensagens"
+],
+"chave": 1,
+"quem": "Mariana"
+},
+{
+"id": "l021",
+"ini": 17.655,
+"fim": 18.015,
+"palavras": [
+"E",
+"basta"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l022",
+"ini": 18.015,
+"fim": 18.575,
+"palavras": [
+"uma",
+"pessoa",
+"não"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l023",
+"ini": 18.575,
+"fim": 19.635,
+"palavras": [
+"poder",
+"e",
+"começa"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l024",
+"ini": 19.635,
+"fim": 20.556,
+"palavras": [
+"tudo",
+"de",
+"novo"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l025",
+"ini": 20.556,
+"fim": 20.836,
+"palavras": [
+"No",
+"meio"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l026",
+"ini": 20.836,
+"fim": 21.276,
+"palavras": [
+"de",
+"muita"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l027",
+"ini": 21.276,
+"fim": 22.056,
+"palavras": [
+"organização"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l028",
+"ini": 25.643,
+"fim": 26.143,
+"palavras": [
+"O",
+"Skalla"
+],
+"chave": 1,
+"quem": "Pedro"
+},
+{
+"id": "l029",
+"ini": 26.143,
+"fim": 26.884,
+"palavras": [
+"é",
+"uma",
+"aplicação"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l030",
+"ini": 26.884,
+"fim": 27.624,
+"palavras": [
+"criada",
+"para"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l031",
+"ini": 33.469,
+"fim": 33.889,
+"palavras": [
+"E",
+"criar"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l032",
+"ini": 40.946,
+"fim": 41.666,
+"palavras": [
+"publica"
+],
+"chave": 0,
+"quem": "Pedro"
+},
+{
+"id": "l033",
+"ini": 41.666,
+"fim": 42.467,
+"palavras": [
+"e",
+"cada",
+"voluntário"
+],
+"chave": 2,
+"quem": "Pedro"
+},
+{
+"id": "l034",
+"ini": 42.467,
+"fim": 43.467,
+"palavras": [
+"recebe",
+"a",
+"sua"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l035",
+"ini": 43.467,
+"fim": 44.568,
+"palavras": [
+"escala",
+"diretamente"
+],
+"chave": 0,
+"quem": "Pedro"
+},
+{
+"id": "l036",
+"ini": 44.568,
+"fim": 45.729,
+"palavras": [
+"no",
+"seu",
+"WhatsApp"
+],
+"chave": 2,
+"quem": "Pedro"
+},
+{
+"id": "l037",
+"ini": 45.729,
+"fim": 46.59,
+"palavras": [
+"E",
+"atenção"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l038",
+"ini": 46.59,
+"fim": 47.35,
+"palavras": [
+"os",
+"voluntários",
+"não"
+],
+"chave": 1,
+"quem": "Mariana"
+},
+{
+"id": "l039",
+"ini": 47.35,
+"fim": 48.011,
+"palavras": [
+"precisam",
+"de",
+"criar"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l040",
+"ini": 48.011,
+"fim": 49.011,
+"palavras": [
+"conta",
+"nem",
+"instalar"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l041",
+"ini": 49.011,
+"fim": 50.172,
+"palavras": [
+"nenhuma",
+"aplicação"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l042",
+"ini": 50.172,
+"fim": 50.873,
+"palavras": [
+"Eles",
+"recebem",
+"tudo"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l043",
+"ini": 50.873,
+"fim": 51.513,
+"palavras": [
+"no",
+"seu",
+"WhatsApp"
+],
+"chave": 2,
+"quem": "Mariana"
+},
+{
+"id": "l044",
+"ini": 51.513,
+"fim": 51.993,
+"palavras": [
+"que",
+"já",
+"usam"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l045",
+"ini": 51.993,
+"fim": 53.254,
+"palavras": [
+"diariamente"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l046",
+"ini": 59.852,
+"fim": 63.155,
+"palavras": [
+"do",
+"seu",
+"telemóvel"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l047",
+"ini": 63.155,
+"fim": 63.935,
+"palavras": [
+"Seja",
+"no",
+"louvor"
+],
+"chave": 2,
+"quem": "Mariana"
+},
+{
+"id": "l048",
+"ini": 63.935,
+"fim": 64.656,
+"palavras": [
+"na",
+"receção"
+],
+"chave": 1,
+"quem": "Mariana"
+},
+{
+"id": "l049",
+"ini": 64.656,
+"fim": 65.436,
+"palavras": [
+"nas",
+"crianças"
+],
+"chave": 1,
+"quem": "Mariana"
+},
+{
+"id": "l050",
+"ini": 65.436,
+"fim": 66.217,
+"palavras": [
+"na",
+"multimédia"
+],
+"chave": 1,
+"quem": "Mariana"
+},
+{
+"id": "l051",
+"ini": 66.217,
+"fim": 66.798,
+"palavras": [
+"em",
+"qualquer",
+"outra"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l052",
+"ini": 66.798,
+"fim": 67.578,
+"palavras": [
+"equipa"
+],
+"chave": null,
+"quem": "Mariana"
+},
+{
+"id": "l053",
+"ini": 67.718,
+"fim": 68.579,
+"palavras": [
+"O",
+"Skalla",
+"ajuda"
+],
+"chave": 1,
+"quem": "Pedro"
+},
+{
+"id": "l054",
+"ini": 68.579,
+"fim": 69.18,
+"palavras": [
+"a",
+"manter",
+"tudo"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l055",
+"ini": 69.18,
+"fim": 70.06,
+"palavras": [
+"organizado"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l056",
+"ini": 70.06,
+"fim": 70.601,
+"palavras": [
+"para",
+"que",
+"todos"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l057",
+"ini": 70.601,
+"fim": 71.862,
+"palavras": [
+"saibam",
+"onde",
+"serve"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l058",
+"ini": 71.862,
+"fim": 72.022,
+"palavras": [
+"e",
+"os"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l059",
+"ini": 72.022,
+"fim": 73.043,
+"palavras": [
+"responsáveis",
+"deixem"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l060",
+"ini": 73.043,
+"fim": 73.703,
+"palavras": [
+"de",
+"ir",
+"atrás"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l061",
+"ini": 73.703,
+"fim": 74.993,
+"palavras": [
+"de",
+"confirmações"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l062",
+"ini": 77.217,
+"fim": 78.499,
+"palavras": [
+"Experimente",
+"durante",
+"30"
+],
+"chave": 2,
+"quem": "Pedro"
+},
+{
+"id": "l063",
+"ini": 86.222,
+"fim": 87.024,
+"palavras": [
+"Clique",
+"no",
+"botão"
+],
+"chave": 2,
+"quem": "Pedro"
+},
+{
+"id": "l064",
+"ini": 87.024,
+"fim": 87.485,
+"palavras": [
+"e",
+"descubra"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l065",
+"ini": 87.485,
+"fim": 88.546,
+"palavras": [
+"uma",
+"forma",
+"simples"
+],
+"chave": 2,
+"quem": "Pedro"
+},
+{
+"id": "l066",
+"ini": 88.546,
+"fim": 89.147,
+"palavras": [
+"de",
+"ajudar",
+"quem"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l067",
+"ini": 89.147,
+"fim": 89.919,
+"palavras": [
+"serve"
+],
+"chave": null,
+"quem": "Pedro"
+},
+{
+"id": "l068",
+"ini": 89.919,
+"fim": 90.71,
+"palavras": [
+"Até",
+"já"
+],
+"chave": null,
+"quem": "ambos"
+}
+]
