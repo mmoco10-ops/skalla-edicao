@@ -6,7 +6,7 @@ Uso: montar.py <pasta> <h|v> <saida.mp4> [--rascunho] [--de SEG] [--ate SEG]
 - Bordas sem auréola: composição com a placa limpa da parede -> out = im + (1-a)*(fundo_novo - parede).
 - Transições entre takes: slide com swipe (8 fotogramas, desfoque de movimento), direção = camara_v02 'dirs'.
 Tudo em tempo de saída; os ficheiros de cada etapa estão em _CLAUDE/."""
-import sys, json, subprocess, os
+import os, sys, json, subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -14,7 +14,8 @@ P, K, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 RASC = "--rascunho" in sys.argv
 SEM_LEDS = "--sem-leds" in sys.argv      # cenário sem os tubos de luz laterais
 LIMPO = "--limpo" in sys.argv
-CHAO = "--luz-chao" in sys.argv          # luz a subir do chão atrás da mesa: azul à esquerda, roxa à direita
+ANTIGO = "--leds" in sys.argv            # cenário antigo, com os tubos de luz laterais
+CHAO = not (ANTIGO or SEM_LEDS or "--profundo" in sys.argv)   # PADRÃO: luz a subir do chão atrás da mesa: azul à esquerda, roxa à direita
 PROF = "--profundo" in sys.argv          # cenário com profundidade: fundo desfocado (bokeh), paralaxe, sombra e luz de contorno            # só o cenário: plano aberto fixo, sem animações nem legendas
 ATE = float(sys.argv[sys.argv.index("--ate") + 1]) if "--ate" in sys.argv else None
 DE = float(sys.argv[sys.argv.index("--de") + 1]) if "--de" in sys.argv else 0.0
@@ -70,7 +71,7 @@ def cenario_luz_chao(w, h):
         return (np.exp(-((x - cx) ** 2) / (2 * lg ** 2)) * np.exp(-d / alt))[..., None] * np.array(cor, np.float32) / 255 * forca
     bg += sobe(200, (48, 92, 255), 2.1, 190, .36, 330) + sobe(1720, (158, 66, 246), 2.1, 190, .36, 330)
     bg += sobe(960, (104, 80, 250), 1.0, 300, .22, 330)                           # os dois tons misturam-se ao centro
-    bg = 1 - np.exp(-1.15 * bg)                                                    # sem zonas queimadas
+    bg = 1 - np.exp(-1.35 * bg)                                                    # sem zonas queimadas
     bg += np.random.default_rng(3).normal(0, 1.1 / 255, (h, w, 1)).astype(np.float32)   # grão leve: evita faixas no degradê
     return np.clip(bg, 0, 1).astype(np.float32)
 if PROF: BGS = cenario_profundo(STW, STH)
@@ -108,11 +109,27 @@ def leitor(src, pix):
 pv = leitor(f"{P}/skallavideo.MOV", "rgb24"); pa = leitor(f"{C}/alfa_v01.mkv", "gray")
 FB, AB = SW * SH * 3, SW * SH
 
+# ---------- luz e cor da gravação ----------
+CLARO = float(os.environ.get("CLARO", .75))     # 0 = como foi gravado; .75 = padrão; 1 = forte
+_g = 1 + (np.array([.955, 1.035, 1.20], np.float32) - 1) * min(CLARO * 1.34, 1)      # tira o amarelo da luz da sala
+def clarear(im):
+    """corrige o amarelo e levanta sobretudo os tons médios (pele); pretos ficam pretos, altas luzes não queimam.
+    Só depende do brilho de cada ponto (nunca da zona do ecrã), senão aparece uma linha nas mangas junto à mesa."""
+    im = np.clip(im * _g, 0, None)
+    y = (im @ np.array([.2126, .7152, .0722], np.float32))[..., None]
+    ganho = np.clip(y, 1e-3, 1) ** (-.36 * CLARO)
+    p = np.clip((y - .03) / .27, 0, 1); p = p * p * (3 - 2 * p)         # quanto do ganho entra: pouco nos pretos
+    o = im * (1 + (np.minimum(ganho, 1.6) - 1) * (.35 + .65 * p))
+    k = .80
+    def ombro(v): return np.where(v > k, k + (1 - k) * (1 - np.exp(-(v - k) / (1 - k))), v)
+    m = o.max(2, keepdims=True)
+    return np.clip(.45 * o * ombro(m) / np.maximum(m, 1e-4) + .55 * ombro(o), 0, 1).astype(np.float32)
+
 def compor(im, al):
     """palco (STH x STW): fundo novo + pessoa sem auréola + topo do cabelo reconstruído"""
     al2 = al[..., 0]
     a = np.clip((cv2.GaussianBlur(al2, (0, 0), 1.0) - .22) / .7, 0, 1)[..., None] ** 1.15   # borda suave, sem o brilho de fora
-    im = np.clip((im - 0.5) * 1.03 + 0.495, 0, 1)
+    im = clarear(im)
     # cor das bordas = cor da pessoa mais próxima (tira a parede sem endurecer o contorno)
     core = (al2 > .97).astype(np.float32)
     num = cv2.GaussianBlur(im * core[..., None], (0, 0), 5); den = cv2.GaussianBlur(core, (0, 0), 5)[..., None]
