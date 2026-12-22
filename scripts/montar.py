@@ -14,6 +14,7 @@ P, K, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 RASC = "--rascunho" in sys.argv
 SEM_LEDS = "--sem-leds" in sys.argv      # cenário sem os tubos de luz laterais
 LIMPO = "--limpo" in sys.argv
+CHAO = "--luz-chao" in sys.argv          # luz a subir do chão atrás da mesa: azul à esquerda, roxa à direita
 PROF = "--profundo" in sys.argv          # cenário com profundidade: fundo desfocado (bokeh), paralaxe, sombra e luz de contorno            # só o cenário: plano aberto fixo, sem animações nem legendas
 ATE = float(sys.argv[sys.argv.index("--ate") + 1]) if "--ate" in sys.argv else None
 DE = float(sys.argv[sys.argv.index("--de") + 1]) if "--de" in sys.argv else 0.0
@@ -60,7 +61,20 @@ def cenario_profundo(w, h):
     bok = cv2.GaussianBlur(bok, (0, 0), 6); bg = 1 - (1 - bg) * (1 - bok)
     bg += glow(SW * .5, SH * .8, SW * .6, (120, 90, 200), .10)                     # névoa junto à mesa
     return np.clip(cv2.GaussianBlur(bg, (0, 0), 2), 0, 1)
+def cenario_luz_chao(w, h):
+    """parede escura banhada por duas luzes pousadas no chão (escondidas pela mesa), a abrir e a perder força para cima"""
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32); x -= PADX; y -= PADY
+    bg = np.zeros((h, w, 3), np.float32) + np.array([13, 11, 25], np.float32) / 255
+    def sobe(cx, cor, forca, larg, abre, alt, yb=930):
+        d = np.clip(yb - y, 0, None); lg = larg + abre * d
+        return (np.exp(-((x - cx) ** 2) / (2 * lg ** 2)) * np.exp(-d / alt))[..., None] * np.array(cor, np.float32) / 255 * forca
+    bg += sobe(200, (48, 92, 255), 2.1, 190, .36, 330) + sobe(1720, (158, 66, 246), 2.1, 190, .36, 330)
+    bg += sobe(960, (104, 80, 250), 1.0, 300, .22, 330)                           # os dois tons misturam-se ao centro
+    bg = 1 - np.exp(-1.15 * bg)                                                    # sem zonas queimadas
+    bg += np.random.default_rng(3).normal(0, 1.1 / 255, (h, w, 1)).astype(np.float32)   # grão leve: evita faixas no degradê
+    return np.clip(bg, 0, 1).astype(np.float32)
 if PROF: BGS = cenario_profundo(STW, STH)
+if CHAO: BGS = cenario_luz_chao(STW, STH)
 BGsrc = BGS[PADY:, PADX:PADX + SW]
 VIG = None
 yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
