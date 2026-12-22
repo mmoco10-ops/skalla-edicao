@@ -1,0 +1,53 @@
+{
+ "projeto": "conhecer2",
+ "perfil": "skalla",
+ "etapas": {
+  "iniciar": "aguardando_pedro",
+  "preparar": "em_andamento",
+  "cortes": "pendente",
+  "animacoes_plano": "pendente",
+  "materiais": "pendente",
+  "animacoes": "pendente",
+  "camara": "pendente",
+  "som": "pendente",
+  "legendas": "pendente",
+  "entregar": "pendente"
+ },
+ "pendencias": [
+  {
+   "id": "p01",
+   "etapa": "iniciar",
+   "texto": "Ficheiro chegou em 720p / 2,2 Mbps: pedir o original (4K ou 1080p) antes de montar",
+   "resolvida": false
+  },
+  {
+   "id": "p02",
+   "etapa": "iniciar",
+   "texto": "Inspirações do Pedro: a receber e analisar antes do plano",
+   "resolvida": false
+  }
+ ],
+ "ficheiros": [
+  {
+   "nome": "video_720p.mp4",
+   "dur": 97.234,
+   "res": "1280x720",
+   "fps": "30 (variável, média 29,99)"
+  }
+ ],
+ "formatos": [
+  "16:9",
+  "9:16"
+ ],
+ "pessoas": {
+  "esquerda": "Pedro",
+  "direita": "Mariana"
+ },
+ "cortes_do_pedro_s": [
+  12.03,
+  26.63,
+  50.8,
+  66.63,
+  79.43
+ ]
+}
