@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8">
+<script src="node_modules/gsap/dist/gsap.min.js"></script><script src="tres.js"></script><script src="cenas.js"></script>
+<style>
+@font-face{font-family:Outfit;src:url("fonts/Outfit.ttf");font-weight:100 900}
+@font-face{font-family:Serifa;src:url("fonts/InstrumentSerif-Italic.woff2");font-style:italic}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;overflow:hidden;font-family:Outfit;color:#fff;-webkit-font-smoothing:antialiased}
+#palco,.camada,canvas{position:absolute;left:0;top:0}
+.camada{width:100%;height:100%}
+.gig{position:absolute;left:0;white-space:nowrap;font-weight:800;letter-spacing:-.045em;line-height:.8;transform-origin:0 100%}
+.gig .m{display:inline-block;overflow:hidden;padding:.24em .035em .22em 0;margin:-.18em -.035em -.2em 0}
+.gig .l.ponto{background:none!important;color:#8b5cf6!important}
+.gig .l{display:inline-block;background:linear-gradient(180deg,#fff 30%,#c9bcff 100%);-webkit-background-clip:text;color:transparent;padding:.24em .05em .24em 0;margin:-.24em -.05em -.24em 0}
+.ser{position:absolute;font-family:Serifa;font-style:italic;letter-spacing:-.02em;line-height:1;white-space:nowrap;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.ser .m{display:inline-block;overflow:hidden;padding:.05em .06em .16em 0}.ser .l{display:inline-block}
+.pn{position:absolute;border-radius:34px;overflow:hidden;background:#110f1a;border:2px solid rgba(167,139,250,.75);box-shadow:0 0 70px rgba(124,92,246,.55),inset 0 0 60px rgba(124,92,246,.12);-webkit-mask-image:linear-gradient(#000 72%,transparent 100%)}
+.tela{position:absolute;inset:0;background:#110f1a;padding:34px 30px;display:flex;flex-direction:column;gap:16px}
+.tela h3{font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.tela small{font-size:21px;color:#a19bb5;font-weight:500}
+.li{display:flex;align-items:center;gap:16px;background:#1d1a28;border:1.5px solid #2f2a40;border-radius:18px;padding:14px 16px;font-size:26px;font-weight:600}
+.li i{font-style:normal;margin-left:auto;width:34px;height:34px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:20px}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex:none}
+.leg{position:absolute;transform:translateX(-50%);font-weight:600;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6)}
+</style></head><body><div id="palco"><div class="camada" id="tras"></div><canvas id="gl"></canvas><div class="camada" id="frente"></div></div>
+<script>
+const CFG=window.__CFG||{fmt:"h",legendas:[]},H=CFG.fmt==="h",W=H?1920:1080,HH=H?1080:1920,D=CFG.dur;const s=x=>{let o=0;for(const[a,b]of CFG.seg){if(x<a/30)return o/30;if(x<b/30)return o/30+x-a/30;o+=b-a}return o/30},oe=247/30,JAN=[[2.7,7.4],[12,17]],janela=(a,b)=>JAN.push([a,b]);
+const $=q=>document.querySelector(q),tras=$("#tras"),frente=$("#frente");
+$("#palco").style.cssText=`width:${W}px;height:${HH}px;overflow:hidden`;
+const el=h=>{const d=document.createElement("div");d.innerHTML=h.trim();return d.firstElementChild};
+const tl=gsap.timeline({paused:true});
+window.pronto=(async()=>{
+await Promise.all([document.fonts.load("800 40px Outfit"),document.fonts.load("600 40px Outfit"),document.fonts.load("italic 40px Serifa")]);
+// ---------- títulos gigantes (atrás das pessoas) ----------
+const letras=t=>[...t].map(c=>`<span class="m"><span class="l">${c===" "?"&nbsp;":c}</span></span>`).join("");
+function gigante(txt,larg,x,base,sy,ini,fim,o={}){           // larg = largura final em px; base = y do fundo das letras
+  const g=el(`<div class="gig" style="font-size:400px">${letras(txt)}</div>`);tras.appendChild(g);
+  const fs=400*larg/g.getBoundingClientRect().width;g.style.fontSize=fs+"px";const h=g.offsetHeight;
+  g.style.left=x+"px";g.style.top=(base-h)+"px";gsap.set(g,{scaleY:sy});if(o.cor)g.querySelectorAll(".l").forEach(l=>l.style.backgroundImage=`linear-gradient(180deg,#fff 25%,${o.cor} 95%)`);
+  const L=g.querySelectorAll(".l");tl.fromTo(L,{yPercent:135},{yPercent:0,duration:o.d||.55,ease:"expo.out",stagger:o.st??.045},ini);
+  tl.set(g,{visibility:"hidden"},0).set(g,{visibility:"visible"},ini-.001);
+  if(o.troca)tl.to(L,{yPercent:-135,duration:.26,ease:"power3.in",stagger:.01},fim-.32).set(g,{visibility:"hidden"},fim);else tl.to(g,{opacity:0,filter:"blur(24px)",duration:.35,ease:"power2.in"},fim-.35).set(g,{visibility:"hidden"},fim);return g;}
+function serifa(txt,fs,x,y,ini,fim,o={}){
+  const s=el(`<div class="ser" style="font-size:${fs}px;${o.c?`left:0;width:100%;text-align:center`:`left:${x}px`};top:${y}px;color:${o.cor||"#fff"}">${txt.split(" ").map(p=>`<span class="m"><span class="l">${p}</span></span>`).join(" ")}</div>`);(o.pai||tras).appendChild(s);
+  tl.fromTo(s.querySelectorAll(".l"),{yPercent:120},{yPercent:0,duration:.5,ease:"expo.out",stagger:o.st??.09},ini);
+  tl.set(s,{visibility:"hidden"},0).set(s,{visibility:"visible"},ini-.001);
+  tl.to(s,{opacity:0,filter:"blur(14px)",duration:.3,ease:"power2.in"},fim-.3).set(s,{visibility:"hidden"},fim);return s;}
+// 1. gancho
+if(H)serifa("Ainda organiza à mão as",92,66,6,.12,3.1);else{serifa("Ainda organiza",150,56,190,.12,3.1);serifa("à mão as",150,56,330,.3,3.1);}
+const g1=gigante("ESCALAS?",H?1830:1000,H?46:40,H?480:985,H?1:2.0,.3,7.2);
+tl.to(g1,{opacity:.16,duration:.5},3.0);
+// 2. Skalla
+const halo=el(`<div style="position:absolute;left:${W/2-900}px;top:${(H?300:700)-600}px;width:1800px;height:1200px;background:radial-gradient(closest-side,rgba(139,92,246,.75),rgba(90,90,255,.25) 55%,transparent)"></div>`);tras.appendChild(halo);
+tl.fromTo(halo,{opacity:0,scale:.4},{opacity:1,scale:1,duration:.45,ease:"expo.out"},10.72);tl.to(halo,{opacity:0,duration:.25},11.8);
+const g2=gigante("SKALLA.",H?1830:1000,H?46:40,H?470:985,H?1.04:2.1,10.68,12.02,{st:.035,d:.5});
+g2.querySelectorAll(".l")[6].classList.add("ponto");
+// 3. todos os meses
+serifa(H?"Todos os meses":"Todos os meses",H?150:170,0,H?18:70,12.1,16.75,{c:1});
+// 5. tudo num só lugar
+serifa("Tudo num só",H?100:180,H?120:66,H?4:300,23.42+oe,s(35.24));
+gigante("LUGAR.",H?1660:1000,H?110:40,H?520:985,H?1:1.75,23.9+oe,s(35.24),{st:.05}).querySelectorAll(".l")[5].classList.add("ponto");
+// ---------- ecrãs inclinados atrás das cabeças ----------
+const COR=["#7c3aed","#2563eb","#db2777","#059669","#d97706","#0891b2"];
+const av=(n,i)=>`<div class="av" style="background:${COR[i%6]}">${n.split(" ").map(x=>x[0]).join("")}</div>`;
+const vol=["Ana Costa","Bruno Lima","Carla Dias","Rui Matos","Eva Martins"];
+const TELA={
+ logo:`<div class="tela" style="background:radial-gradient(circle at 50% 35%,#7c5cf6,#2a1c6b 75%);align-items:center;justify-content:flex-start;padding-top:${H?44:150}px"><div style="font-size:92px;font-weight:800;letter-spacing:-.04em">SKALLA<span style="color:#d6c9ff">.</span></div><div style="font-size:22px;letter-spacing:.2em;font-weight:600;opacity:.85">ESCALAS PARA IGREJAS</div></div>`,
+ simples:`<div class="tela" style="background:#f4f2fa;color:#15131d;align-items:center;padding-top:${H?34:120}px"><div style="font-family:Serifa;font-style:italic;font-size:92px;line-height:.95;text-align:center">mais${H?" ":"<br>"}simples</div><div style="margin-top:18px;background:#7c5cf6;color:#fff;border-radius:20px;padding:20px 38px;font-size:32px;font-weight:700">Publicar escala</div></div>`,
+ vol:`<div class="tela"><small>Igreja Exemplo</small><h3>Voluntários</h3>${vol.map((n,i)=>`<div class="li">${av(n,i)}${n}<i>✓</i></div>`).join("")}</div>`,
+ escala:`<div class="tela"><small>Janeiro</small><h3>Escala do mês</h3>${[["Dom 3","Louvor"],["Dom 10","Receção"],["Seg 11","Ensaio"],["Dom 17","Crianças"]].map(([d,m],i)=>`<div class="li" style="${i==1?"border-color:#8b5cf6":""}"><span style="color:#c4b5fd;width:92px">${d}</span>${m}<span style="margin-left:auto;display:flex">${[0,1,2].map(j=>`<span style="margin-left:-14px">${av(vol[(i+j)%5],i+j)}</span>`).join("")}</span></div>`).join("")}</div>`,
+ cal:`<div class="tela"><small>2027</small><h3>Janeiro</h3><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:6px">${Array.from({length:25},(_,i)=>`<div style="aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:600;background:${[2,9,10,16,23].includes(i)?"#7c5cf6":"#1d1a28"}">${i+1}</div>`).join("")}</div></div>`,
+ wa:`<div class="tela" style="background:#0b141a"><div style="display:flex;gap:14px;align-items:center"><div class="av" style="background:#25d366;width:58px;height:58px;font-size:26px">S</div><div><div style="font-size:28px;font-weight:700">Igreja Exemplo</div><small>agora mesmo</small></div></div><div style="background:#1f2c34;border-radius:6px 24px 24px 24px;padding:22px;font-size:27px;line-height:1.4">Olá Bruno! Foste escalado:<br><b>Dom, 10 jan · 10:00</b><br>Louvor, guitarra</div><div style="background:#005c4b;border-radius:24px 24px 6px 24px;padding:16px 24px;font-size:27px;align-self:flex-end">Obrigado, lá estarei</div></div>`};
+const mundo=el(`<div class="camada" style="perspective:${H?1700:1500}px;perspective-origin:50% ${H?35:30}%"></div>`);tras.appendChild(mundo);
+const ph=H?720:860,py=H?26:96;
+function painel(cx,ry,rz,z,telas,ini,pw=H?500:470){const p=el(`<div class="pn" style="width:${pw}px;height:${ph}px;left:${cx-pw/2}px;top:${py}px"></div>`);mundo.appendChild(p);
+  gsap.set(p,{rotationY:ry,rotationZ:rz,z});
+  tl.fromTo(p,{opacity:0,y:-420,rotationX:-55},{opacity:1,y:0,rotationX:0,duration:.7,ease:"back.out(1.15)"},ini);
+  tl.to(p,{rotationY:ry*.72,y:"+=14",duration:23.3+oe-ini-.7,ease:"sine.inOut"},ini+.7);
+  tl.to(p,{opacity:0,y:-300,rotationX:35,z:z-700,duration:.4,ease:"power3.in"},23.05+oe);
+  tl.set(p,{visibility:"hidden"},0).set(p,{visibility:"visible"},ini-.001).set(p,{visibility:"hidden"},23.46+oe);
+  telas.forEach(([n,t],i)=>{const s=el(TELA[n]);p.appendChild(s);if(i)tl.fromTo(s,{yPercent:104},{yPercent:0,duration:.42,ease:"expo.out"},t)});}
+painel(H?300:70,H?30:34,-3,H?-40:-120,H?[["cal"],["vol",20.45+oe]]:[["cal"]],17.1+oe);
+painel(H?1620:1010,H?-30:-34,3,H?-40:-120,[["wa"],["cal",22.5+oe]],17.22+oe);
+painel(W/2,0,0,H?-140:-60,[["logo"],["simples",19.4+oe],...(H?[]:[["vol",20.55+oe]]),["escala",22.45+oe]],16.9+oe,H?860:470);
+// ---------- 3D a sério ----------
+const R=new THREE.WebGLRenderer({canvas:$("#gl"),alpha:true,antialias:true,preserveDrawingBuffer:true});R.setSize(W,HH,false);R.setClearColor(0,0);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.74;
+const cena=new THREE.Scene();cena.environment=new THREE.PMREMGenerator(R).fromScene(new THREE.RoomEnvironment(),.04).texture;cena.environmentIntensity=.55;
+const fov=32,cz=HH/2/Math.tan(fov/2*Math.PI/180),cam=new THREE.PerspectiveCamera(fov,W/HH,50,12000);cam.position.z=cz;
+const lz=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);cena.add(l)};lz(0xffffff,2.2,300,900,900);lz(0x9b5cff,2.6,-1200,-200,300);lz(0x3f6bff,2.6,1200,-200,300);
+const px=(x,y)=>[x-W/2,HH/2-y];
+const tex=(w,h,f)=>{const c=document.createElement("canvas");c.width=w*2;c.height=h*2;const g=c.getContext("2d");g.scale(2,2);f(g);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const mat=c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.28,metalness:.05,clearcoat:1,clearcoatRoughness:.18});
+const caixa=(w,h,d,r,m)=>new THREE.Mesh(new THREE.RoundedBoxGeometry(w,h,d,8,r),m);
+const cara=(w,h,z,t)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,depthWrite:false}));p.position.z=z;p.renderOrder=2;return p};
+const objs=[];
+function balao(nome,txt,cor,tinta,x,y,z,s,ini,rot){const w=H?430:470,h=132,g=new THREE.Group(),m=mat(cor);g.add(caixa(w,h,46,22.9,m));
+  const c=caixa(40,40,34,8,m);c.rotation.z=Math.PI/4;c.position.set(-w/2+52,-h/2+4,0);g.add(c);
+  if(txt)g.add(cara(w,h,23.6,tex(w,h,k=>{k.fillStyle=tinta;k.globalAlpha=.75;k.font="600 23px Outfit";k.fillText(nome,30,46);k.globalAlpha=1;k.font="600 "+(H?33:36)+"px Outfit";k.fillText(txt,30,92)})));
+  else g.add(cara(w,h,23.6,tex(w,h,k=>{k.fillStyle=tinta;k.globalAlpha=.5;[[30,40,170],[30,74,300]].forEach(([a,b,c])=>{k.beginPath();k.roundRect(a,b,c,16,8);k.fill()})})));
+  cena.add(g);const [X,Y]=px(x,y),f=(cz-z)/cz;                     // f: compensa a perspetiva
+  objs.push(t=>{const v=t>ini&&t<7.35;g.visible=v;if(!v)return;const p=gsap.parseEase("back.out(1.3)")(Math.min(1,(t-ini)/.7)),q=gsap.parseEase("power3.in")(Math.max(0,Math.min(1,(t-6.75)/.55)));
+    const tr=t>5.65&&t<6.35?Math.sin(t*75)*7*(1-(t-5.65)/.7):0;
+    g.position.set(X*f+tr,(Y+Math.sin(t*1.5+x)*9)*f+(1-p)*-500-q*900,z-(1-p)*2600);g.rotation.set(rot[0]+(1-p)*1.4+q*1.2,rot[1]+Math.sin(t*1.1+y)*.08+(1-p)*-1.6,rot[2]+q*.7);g.scale.setScalar(s);
+    m.color.setHex(cor);if(txt&&cor!==LI&&t>5.6)m.color.lerp(new THREE.Color(0xd81f3a),Math.min(1,(t-5.6)/.2));});}
+const LI=0xcfc3ff,RO=0x6a43f0,AZ=0x3560f0;
+const B=H?[["Bruno","Quem pode domingo?",RO,"#fff",262,190,0,.98,2.75,[.05,.32,.05]],["Carla","Alguém troca comigo?",LI,"#1b1530",1668,150,0,.98,3.0,[.05,-.32,-.04]],
+ ["Daniel","Falta alguém na receção",AZ,"#fff",268,385,-60,1,3.25,[-.02,.36,-.05]],["Eva","Já não posso ir!",RO,"#fff",1655,345,-30,1,3.5,[-.03,-.34,.05]],["","",LI,"#1b1530",965,120,-500,.95,2.95,[.1,.1,.1]],["","",RO,"#fff",560,70,-700,.9,3.15,[0,.3,-.12]],["","",AZ,"#fff",1330,75,-700,.9,3.3,[0,-.3,.12]],["","",AZ,"#fff",90,560,-600,.9,3.4,[0,.3,.1]],["","",LI,"#1b1530",1830,540,-600,.9,3.6,[0,-.3,-.1]],["","",RO,"#fff",950,330,-900,1,3.7,[0,0,-.1]]]
+:[["Bruno","Quem pode domingo?",RO,"#fff",300,330,0,1.05,2.75,[.05,.25,.05]],["Carla","Alguém troca comigo?",LI,"#1b1530",760,500,0,1.05,3.0,[.05,-.25,-.05]],
+ ["Daniel","Falta alguém na receção",AZ,"#fff",310,670,-40,1.05,3.25,[-.02,.28,-.04]],["Eva","Já não posso ir!",RO,"#fff",790,820,-40,1,3.5,[-.03,-.28,.05]],["","",LI,"#1b1530",840,230,-700,1,2.95,[.1,-.2,.1]],["","",AZ,"#fff",140,150,-900,1,3.15,[0,.3,-.12]],["","",RO,"#fff",620,120,-1000,1,3.3,[0,-.1,.08]],["","",AZ,"#fff",950,680,-800,1,3.4,[0,-.3,.1]],["","",LI,"#1b1530",70,500,-900,1,3.6,[0,.3,-.1]],["","",RO,"#fff",540,980,-900,1,3.7,[0,0,.1]]];
+B.forEach(b=>balao(...b));
+// calendário 3D com folhas a virar
+{const g=new THREE.Group();cena.add(g);const w=370,h=390;g.add(caixa(w,h,56,26,mat(0x5b3be0)));const topo=caixa(w+6,92,66,24,mat(0x7c5cf6));topo.position.y=h/2-44;g.add(topo);
+ const folha=(mes,i)=>tex(330,280,k=>{k.fillStyle="#faf9ff";k.beginPath();k.roundRect(0,0,330,280,16);k.fill();k.fillStyle="#5b3be0";k.font="800 50px Outfit";k.fillText(mes,20,54);for(let d=0;d<28;d++){const a=20+(d%7)*42,b=78+Math.floor(d/7)*48,s=[3,10,17,24].includes((d+i)%28);k.fillStyle=s?"#7c5cf6":"#e4dffa";k.beginPath();k.roundRect(a,b,34,38,8);k.fill()}});
+ const ms=["JANEIRO","FEVEREIRO","MARÇO","ABRIL","MAIO","JUNHO"],fl=ms.map((m,i)=>{const pv=new THREE.Group(),p=new THREE.Mesh(new THREE.PlaneGeometry(330,280),new THREE.MeshStandardMaterial({map:folha(m,i*2),side:THREE.DoubleSide,roughness:.7,transparent:true}));p.position.y=-140;pv.add(p);pv.position.set(0,h/2-96,30+(6-i)*1.4);g.add(pv);return pv});
+ [-110,110].forEach(x=>{const a=new THREE.Mesh(new THREE.TorusGeometry(24,7,16,40),mat(0xf2efff));a.rotation.y=Math.PI/2;a.position.set(x,h/2-70,34);g.add(a)});
+ const tv=[12.55,12.95,13.35,14.4,15.5],[X,Y]=px(H?265:285,H?330:560);
+ objs.push(t=>{g.visible=t>12.05&&t<16.85;if(!g.visible)return;const p=gsap.parseEase("back.out(1.4)")(Math.min(1,(t-12.05)/.65)),q=gsap.parseEase("power3.in")(Math.max(0,Math.min(1,(t-16.45)/.38)));
+  g.position.set(X,Y+Math.sin(t*1.6)*8+(1-p)*700+q*800,0);g.rotation.set(.12+(1-p)*-1,.42+Math.sin(t*.9)*.12+(1-p)*2.4,-.03);g.scale.setScalar(H?1.02:1.08);
+  fl.forEach((f,i)=>{if(i<5){const e=gsap.parseEase("power2.inOut")(Math.max(0,Math.min(1,(t-tv[i])/.42)));f.rotation.x=-e*2.9;f.visible=e<.97}})});}
+// tarefas 3D
+[["Criar escalas",13.72],["Confirmar disponibilidade",14.55],["Enviar mensagens",15.65]].forEach(([t0,ini],i)=>{const w=H?450:480,h=104,g=new THREE.Group();g.add(caixa(w,h,44,21.9,mat([RO,AZ,RO][i])));
+ g.add(cara(w,h,22.6,tex(w,h,k=>{k.fillStyle="#fff";k.font="600 "+(i==1?29:33)+"px Outfit";k.fillText(t0,86,63);k.beginPath();k.arc(50,52,20,0,7);k.fill();k.strokeStyle=["#6a43f0","#3560f0","#6a43f0"][i];k.lineWidth=5;k.lineCap="round";k.lineJoin="round";k.beginPath();k.moveTo(41,53);k.lineTo(48,60);k.lineTo(60,45);k.stroke()})));
+ cena.add(g);const [X,Y]=px(H?1655:775,(H?215:420)+i*(H?140:145));
+ objs.push(t=>{g.visible=t>ini-.12&&t<16.9;if(!g.visible)return;const p=gsap.parseEase("back.out(1.5)")(Math.min(1,(t-ini+.12)/.5)),q=gsap.parseEase("power3.in")(Math.max(0,Math.min(1,(t-16.45-i*.03)/.36)));
+  g.position.set(X+(1-p)*600+q*900,Y+Math.sin(t*1.5+i)*6,0);g.rotation.set(.04,-.3-(1-p)*1.3+Math.sin(t+i)*.05,0);g.scale.setScalar(H?.94:.98)})});
+cenasNovas({s,H,W,HH,el,tl,tras,gigante,serifa,mundo,objs,cena,cz,px,tex,mat,caixa,cara,av,COR,D,janela});
+// ---------- legendas (frente) ----------
+CFG.legendas.forEach(l=>{const e=el(`<div class="leg" style="font-size:${H?46:62}px;left:${H?l.x:540}px;top:${H?770:1500}px">${l.txt}</div>`);frente.appendChild(e);tl.set(e,{visibility:"hidden"},0);tl.set(e,{visibility:"visible"},l.a);tl.fromTo(e,{opacity:0,y:10},{opacity:1,y:0,duration:.12},l.a);tl.set(e,{visibility:"hidden"},l.b)});
+window.tem3d=t=>JAN.some(([a,b])=>t>a&&t<b);
+window.seek=(t,c)=>{tl.seek(t,false);const a=c==="tras";tras.style.display=a?"block":"none";frente.style.display=a?"none":"block";const g=a&&window.tem3d(t);$("#gl").style.display=g?"block":"none";if(g){objs.forEach(f=>f(t));R.render(cena,cam)}};
+tl.duration();window.ready=true;})();
+</script></body></html>

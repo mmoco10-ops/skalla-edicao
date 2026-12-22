@@ -5,13 +5,13 @@
   "iniciar": "concluido",
   "preparar": "concluido",
   "cortes": "concluido",
-  "animacoes_plano": "aguardando_pedro",
+  "animacoes_plano": "concluido",
   "materiais": "concluido",
-  "animacoes": "pendente",
-  "camara": "pendente",
-  "som": "pendente",
-  "legendas": "pendente",
-  "entregar": "pendente"
+  "animacoes": "concluido",
+  "camara": "concluido",
+  "som": "concluido",
+  "legendas": "concluido",
+  "entregar": "em_andamento"
  },
  "pendencias": [
   {
@@ -92,5 +92,6 @@
   "7 davicintra: escuro com brilho, caminho de etapas que acendem, palavras de baixo para cima",
   "8 souoadrianoyt: animações em cima, legenda em baixo, um desenho por ideia"
  ],
- "amostra": "amostra_*_v01b (25 s): título gigante atrás, balões/calendário 3D, 3 ecrãs atrás, luz que acende em 'Skalla'; vertical com os dois em baixo e animações em cima"
+ "amostra": "amostra_*_v01b (25 s): título gigante atrás, balões/calendário 3D, 3 ecrãs atrás, luz que acende em 'Skalla'; vertical com os dois em baixo e animações em cima",
+ "final": "v01: um só corte para os dois formatos (92,97 s); motion/video.html + cenas.js; scripts/video.py, video_som.py, legendas_frases.py"
 }
