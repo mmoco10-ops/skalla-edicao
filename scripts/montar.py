@@ -12,6 +12,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 P, K, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 RASC = "--rascunho" in sys.argv
+SEM_LEDS = "--sem-leds" in sys.argv      # cenário sem os tubos de luz laterais
+LIMPO = "--limpo" in sys.argv            # só o cenário: plano aberto fixo, sem animações nem legendas
 ATE = float(sys.argv[sys.argv.index("--ate") + 1]) if "--ate" in sys.argv else None
 DE = float(sys.argv[sys.argv.index("--de") + 1]) if "--de" in sys.argv else 0.0
 C = f"{P}/_CLAUDE"; FPS = 30; SW, SH = 1920, 1080
@@ -40,7 +42,7 @@ def fundo(w, h, ox, oy, leds):
         halo = np.exp(-((x - cx) ** 2) / (2 * 70 ** 2)) * ((y > -PADY - 10) & (y < SH * .74)) * .22
         bg += tubo[..., None] * np.array([215, 200, 255], np.float32) / 255 * .75 + halo[..., None] * np.array([139, 92, 246], np.float32) / 255
     return np.clip(bg, 0, 1)
-BGS = fundo(STW, STH, PADX, PADY, (175, 1745))
+BGS = fundo(STW, STH, PADX, PADY, () if SEM_LEDS else (175, 1745))
 BGsrc = BGS[PADY:, PADX:PADX + SW]
 yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
 MESA = np.clip((yy - (799 + 10 * xx / SW) + 3) / 6, 0, 1)[..., None]   # a mesa branca fica do vídeo original
@@ -65,27 +67,28 @@ DIF = BGsrc - PLACA          # o que é preciso somar onde a pessoa é semitrans
 
 # ---------- leitura dos fotogramas cortados (vídeo e alfa, em sincronia) ----------
 def leitor(src, pix):
-    parts = []
-    for i, c in enumerate(edl):
-        a, b = int(round(c["inicio"] * FPS)), int(round(c["fim"] * FPS))
-        parts.append(f"[0:v]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS[s{i}];")
-    f = "".join(parts) + "".join(f"[s{i}]" for i in range(len(edl))) + f"concat=n={len(edl)}:v=1:a=0,format={pix}[o]"
-    if N0: f += f";[o]trim=start_frame={N0},setpts=PTS-STARTPTS[o2]"
-    return subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-filter_complex", f, "-map", "[o2]" if N0 else "[o]", "-f", "rawvideo", "-"], stdout=subprocess.PIPE, bufsize=10 ** 8)
+    """um só fluxo com select (o trim+concat guardava imagens na memória até rebentar)"""
+    sel = "+".join(f"between(n,{int(round(c['inicio'] * FPS))},{int(round(c['fim'] * FPS)) - 1})" for c in edl)
+    f = f"select='{sel}',setpts=N/{FPS}/TB,format={pix}"
+    if N0: f += f",trim=start_frame={N0},setpts=PTS-STARTPTS"
+    return subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", f, "-fps_mode", "passthrough", "-f", "rawvideo", "-"], stdout=subprocess.PIPE, bufsize=10 ** 8)
 pv = leitor(f"{P}/skallavideo.MOV", "rgb24"); pa = leitor(f"{C}/alfa_v01.mkv", "gray")
 FB, AB = SW * SH * 3, SW * SH
 
 def compor(im, al):
     """palco (STH x STW): fundo novo + pessoa sem auréola + topo do cabelo reconstruído"""
-    a = np.clip((cv2.erode(al, np.ones((5, 5), np.uint8))[..., None] - 0.08) / 0.92, 0, 1)   # aperta ~1-2 px a borda (tira a risca clara)
+    al2 = al[..., 0]
+    a = np.clip((cv2.GaussianBlur(al2, (0, 0), 1.0) - .22) / .7, 0, 1)[..., None] ** 1.15   # borda suave, sem o brilho de fora
+    im = np.clip((im - 0.5) * 1.03 + 0.495, 0, 1)
+    # cor das bordas = cor da pessoa mais próxima (tira a parede sem endurecer o contorno)
+    core = (al2 > .97).astype(np.float32)
+    num = cv2.GaussianBlur(im * core[..., None], (0, 0), 5); den = cv2.GaussianBlur(core, (0, 0), 5)[..., None]
+    F = np.where(den > .02, num / np.maximum(den, 1e-3), im)
+    w = np.clip((a - .85) / .12, 0, 1); fg = im * w + F * (1 - w)
+    fg[..., 1:2] = np.minimum(fg[..., 1:2], np.maximum(fg[..., 0:1], fg[..., 2:3]))     # nada de verde da parede
+    fg = fg * (1 - MESA) + im * MESA
     A = np.maximum(a, MESA)
-    im = np.clip((im - 0.5) * 1.04 + 0.49, 0, 1)                # um pouco mais de contraste na pessoa
-    out = im + (1 - A) * DIF                                    # tira a cor da parede das bordas
-    borda = (A > .01) & (A < .99)
-    g = out[..., 1:2]; lim = np.maximum(out[..., 0:1], out[..., 2:3]) + .02
-    out[..., 1:2] = np.where(borda, np.minimum(g, lim), g)     # resto de verde nas pontas
-    out[..., 1:2] = np.minimum(out[..., 1:2], np.maximum(out[..., 0:1], out[..., 2:3]) + .03)   # verde da parede (óculos, cabelo)
-    out = np.where(A > .01, out, BGsrc)
+    out = fg * A + BGsrc * (1 - A)
     ST = BGS.copy(); ST[PADY:, PADX:PADX + SW] = np.clip(out, 0, 1)
     return ST
 
@@ -180,14 +183,17 @@ for n in range(N0, N):
         im = np.frombuffer(bv, np.uint8).reshape(SH, SW, 3).astype(np.float32) / 255
         al = np.frombuffer(ba, np.uint8).reshape(SH, SW, 1).astype(np.float32) / 255
         ST = compor(im, al)
+    elif n < N - 3:
+        sys.exit(f"ERRO: a leitura da gravação parou no fotograma {n} (falta de memória?) — não entregar este vídeo")
     (x0, y0, cw, ch, dx), tipo = camara(t)
+    if LIMPO: x0, y0, cw, ch, dx, tipo = 0.0, 0.0, float(SW), float(SH), 0, "aberto_h"
     if tipo == "aberto" and K == "v":
         fr = BGV.copy(); fr[560:1168] = cv2.resize(ST[PADY:, PADX:PADX + SW], (1080, 608), interpolation=cv2.INTER_AREA)
     else:
         s = OW / cw; M = np.array([[s, 0, -(x0 + PADX) * s], [0, s, -(y0 + PADY) * s]], np.float32)
         fr = cv2.warpAffine(ST, M, (OW, OH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     # animações (as do meio mudam de lado no grande plano)
-    for j in jobs:
+    for j in ([] if LIMPO else jobs):
         f = int(round((t - j["inicio_saida"]) * FPS))
         if 0 <= f < round(j["dur"] * FPS):
             png = os.path.join(j["out"], f"f{f:05d}.png")
@@ -198,12 +204,12 @@ for n in range(N0, N):
                     if o.shape[2] == 3: o = np.dstack([o, np.full(o.shape[:2], 255, o.dtype)])
                     o = o[..., [2, 1, 0, 3]].astype(np.float32) / 255
                     cola(fr, o, int(round(dx)) if (K == "h" and plano[j["id"]]["tipo"] == "sobreposicao") else 0, 0)
-    for l, img in LEG:
+    for l, img in ([] if LIMPO else LEG):
         if l["ini"] <= t < l["fim"]:
             x, y = pos_legenda(l, img, t); k = min(1, (t - l["ini"]) * FPS / 4); e = 1 - (1 - k) ** 3
             cola(fr, img, x, y, alpha=e, escala=.88 + .12 * e)
     # transição entre takes: o fotograma que sai desliza para fora, o novo entra atrás (com desfoque de movimento)
-    for tj, dr in zip(JUN, DIRS):
+    for tj, dr in ([] if LIMPO else zip(JUN, DIRS)):
         nj = int(round(tj * FPS))
         if nj <= n < nj + TD:
             if nj not in congelado: congelado[nj] = anterior if anterior is not None else fr.copy()
