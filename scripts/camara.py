@@ -105,36 +105,30 @@ def construir(K):
     for i, s in enumerate(shots):
         a, b, q = s["ini"], s["fim"], s["quem"]
         if K == "h":
-            z = {"aberto": 1.0, "medio": 1.18, "fecha": 1.5}[s["tipo"]]
+            z = {"aberto": 1.0, "medio": 1.06, "fecha": 1.13}[s["tipo"]]      # zoom suave (o Pedro não quer zoom agressivo)
             cw, ch = SW / z, SH / z
-            pd_r = ext("Pedro", a, b, e, +1); mr_l = ext("Mariana", a, b, e, -1)      # limites das cabeças (com cabelo)
             pd_l = ext("Pedro", a, b, e, -1); mr_r = ext("Mariana", a, b, e, +1)
             if s["tipo"] == "aberto": cx = SW / 2
-            elif s["tipo"] == "medio":         # os dois inteiros, um pouco mais perto de quem fala
-                L, R = pd_l - 60, mr_r + 60; lo, hi = R - cw, L
-                x0 = lo + (0.2 if q == "Pedro" else 0.8) * (hi - lo) if hi >= lo else (L + R) / 2 - cw / 2; cx = x0 + cw / 2
-            else:                              # grande plano: a outra pessoa fica totalmente fora (nunca meia cabeça)
-                x0 = (mr_l - 25 - cw) if q == "Pedro" else (pd_r + 25)
-                fx = face(q, a, b, e)
-                if not (x0 + 150 < fx < x0 + cw - 150): x0 = fx - cw / 2       # se não der, centra em quem fala
-                cx = x0 + cw / 2
-            quem_vis = ("Pedro", "Mariana") if s["tipo"] != "fecha" else (q,)
+            else:                              # os dois sempre inteiros, mais perto de quem fala
+                L, R = pd_l - 50, mr_r + 50; lo, hi = R - cw, L
+                f = {"medio": .25, "fecha": .05}[s["tipo"]]; f = f if q == "Pedro" else 1 - f
+                x0 = lo + f * (hi - lo) if hi >= lo else (L + R) / 2 - cw / 2; cx = x0 + cw / 2
+            quem_vis = ("Pedro", "Mariana")
             folga = 70 / z                       # 70 px no ecrã
         else:
             if s["tipo"] == "aberto": s.update({"x0": 0, "y0": 0, "cw": SW, "ch": SH, "anim_dx": 0}); continue
-            ch = 1000 if i % 2 == 0 else 900; cw = ch * 9 / 16
+            ch = 1080 if i % 2 == 0 else 1020; cw = ch * 9 / 16
             cx = face(q, a, b, e); quem_vis = (q,)
             folga = 80 * ch / 1920               # 80 px no ecrã
         topos = [topo(p, a, b, e) for p in quem_vis]
         if min(topos) <= 3: y0 = 0.0       # o cabelo toca no topo da gravação: o quadro fica no topo original (nunca se inventa cabelo)
         else: y0 = max(-PADY + 2, min(min(topos) - folga, SH - ch))
-        x0 = min(max(cx - cw / 2, -PADX + 2), SW + PADX - 2 - cw)
+        x0 = min(max(cx - cw / 2, 0), SW - cw)          # nunca fora da gravação (a mesa é da gravação)
         s.update({"x0": round(x0, 1), "y0": round(y0, 1), "cw": round(cw, 1), "ch": round(ch, 1)})
-        # grande plano: a coluna da animação (765..1115 no ecrã) vai para o lado livre, longe da cara
-        if K == "v" or s["tipo"] != "fecha": s["anim_dx"] = 0
+        # a coluna da animação do meio (765..1115 no ecrã) fica sempre a meio entre as duas caras
+        if K == "v": s["anim_dx"] = 0
         else:
-            fx = (face(q, a, b, e) - x0) * z; fw = 260 * z
-            s["anim_dx"] = round(min(1920 - 60 - 1115, fx + fw * .9 - 765)) if fx < 960 else round(max(60 - 765, fx - fw * .9 - 1115))
+            mid = ((face("Pedro", a, b, e) + face("Mariana", a, b, e)) / 2 - x0) * z; s["anim_dx"] = round(mid - 940)
     dirs = []                                    # direção do deslize em cada junção: +1 = a câmara vai para a direita
     for k, tj in enumerate(juncoes):
         ant = [s for s in shots if s["ini"] < tj - 1e-3][-1]; nov = [s for s in shots if s["ini"] >= tj - 1e-3][0]
