@@ -7,6 +7,7 @@ H: dinâmica — plano aberto, plano médio, grande plano de quem fala (z 1.4), 
    Durante animações do meio no grande plano, a animação passa para o lado livre (anim_dx em montar.py).
 V: segue quem fala (recorte 9:16), passagem deslizada quando muda quem fala; 'ambos' = plano aberto.
 Uso: camara.py <pasta>"""
+import comum
 import sys, json, os, subprocess, numpy as np
 P = sys.argv[1]; C = f"{P}/_CLAUDE"; SW, SH = 1920, 1080
 PADX, PADY, CAP = 200, 160, 40          # palco: margem de fundo sintético; altura máxima do cabelo reconstruído
@@ -15,7 +16,7 @@ ro = json.load(open(f"{C}/rostos.json")); plano = json.load(open(f"{C}/animacoes
 # ---- topo do cabelo (cache) ----
 tp = f"{C}/topos.json"
 if not os.path.exists(tp):
-    pr = subprocess.Popen(["ffmpeg", "-v", "error", "-i", f"{C}/alfa_v01.mkv", "-vf", "fps=4", "-f", "rawvideo", "-pix_fmt", "gray", "-"], stdout=subprocess.PIPE)
+    pr = subprocess.Popen(["ffmpeg", "-v", "error", "-i", comum.alfa(P), "-vf", "fps=4", "-f", "rawvideo", "-pix_fmt", "gray", "-"], stdout=subprocess.PIPE)
     T = {"Pedro": [], "Mariana": [], "dt": 0.25}
     while True:
         b = pr.stdout.read(SW * SH)
@@ -96,7 +97,8 @@ def construir(K):
     sobre = [(mapa(a["ini"], e), mapa(a["fim"], e)) for a in plano if a["tipo"] == "sobreposicao"]
     if K == "h":                                 # plano médio por baixo de animação do meio: a coluna tapava a cara -> aberto
         for s in shots:
-            if s["tipo"] == "medio" and any(s["ini"] < b + .3 and s["fim"] > a - .3 for a, b in sobre): s["tipo"] = "aberto"
+            if s["tipo"] == "medio" and not any(a.get("lado") for a in plano) and any(s["ini"] < b + .3 and s["fim"] > a - .3 for a, b in sobre): s["tipo"] = "aberto"
+    LADO = [(mapa(a["ini"], e), mapa(a["fim"], e), a["lado"]) for a in plano if a.get("lado")]
     j = 0                                        # planos muito curtos (< 0,6 s) juntam-se ao seguinte
     while j < len(shots) - 1:
         if shots[j]["fim"] - shots[j]["ini"] < 0.6:
@@ -120,6 +122,12 @@ def construir(K):
             ch = 1080 if i % 2 == 0 else 1020; cw = ch * 9 / 16
             cx = face(q, a, b, e); quem_vis = (q,)
             folga = 80 * ch / 1920               # 80 px no ecrã
+        lado = None
+        if K == "h":                             # deixa livre a parede do lado onde está a animação
+            q_l = {l: sum(max(0, min(b, y) - max(a, x)) for x, y, m in LADO if m == l) for l in ("esq", "dir")}
+            if max(q_l.values()) > .1:
+                if min(q_l.values()) > .4: z = 1.0; cw, ch = SW, SH; cx = SW / 2; folga = 70; s["tipo"] = "aberto"
+                else: lado = max(q_l, key=q_l.get); cx = cw / 2 if lado == "esq" else SW - cw / 2
         topos = [topo(p, a, b, e) for p in quem_vis]
         if min(topos) <= 3: y0 = 0.0       # o cabelo toca no topo da gravação: o quadro fica no topo original (nunca se inventa cabelo)
         else: y0 = max(-PADY + 2, min(min(topos) - folga, SH - ch))

@@ -23,6 +23,9 @@ for a in plano["animacoes"]:
     ev = [round(mapa(s) - i0, 3) for s in a.get("sons", [])]
     out = f"{P}/_CLAUDE/animacoes/{a['id']}_{K}_v02"
     j = {"id": a["id"], "fmt": K, "dur": dur, "ev": ev, "fps": FPS, "out": out, "inicio_saida": round(i0, 3)}
+    if K == "h" and a.get("lado"):   # animação ao lado de quem fala (sem espaço entre as caras)
+        z = {"esq": {"l": 60, "t": 50, "w": 440, "h": 530, "k": 1.2}, "dir": {"l": 1445, "t": 40, "w": 430, "h": 480, "k": 1.1}}[a["lado"]]
+        z.update(a.get("zona", {})); j["zona"] = z
     if amostra:
         n = round(dur * FPS); j["frames"] = sorted({min(n - 1, round(t * FPS) + 8) for t in ev} | {12, n // 2, n - 12}); j["out"] = out + "_amostra"
     jobs.append(j)
@@ -34,4 +37,4 @@ if not amostra:  # a lista oficial junta o que foi gravado agora com o que já e
     ordem = [a["id"] for a in plano["animacoes"]]
     json.dump([antigos[i] for i in ordem if i in antigos], open(jp, "w"), indent=1)
 if "--so-lista" not in sys.argv:
-    subprocess.run(["node", "/home/user/skalla-edicao/motion/render.js", tmp, "3"], check=True)
+    subprocess.run(["node", "/home/user/skalla-edicao/motion/render.js", tmp, os.environ.get("PAR", "3")], check=True)

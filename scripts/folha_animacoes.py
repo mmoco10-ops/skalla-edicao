@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Folha de verificação: amostras das animações por cima do vídeo (no formato h ou v).
 Uso: folha_animacoes.py <pasta> <h|v> <saida.jpg> [ids]"""
+import comum
 import sys, json, glob, os, subprocess
 from PIL import Image, ImageDraw
 P, K, OUT = sys.argv[1:4]; ids = sys.argv[4].split(",") if len(sys.argv) > 4 else None
@@ -15,7 +16,7 @@ def origem(t):
 def frame(t, crop):
     p = f"/tmp/claude-0/s/477157322936/scratchpad/fr_{t:.3f}.png"
     vf = "crop=608:1080:656:0,scale=1080:1920" if crop else "null"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", f"{P}/skallavideo.MOV", "-frames:v", "1", "-vf", vf, p], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", comum.video(P), "-frames:v", "1", "-vf", vf, p], check=True)
     return Image.open(p).convert("RGBA")
 tiles = []
 for j in jobs:

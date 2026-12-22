@@ -18,6 +18,7 @@ CHAVES = ["skalla", "whatsapp", "escalas", "escala", "voluntários", "voluntári
           "30", "dias", "gratuitamente", "cartão", "configurar", "louvor", "crianças", "multimédia", "receção", "recepção", "toque", "publica", "sozinho", "botão", "mensagens", "simplificar", "igreja"]
 FUNC = {"a","o","as","os","à","de","da","do","das","dos","e","que","na","no","nas","nos","em","por","para","uma","um","com","sem","se","ao","nem","é"}
 CORRIGE = {"recepção": "receção", "Scala": "Skalla", "Escala": "Skalla"}
+CORRIGE.update(json.load(open(f"{C}/projeto.json")).get("montagem", {}).get("corrige", {}))
 palavras = []
 for s in tr["segmentos"]:
     if s["texto"].startswith("Boa"): continue

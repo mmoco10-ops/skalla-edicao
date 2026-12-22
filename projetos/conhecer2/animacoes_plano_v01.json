@@ -1,0 +1,255 @@
+{
+ "versao": "v01",
+ "densidade": "alta",
+ "tempos": "origem",
+ "animacoes": [
+  {
+   "id": "mo01",
+   "ini": 0.6,
+   "fim": 10.6,
+   "tipo": "sobreposicao",
+   "o_que": "Mensagens de grupo a acumular; contador até 47",
+   "sons": [
+    0.9,
+    1.65,
+    2.3,
+    2.85,
+    5.75
+   ],
+   "lado": "dir",
+   "zona": {
+    "t": 30,
+    "h": 500,
+    "k": 0.95
+   }
+  },
+  {
+   "id": "mo02",
+   "ini": 10.5,
+   "fim": 12.0,
+   "tipo": "sobreposicao",
+   "o_que": "Logótipo SKALLA. acende",
+   "sons": [
+    10.55,
+    10.9
+   ],
+   "lado": "esq"
+  },
+  {
+   "id": "mo03",
+   "ini": 12.4,
+   "fim": 17.55,
+   "tipo": "sobreposicao",
+   "o_que": "Calendário + 3 tarefas",
+   "sons": [
+    12.6,
+    14.26,
+    14.95,
+    16.22
+   ],
+   "lado": "dir"
+  },
+  {
+   "id": "mo04",
+   "ini": 17.8,
+   "fim": 21.2,
+   "tipo": "sobreposicao",
+   "o_que": "Não pode -> tudo de novo",
+   "sons": [
+    19.1,
+    20.4
+   ],
+   "lado": "esq"
+  },
+  {
+   "id": "mo05",
+   "ini": 23.7,
+   "fim": 26.55,
+   "tipo": "frase",
+   "o_que": "O que realmente importa: servir.",
+   "sons": [
+    25.62
+   ],
+   "lado": "esq"
+  },
+  {
+   "id": "mo06",
+   "ini": 29.0,
+   "fim": 35.15,
+   "tipo": "ecra_inteiro",
+   "o_que": "Painel de escalas; Tudo num só lugar",
+   "sons": [
+    29.0,
+    33.55
+   ]
+  },
+  {
+   "id": "mo07b",
+   "ini": 35.75,
+   "fim": 37.2,
+   "tipo": "frase",
+   "o_que": "Nunca foi tão fácil.",
+   "sons": [
+    36.65
+   ],
+   "lado": "dir"
+  },
+  {
+   "id": "mo20",
+   "ini": 37.3,
+   "fim": 41.0,
+   "tipo": "sobreposicao",
+   "o_que": "Mensagens de voluntários; destaque: Dia 11 eu não posso",
+   "sons": [
+    37.6,
+    38.4,
+    39.5
+   ],
+   "lado": "dir"
+  },
+  {
+   "id": "mo21",
+   "ini": 41.0,
+   "fim": 44.82,
+   "tipo": "ecra_inteiro",
+   "o_que": "A mensagem entra no Skalla e nasce a escala do mês",
+   "sons": [
+    41.15,
+    41.95,
+    42.68,
+    43.76
+   ]
+  },
+  {
+   "id": "mo09",
+   "ini": 44.9,
+   "fim": 50.75,
+   "tipo": "sobreposicao",
+   "o_que": "Botão Publicar; WhatsApp recebe",
+   "sons": [
+    45.68,
+    49.75
+   ],
+   "lado": "esq"
+  },
+  {
+   "id": "mo22",
+   "ini": 52.5,
+   "fim": 55.45,
+   "tipo": "sobreposicao",
+   "o_que": "Sem instalar nada; sem criar conta",
+   "sons": [
+    53.2,
+    54.7
+   ],
+   "lado": "dir"
+  },
+  {
+   "id": "mo11",
+   "ini": 55.9,
+   "fim": 59.2,
+   "tipo": "sobreposicao",
+   "o_que": "WhatsApp: a app que já usam",
+   "sons": [
+    56.9
+   ],
+   "lado": "dir"
+  },
+  {
+   "id": "mo12",
+   "ini": 59.5,
+   "fim": 66.55,
+   "tipo": "ecra_inteiro",
+   "o_que": "Lembretes, Conflitos, Calendário",
+   "sons": [
+    60.47,
+    61.9,
+    64.97
+   ]
+  },
+  {
+   "id": "mo13",
+   "ini": 66.75,
+   "fim": 71.4,
+   "tipo": "sobreposicao",
+   "o_que": "Equipas",
+   "sons": [
+    67.08,
+    67.66,
+    68.5,
+    69.16,
+    70.3
+   ],
+   "lado": "dir"
+  },
+  {
+   "id": "mo14",
+   "ini": 72.3,
+   "fim": 79.35,
+   "tipo": "sobreposicao",
+   "o_que": "Vistos verdes até confirmações",
+   "sons": [
+    73.9,
+    75.0,
+    76.6,
+    77.95
+   ],
+   "lado": "esq"
+  },
+  {
+   "id": "mo15",
+   "ini": 79.5,
+   "fim": 81.95,
+   "tipo": "frase",
+   "o_que": "Quer simplificar?",
+   "sons": [
+    79.7
+   ],
+   "lado": "dir"
+  },
+  {
+   "id": "mo16",
+   "ini": 82.9,
+   "fim": 86.6,
+   "tipo": "frase",
+   "o_que": "30 dias grátis · sem cartão",
+   "sons": [
+    83.48,
+    84.95
+   ],
+   "lado": "esq"
+  },
+  {
+   "id": "mo17",
+   "ini": 88.4,
+   "fim": 91.0,
+   "tipo": "frase",
+   "o_que": "Ajudamos a configurar a sua igreja.",
+   "sons": [
+    89.3
+   ],
+   "lado": "dir"
+  },
+  {
+   "id": "mo18",
+   "ini": 91.15,
+   "fim": 95.0,
+   "tipo": "sobreposicao",
+   "o_que": "Botão Começar grátis",
+   "sons": [
+    91.5
+   ],
+   "lado": "esq"
+  },
+  {
+   "id": "mo19",
+   "ini": 96.2,
+   "fim": 99.2,
+   "tipo": "ecra_inteiro",
+   "o_que": "Cartão final 3 s, depois do Até já",
+   "sons": [
+    96.3
+   ]
+  }
+ ]
+}

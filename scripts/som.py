@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Som: voz cortada e tratada + efeitos sonoros sintetizados (sem música). Uso: som.py <pasta> <h|v>
 Saída: _CLAUDE/som/mix_<k>_v02.wav (48 kHz estéreo) e _CLAUDE/som_v02_<k>.json (o quê, onde, nível)."""
+import comum
 import sys, json, subprocess, numpy as np, wave, os
 P, K = sys.argv[1], sys.argv[2]; C = f"{P}/_CLAUDE"; SR = 48000; os.makedirs(f"{C}/som", exist_ok=True)
 edl = json.load(open(f"{C}/cortes_atual.json"))[K]; jobs = {j["id"]: j for j in json.load(open(f"{C}/animacoes/jobs_{K}.json"))}
@@ -33,12 +34,13 @@ def erro(): n = int(.28 * SR); t = np.arange(n) / SR; y = np.sign(np.sin(2 * np.
 def swipe(): return whoosh(.3)
 LIB = {"swipe": (swipe, .16), "pop": (pop, .22), "tick": (tick, .16), "click": (click, .25), "tecla": (tecla, .12), "whoosh": (whoosh, .18), "sino": (sino, .2), "brilho": (brilho, .14), "erro": (erro, .12)}
 TIPOS = {"mo01": "pop", "mo02": ["whoosh", "brilho"], "mo03": ["whoosh", "tick", "tick", "tick"], "mo04": ["erro", "whoosh"], "mo05": "pop", "mo06": "whoosh", "mo07": "pop",
-         "mo08": ["whoosh", "TECLAS", "brilho"], "mo09": ["click", "sino"], "mo10": "pop", "mo11": "pop", "mo12": "whoosh", "mo13": "pop", "mo14": "tick", "mo15": "pop", "mo16": "pop", "mo17": "pop", "mo18": "click", "mo19": "brilho"}
+         "mo08": ["whoosh", "TECLAS", "brilho"], "mo09": ["click", "sino"], "mo10": "pop", "mo11": "pop", "mo12": "whoosh", "mo13": "pop", "mo14": "tick", "mo15": "pop", "mo16": "pop", "mo17": "pop", "mo18": "click", "mo19": "brilho",
+         "mo07b": "pop", "mo20": ["pop", "pop", "pop"], "mo21": ["pop", "whoosh", "tick", "sino"], "mo22": "pop"}
 # voz cortada (10 ms de fade em cada junção), tratada e normalizada
 f = "".join(f"[0:a]atrim={c['inicio']}:{c['fim']},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={c['fim']-c['inicio']-0.01:.3f}:d=0.01[a{i}];" for i, c in enumerate(edl))
 f += "".join(f"[a{i}]" for i in range(len(edl))) + f"concat=n={len(edl)}:v=0:a=1,aresample={SR},highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9[v]"
 voz = f"{C}/som/voz_{K}.wav"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{P}/skallavideo.MOV", "-filter_complex", f, "-map", "[v]", "-ac", "2", "-ar", str(SR), voz], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", comum.video(P), "-filter_complex", f, "-map", "[v]", "-ac", "2", "-ar", str(SR), voz], check=True)
 w = wave.open(voz); V = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(np.float32) / 32768
 fim = max(len(V) / SR, max(j["inicio_saida"] + j["dur"] for j in jobs.values()))
 M = np.zeros((int(fim * SR) + SR // 10, 2), np.float32); M[: len(V)] += V

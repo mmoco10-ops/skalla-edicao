@@ -49,7 +49,7 @@ const W = H ? 1920 : 1080, HH = H ? 1080 : 1920;
 const palco = document.getElementById("palco");
 palco.style.width = W + "px"; palco.style.height = HH + "px";
 // zona de sobreposição: H = coluna entre as cabeças; V = faixa do peito
-const Z = H ? {l:765,t:250,w:350,h:580,k:1} : {l:90,t:860,w:860,h:520,k:1.75};
+const Z = CFG.zona ? CFG.zona : H ? {l:765,t:250,w:350,h:580,k:1} : {l:90,t:860,w:860,h:520,k:1.75};
 document.documentElement.style.setProperty("--k", Z.k);
 document.documentElement.style.setProperty("--gap", (12*Z.k)+"px");
 const k = Z.k, E = CFG.ev, T = CFG.dur;
@@ -75,7 +75,7 @@ const ICO = {
 // ---------- frases-chave ----------
 function frase(texto, chave, tIni, tFim, wordTimes){
   const z = zona(); const box = el(`<div class="frase-fundo"></div>`); z.appendChild(box);
-  const fs = texto.length > 24 ? (H ? 40 : 68) : (H ? 52 : 84); document.documentElement.style.setProperty("--fs", fs+"px");
+  const fs = texto.length > 24 ? (H ? (CFG.zona ? 58 : 40) : 68) : (H ? (CFG.zona ? 70 : 52) : 84); document.documentElement.style.setProperty("--fs", fs+"px");
   const f = el(`<div class="frase"></div>`); box.appendChild(f);
   const palavras = texto.split(" ");
   const chaves = chave.split(" ");
@@ -108,7 +108,7 @@ S.mo01 = () => {
 S.mo02 = () => {
   const z = zona("align-items:center");
   const g = el(`<div style="position:absolute;width:${300*k}px;height:${300*k}px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.6),rgba(139,92,246,0) 70%);filter:blur(${20*k}px)"></div>`); z.appendChild(g);
-  const c = el(`<div class="card" style="text-align:center;padding:${26*k}px ${34*k}px">${LOGO(H?78:130)}<div class="titulo" style="margin-top:${10*k}px">Escalas para igrejas</div></div>`); z.appendChild(c);
+  const c = el(`<div class="card" style="text-align:center;padding:${26*k}px ${34*k}px">${LOGO(H?78*k:130)}<div class="titulo" style="margin-top:${10*k}px">Escalas para igrejas</div></div>`); z.appendChild(c);
   tl.fromTo(g,{opacity:0,scale:.5},{opacity:1,scale:1.1,duration:.7,ease:"expo.out"},E[1]-0.1);
   tl.fromTo(c,{opacity:0,scale:.7,y:10*k},{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.5)"},E[1]-0.15);
   tl.to(g,{opacity:.55,scale:1.25,duration:.8,yoyo:true,repeat:1,ease:"sine.inOut"},E[1]+0.5);
@@ -123,7 +123,7 @@ S.mo03 = () => {
   const z = zona();
   const top = el(`<div class="card" style="display:flex;align-items:center;gap:${16*k}px"><div style="width:${70*k}px;height:${76*k}px;border-radius:${14*k}px;background:var(--s2);border:1.5px solid var(--bd);overflow:hidden;text-align:center;flex:none"><div style="background:var(--roxo);font-size:${15*k}px;font-weight:700;padding:${3*k}px 0" class="mes">JAN</div><div class="dia big" style="font-size:${36*k}px;line-height:${50*k}px">1</div></div><div><div class="titulo">Todos os meses</div><div style="font-size:${26*k}px;font-weight:600">a mesma coisa</div></div></div>`);
   z.appendChild(top);
-  const {c,rows} = listaTarefas(z,["Criar escalas","Confirmar disponibilidades","Enviar mensagens"]);
+  const {c,rows} = listaTarefas(z,["Criar escalas","Confirmar disponibilidade","Enviar mensagens"]);
   entra(top,E[0]-0.1);
   const mes = top.querySelector(".mes"); const nomes=["JAN","FEV","MAR","ABR","MAI"];
   const m={v:0}; tl.to(m,{v:4,duration:1.4,ease:"power1.inOut",onUpdate:()=>mes.textContent=nomes[Math.round(m.v)]},E[0]+0.3);
@@ -137,7 +137,7 @@ S.mo04 = () => {
   const z = zona();
   const pessoa = el(`<div class="card" style="display:flex;align-items:center;gap:${14*k}px">${av("Carla Dias",2)}<div style="flex:1"><div style="font-size:${24*k}px;font-weight:600">Carla Dias</div><div style="font-size:${18*k}px;color:var(--tx2)">Domingo · Receção</div></div><span class="tag no">Não pode</span></div>`);
   z.appendChild(pessoa);
-  const {c,rows} = listaTarefas(z,["Criar escalas","Confirmar disponibilidades","Enviar mensagens"]);
+  const {c,rows} = listaTarefas(z,["Criar escalas","Confirmar disponibilidade","Enviar mensagens"]);
   rows.forEach(r=>{ const b=r.querySelector(".chk"); b.style.background="#8b5cf6"; b.style.borderColor="#8b5cf6"; });
   const rep = el(`<div style="position:absolute;right:${12*k}px;bottom:${-8*k}px;width:${64*k}px;height:${64*k}px">${ICO.rep}</div>`); c.style.position="relative"; c.appendChild(rep);
   tl.fromTo(c,{opacity:0},{opacity:1,duration:.25},0);
@@ -147,6 +147,7 @@ S.mo04 = () => {
   tl.fromTo(rep,{opacity:0,rotation:0},{opacity:1,rotation:-360,duration:1,ease:"power2.inOut"},E[1]);
   tl.to([pessoa,c],{opacity:0,y:-14*k,duration:OUT,ease:"power2.in",stagger:.05},T-OUT);
 };
+S.mo07b = () => frase("Nunca foi tão fácil.","fácil",0,T,null);
 S.mo05 = () => frase("O que realmente importa: servir.","servir",0,T,[0.05,0.15,0.25,0.35,E[0]-0.1]);
 S.mo07 = () => frase("Nunca foi tão simples.","simples",0,T,null);
 S.mo15 = () => frase("Quer simplificar?","simplificar",0,T,[0.02,E[0]-0.05]);
@@ -202,7 +203,7 @@ S.mo08 = () => {
 S.mo09 = () => {
   const z = zona("align-items:center");
   const btn = el(`<div class="btn" style="width:${300*k}px">Publicar escala</div>`); z.appendChild(btn);
-  const ph = el(`<div style="width:${H?330:560}px;background:#0b141a;border:${6*k}px solid #2a2638;border-radius:${36*k}px;padding:${16*k}px;box-shadow:0 ${20*k}px ${60*k}px rgba(0,0,0,.6)"><div style="display:flex;align-items:center;gap:${10*k}px;padding-bottom:${12*k}px;border-bottom:1px solid #1f2c34"><div style="width:${36*k}px;height:${36*k}px">${WA}</div><div><div style="font-size:${18*k}px;font-weight:600">Igreja Exemplo</div><div style="font-size:${13*k}px;color:#8696a0">agora mesmo</div></div></div><div class="msg" style="margin-top:${14*k}px;background:#1f2c34;border-radius:${4*k}px ${14*k}px ${14*k}px ${14*k}px;padding:${12*k}px ${14*k}px;font-size:${17*k}px;line-height:1.4;font-weight:400">Olá Bruno! Foste escalado no ministério <b>Louvor</b>:<br><b>Dom, 10 jan · 10:00</b><br>Culto de domingo — Guitarra<br><span style="color:#8696a0">Se não puderes, fala com o teu líder.</span></div></div>`);
+  const ph = el(`<div style="width:${H?330*k:560}px;background:#0b141a;border:${6*k}px solid #2a2638;border-radius:${36*k}px;padding:${16*k}px;box-shadow:0 ${20*k}px ${60*k}px rgba(0,0,0,.6)"><div style="display:flex;align-items:center;gap:${10*k}px;padding-bottom:${12*k}px;border-bottom:1px solid #1f2c34"><div style="width:${36*k}px;height:${36*k}px">${WA}</div><div><div style="font-size:${18*k}px;font-weight:600">Igreja Exemplo</div><div style="font-size:${13*k}px;color:#8696a0">agora mesmo</div></div></div><div class="msg" style="margin-top:${14*k}px;background:#1f2c34;border-radius:${4*k}px ${14*k}px ${14*k}px ${14*k}px;padding:${12*k}px ${14*k}px;font-size:${17*k}px;line-height:1.4;font-weight:400">Olá Bruno! Foste escalado no ministério <b>Louvor</b>:<br><b>Dom, 10 jan · 10:00</b><br>Culto de domingo — Guitarra<br><span style="color:#8696a0">Se não puderes, fala com o teu líder.</span></div></div>`);
   z.appendChild(ph);
   const pill = el(`<div class="pill" style="font-size:${20*k}px;padding:${10*k}px ${18*k}px"><span style="width:${12*k}px;height:${12*k}px;border-radius:50%;background:var(--wa)"></span>14 voluntários avisados</div>`); z.appendChild(pill);
   entra(btn,0.0);
@@ -281,6 +282,44 @@ S.mo19 = () => {
   tl.fromTo(c.querySelector(".lt"),{opacity:0,letterSpacing:"0.6em"},{opacity:1,letterSpacing:"0.35em",duration:.7,ease:"expo.out"},0.35);
   tl.fromTo(c.querySelector(".url"),{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"back.out(1.4)"},0.6);
   tl.to(g,{scale:1.1,opacity:.8,duration:1.5,yoyo:true,repeat:1,ease:"sine.inOut"},1.0);
+};
+
+// ---- vídeo conhecer2: a mensagem "dia 11 eu não posso" entra no Skalla e a escala do mês aparece ----
+S.mo20 = () => {   // mensagens de voluntários a chegar, entre os dois
+  const z = zona(); const c = el(`<div style="display:flex;flex-direction:column;gap:${12*k}px"></div>`); z.appendChild(c);
+  const m = [["Rui","Este mês só posso de manhã"],["Ana","Dia 11 eu não posso",1],["Joana","Podem trocar-me dia 17?"]];
+  const n = m.map(([a,t,mau])=>{ const b=el(`<div class="bolha${mau?" mau":""}"><b>${a}</b>${t}</div>`); c.appendChild(b); return b; });
+  [n[0],n[2],n[1]].forEach((b,i)=> tl.fromTo(b,{opacity:0,y:30*k,scale:.85},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.6)"},E[i]-0.1));
+  tl.to([n[0],n[2]],{opacity:.4,duration:.35},E[2]); tl.to(n[1],{scale:1.07,duration:.3,ease:"power2.out"},E[2]+0.4);
+  tl.to(c,{opacity:0,y:-14*k,duration:OUT,ease:"power2.in"},T-OUT);
+};
+S.mo21 = () => {   // ecrã inteiro: E0 bolha, E1 voa para o Skalla, E2 gera a escala
+  const ei = base(), kk = H?1.22:1.3, aw = H?1420:940, y0 = H?235:470;
+  const box = el(`<div class="app" style="width:${aw}px;left:${(W-aw)/2}px;top:${y0}px;padding:${H?32:42}px;display:flex;flex-direction:column;gap:${H?16:26}px"></div>`); ei.appendChild(box);
+  box.appendChild(el(`<div style="display:flex;align-items:center;justify-content:space-between">${LOGO(38*kk)}<div style="font-size:${20*kk}px;color:var(--tx2)">Escala de janeiro</div></div>`));
+  const input = el(`<div class="row" style="font-size:${28*kk}px;padding:${19*kk}px ${22*kk}px;border-color:#8b5cf6;min-height:${76*kk}px;box-shadow:0 0 0 ${4*kk}px rgba(139,92,246,.18)"><span class="ph" style="color:var(--tx2)">Escreva como quem fala…</span><span class="txt" style="font-weight:600;display:none">“Dia 11 eu não posso” · Ana</span></div>`); box.appendChild(input);
+  const grid = el(`<div style="display:grid;grid-template-columns:repeat(${H?4:2},1fr);gap:${14*kk}px"></div>`); box.appendChild(grid);
+  const dias = [["3 jan","Culto",["Ana Costa","Bruno Lima","Joana Pires"]],["10 jan","Culto",["Ana Costa","Rui Matos","Eva Martins"]],["11 jan","Ensaio",["Carla Dias","Bruno Lima","Filipe Sousa"],"Sem a Ana"],["17 jan","Culto",["Ana Costa","Daniel Reis","Joana Pires"]]];
+  const cells = dias.map(([d,n,p,obs],i)=>{ const c=el(`<div style="position:relative;background:var(--s2);border:1.5px solid ${obs?"rgba(37,211,102,.6)":"var(--bd)"};border-radius:${16*kk}px;padding:${16*kk}px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big" style="font-size:${26*kk}px">${d}</span>${obs?`<span class="tag ok" style="font-size:${15*kk}px">${obs}</span>`:`<span style="font-size:${16*kk}px;color:var(--tx2)">${n}</span>`}</div><div style="display:flex;flex-direction:column;gap:${8*kk}px;margin-top:${14*kk}px">${p.map((x,j)=>`<div class="pp" style="display:flex;align-items:center;gap:${10*kk}px;font-size:${20*kk}px">${av(x,i*3+j).replace('class="av"',`class="av" style="width:${34*kk}px;height:${34*kk}px;font-size:${13*kk}px;background:${AVC[(i*3+j)%8]}"`)}<span>${x}</span></div>`).join("")}</div></div>`); grid.appendChild(c); return c; });
+  const pronta = el(`<div style="display:flex;justify-content:center"><span class="tag ok" style="font-size:${22*kk}px;padding:${8*kk}px ${20*kk}px">Escala do mês pronta</span></div>`); box.appendChild(pronta);
+  const bol = el(`<div class="bolha mau" style="position:absolute;left:50%;top:${H?60:240}px;font-size:${34*kk}px;padding:${16*kk}px ${26*kk}px;white-space:nowrap;max-width:none"><b style="font-size:${20*kk}px">Ana</b>Dia 11 eu não posso</div>`); ei.appendChild(bol); gsap.set(bol,{xPercent:-50});
+  tl.fromTo(box,{opacity:0,y:50,scale:.96},{opacity:1,y:0,scale:1,duration:.6,ease:"expo.out"},0.05);
+  tl.fromTo(bol,{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:"back.out(1.6)"},E[0]);
+  const alvo = y0 + (H?32:42) + 60*kk;
+  tl.to(bol,{y:alvo-(H?60:240),scale:.5,duration:.5,ease:"power3.in"},E[1]-0.5); tl.to(bol,{opacity:0,duration:.12},E[1]-0.1);
+  tl.set(input.querySelector(".ph"),{display:"none"},E[1]); tl.set(input.querySelector(".txt"),{display:"inline"},E[1]);
+  tl.fromTo(input,{boxShadow:"0 0 0px rgba(139,92,246,.2)"},{boxShadow:"0 0 80px rgba(139,92,246,.9)",duration:.25,yoyo:true,repeat:1},E[1]);
+  tl.set([...cells,pronta],{opacity:0},0);
+  cells.forEach((c,i)=>{ tl.fromTo(c,{opacity:0,y:24,scale:.9},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.5)"},E[2]+0.12*i);
+    tl.fromTo(c.querySelectorAll(".pp"),{opacity:0,x:-10},{opacity:1,x:0,duration:.25,stagger:.06},E[2]+0.12+0.12*i); });
+  tl.to(cells[2],{boxShadow:"0 0 50px rgba(37,211,102,.5)",scale:1.03,duration:.35,yoyo:true,repeat:1},E[3]-0.3);
+  tl.fromTo(pronta,{opacity:0,y:14},{opacity:1,y:0,duration:.35,ease:"back.out(1.6)"},E[3]);
+};
+S.mo22 = () => {   // ordem da fala: instalar, depois conta
+  const z = zona("align-items:center");
+  const a = el(`<div class="pill"><div class="ico">${ICO.inst}</div>Sem instalar nada</div>`), b = el(`<div class="pill"><div class="ico">${ICO.conta}</div>Sem criar conta</div>`);
+  z.append(a,b); entra(a,E[0]-0.15); entra(b,E[1]-0.15);
+  tl.to([a,b],{opacity:0,y:-14*k,duration:OUT,ease:"power2.in",stagger:.05},T-OUT);
 };
 S[CFG.id]();
 tl.duration(); // garante a duração

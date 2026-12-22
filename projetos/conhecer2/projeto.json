@@ -2,11 +2,11 @@
  "projeto": "conhecer2",
  "perfil": "skalla",
  "etapas": {
-  "iniciar": "aguardando_pedro",
-  "preparar": "em_andamento",
-  "cortes": "pendente",
-  "animacoes_plano": "pendente",
-  "materiais": "pendente",
+  "iniciar": "concluido",
+  "preparar": "concluido",
+  "cortes": "concluido",
+  "animacoes_plano": "aguardando_pedro",
+  "materiais": "concluido",
   "animacoes": "pendente",
   "camara": "pendente",
   "som": "pendente",
@@ -18,13 +18,7 @@
    "id": "p01",
    "etapa": "iniciar",
    "texto": "Ficheiro chegou em 720p / 2,2 Mbps: pedir o original (4K ou 1080p) antes de montar",
-   "resolvida": false
-  },
-  {
-   "id": "p02",
-   "etapa": "iniciar",
-   "texto": "Inspirações do Pedro: a receber e analisar antes do plano",
-   "resolvida": false
+   "resolvida": true
   }
  ],
  "ficheiros": [
@@ -32,7 +26,12 @@
    "nome": "video_720p.mp4",
    "dur": 97.234,
    "res": "1280x720",
-   "fps": "30 (variável, média 29,99)"
+   "fps": "30 (variável, média 29,99)",
+   "duracao": 97.234,
+   "trabalho": "_CLAUDE/trabalho_720.mov",
+   "alfa": "_CLAUDE/alfa_720.mkv",
+   "original": "original/video_original.mov",
+   "original_res": "3840x2160 30 fps 31 Mbps SDR"
   }
  ],
  "formatos": [
@@ -49,5 +48,49 @@
   50.8,
   66.63,
   79.43
- ]
+ ],
+ "montagem": {
+  "mesa": [
+   [
+    0,
+    856
+   ],
+   [
+    40,
+    841
+   ],
+   [
+    100,
+    834
+   ],
+   [
+    480,
+    836
+   ],
+   [
+    1060,
+    842
+   ],
+   [
+    1640,
+    855
+   ],
+   [
+    1920,
+    861
+   ]
+  ],
+  "luz_trocada": true
+ },
+ "inspiracoes": [
+  "1 instories: palavra forte grande, texto atrás da pessoa",
+  "2 cleverton: serif inclinada, caixa de pesquisa, tinta, ecrã dividido",
+  "3 ant.lon: painéis e título gigante atrás",
+  "4 andersomlacerdaa: objeto (calendário), cena contínua, fio, saída em desfoque",
+  "5 victorzk: a luz do cenário acompanha a história",
+  "6 giubeckers: título de abertura atrás, legenda simples fixa",
+  "7 davicintra: escuro com brilho, caminho de etapas que acendem, palavras de baixo para cima",
+  "8 souoadrianoyt: animações em cima, legenda em baixo, um desenho por ideia"
+ ],
+ "amostra": "amostra_*_v01b (25 s): título gigante atrás, balões/calendário 3D, 3 ecrãs atrás, luz que acende em 'Skalla'; vertical com os dois em baixo e animações em cima"
 }

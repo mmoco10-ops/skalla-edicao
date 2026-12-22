@@ -1,0 +1,175 @@
+{
+ "versao": "v02",
+ "nota": "tempos da origem (cam01); take_depois = transi\u00e7\u00e3o na jun\u00e7\u00e3o seguinte",
+ "h": [
+  {
+   "id": "c01",
+   "inicio": 0,
+   "fim": 11.4,
+   "take_depois": true
+  },
+  {
+   "id": "c02",
+   "inicio": 12.18,
+   "fim": 17.15
+  },
+  {
+   "id": "c03",
+   "inicio": 17.69,
+   "fim": 24.61
+  },
+  {
+   "id": "c04",
+   "inicio": 25.04,
+   "fim": 26.14,
+   "take_depois": true
+  },
+  {
+   "id": "c05",
+   "inicio": 26.647,
+   "fim": 36.82
+  },
+  {
+   "id": "c06",
+   "inicio": 37.13,
+   "fim": 44.53
+  },
+  {
+   "id": "c07",
+   "inicio": 44.69,
+   "fim": 50.31,
+   "take_depois": true
+  },
+  {
+   "id": "c08",
+   "inicio": 51.01,
+   "fim": 66.48,
+   "take_depois": true
+  },
+  {
+   "id": "c09",
+   "inicio": 66.647,
+   "fim": 71.23
+  },
+  {
+   "id": "c10",
+   "inicio": 71.41,
+   "fim": 78.98,
+   "take_depois": true
+  },
+  {
+   "id": "c11",
+   "inicio": 79.447,
+   "fim": 85.99
+  },
+  {
+   "id": "c12",
+   "inicio": 86.56,
+   "fim": 90.87
+  },
+  {
+   "id": "c13",
+   "inicio": 91.04,
+   "fim": 95.04
+  },
+  {
+   "id": "c14",
+   "inicio": 95.24,
+   "fim": 97.004
+  }
+ ],
+ "v": [
+  {
+   "id": "c01",
+   "inicio": 0,
+   "fim": 6.92
+  },
+  {
+   "id": "c02",
+   "inicio": 7.11,
+   "fim": 11.34,
+   "take_depois": true
+  },
+  {
+   "id": "c03",
+   "inicio": 12.24,
+   "fim": 17.09
+  },
+  {
+   "id": "c04",
+   "inicio": 17.75,
+   "fim": 24.55
+  },
+  {
+   "id": "c05",
+   "inicio": 25.1,
+   "fim": 26.08,
+   "take_depois": true
+  },
+  {
+   "id": "c06",
+   "inicio": 26.647,
+   "fim": 33.02
+  },
+  {
+   "id": "c07",
+   "inicio": 33.22,
+   "fim": 36.76
+  },
+  {
+   "id": "c08",
+   "inicio": 37.19,
+   "fim": 44.47
+  },
+  {
+   "id": "c09",
+   "inicio": 44.75,
+   "fim": 50.25,
+   "take_depois": true
+  },
+  {
+   "id": "c10",
+   "inicio": 51.07,
+   "fim": 59.02
+  },
+  {
+   "id": "c11",
+   "inicio": 59.28,
+   "fim": 66.42,
+   "take_depois": true
+  },
+  {
+   "id": "c12",
+   "inicio": 66.647,
+   "fim": 71.17
+  },
+  {
+   "id": "c13",
+   "inicio": 71.47,
+   "fim": 78.92,
+   "take_depois": true
+  },
+  {
+   "id": "c14",
+   "inicio": 79.447,
+   "fim": 85.93
+  },
+  {
+   "id": "c15",
+   "inicio": 86.62,
+   "fim": 90.81
+  },
+  {
+   "id": "c16",
+   "inicio": 91.1,
+   "fim": 94.98
+  },
+  {
+   "id": "c17",
+   "inicio": 95.3,
+   "fim": 96.854
+  }
+ ],
+ "duracao_h": 91.82,
+ "duracao_v": 89.64
+}

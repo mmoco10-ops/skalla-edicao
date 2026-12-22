@@ -6,6 +6,7 @@ Uso: montar.py <pasta> <h|v> <saida.mp4> [--rascunho] [--de SEG] [--ate SEG]
 - Bordas sem auréola: composição com a placa limpa da parede -> out = im + (1-a)*(fundo_novo - parede).
 - Transições entre takes: slide com swipe (8 fotogramas, desfoque de movimento), direção = camara_v02 'dirs'.
 Tudo em tempo de saída; os ficheiros de cada etapa estão em _CLAUDE/."""
+import comum
 import os, sys, json, subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -69,7 +70,9 @@ def cenario_luz_chao(w, h):
     def sobe(cx, cor, forca, larg, abre, alt, yb=930):
         d = np.clip(yb - y, 0, None); lg = larg + abre * d
         return (np.exp(-((x - cx) ** 2) / (2 * lg ** 2)) * np.exp(-d / alt))[..., None] * np.array(cor, np.float32) / 255 * forca
-    bg += sobe(200, (48, 92, 255), 2.1, 190, .36, 330) + sobe(1720, (158, 66, 246), 2.1, 190, .36, 330)
+    AZ, RX = (48, 92, 255), (158, 66, 246)
+    e, d = (RX, AZ) if comum.plano_cfg(P).get("luz_trocada") else (AZ, RX)         # cor contrastante com a roupa de cada um
+    bg += sobe(200, e, 2.1, 190, .36, 330) + sobe(1720, d, 2.1, 190, .36, 330)
     bg += sobe(960, (104, 80, 250), 1.0, 300, .22, 330)                           # os dois tons misturam-se ao centro
     bg = 1 - np.exp(-1.35 * bg)                                                    # sem zonas queimadas
     bg += np.random.default_rng(3).normal(0, 1.1 / 255, (h, w, 1)).astype(np.float32)   # grão leve: evita faixas no degradê
@@ -79,7 +82,9 @@ if CHAO: BGS = cenario_luz_chao(STW, STH)
 BGsrc = BGS[PADY:, PADX:PADX + SW]
 VIG = None
 yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
-MESA = np.clip((yy - (799 + 10 * xx / SW) + 3) / 6, 0, 1)[..., None]   # a mesa branca fica do vídeo original
+CFG = comum.plano_cfg(P)
+LM = CFG.get("mesa", [[0, 799], [SW, 809]])                       # linha de trás da mesa: pontos (x, y) na gravação
+MESA = np.clip((yy - np.interp(xx, [q[0] for q in LM], [q[1] for q in LM]) + 3) / 6, 0, 1)[..., None]   # a mesa branca fica do vídeo original
 BGV = fundo(1080, 1920, 0, 0, ()) if K == "v" else None
 
 # ---------- placa limpa da parede (mediana dos píxeis sem pessoa), em cache ----------
@@ -89,7 +94,7 @@ if not os.path.exists(pl_path):
     def ler(src, pix, ch):
         r = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-vf", f"fps=0.5,scale={hw}:{hh}", "-f", "rawvideo", "-pix_fmt", pix, "-"], capture_output=True).stdout
         return np.frombuffer(r, np.uint8).reshape(-1, hh, hw, ch)
-    V = ler(f"{P}/skallavideo.MOV", "rgb24", 3); A = ler(f"{C}/alfa_v01.mkv", "gray", 1)[..., 0]; n = min(len(V), len(A))
+    V = ler(comum.video(P), "rgb24", 3); A = ler(comum.alfa(P), "gray", 1)[..., 0]; n = min(len(V), len(A))
     livre = np.stack([cv2.dilate(A[i], np.ones((25, 25), np.uint8)) < 6 for i in range(n)])
     Vf = np.where(livre[..., None], V[:n].astype(np.float32), np.nan)
     med = np.nanmedian(Vf, axis=0); buraco = np.isnan(med[..., 0])
@@ -106,7 +111,7 @@ def leitor(src, pix):
     f = f"select='{sel}',setpts=N/{FPS}/TB,format={pix}"
     if N0: f += f",trim=start_frame={N0},setpts=PTS-STARTPTS"
     return subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", f, "-fps_mode", "passthrough", "-f", "rawvideo", "-"], stdout=subprocess.PIPE, bufsize=10 ** 8)
-pv = leitor(f"{P}/skallavideo.MOV", "rgb24"); pa = leitor(f"{C}/alfa_v01.mkv", "gray")
+pv = leitor(comum.video(P), "rgb24"); pa = leitor(comum.alfa(P), "gray")
 FB, AB = SW * SH * 3, SW * SH
 
 # ---------- luz e cor da gravação ----------
@@ -186,7 +191,7 @@ def imagem_legenda(l):
     if img.shape[1] > maxw: img = cv2.resize(img, (maxw, int(img.shape[0] * maxw / img.shape[1])), interpolation=cv2.INTER_AREA)
     return img
 LEG = [(l, imagem_legenda(l)) for l in legs]
-SOBRE = [(j["inicio_saida"], j["inicio_saida"] + j["dur"]) for j in jobs if plano[j["id"]]["tipo"] == "sobreposicao"]
+SOBRE = [(j["inicio_saida"], j["inicio_saida"] + j["dur"]) for j in jobs if not j.get("zona") and plano[j["id"]]["tipo"] == "sobreposicao"]
 def origem(t):
     acc = 0
     for c in edl:
@@ -275,6 +280,10 @@ for n in range(N0, N):
                     if o.ndim == 2: o = cv2.cvtColor(o, cv2.COLOR_GRAY2BGR)
                     if o.shape[2] == 3: o = np.dstack([o, np.full(o.shape[:2], 255, o.dtype)])
                     o = o[..., [2, 1, 0, 3]].astype(np.float32) / 255
+                    if j.get("zona"):               # ao lado de quem fala, por trás das pessoas (as mãos passam à frente)
+                        pess = np.zeros((STH, STW), np.float32); pess[PADY:, PADX:PADX + SW] = np.maximum(np.clip((cv2.GaussianBlur(al[..., 0], (0, 0), 1) - .35) / .5, 0, 1), MESA[..., 0])
+                        pw = cv2.warpAffine(pess, M, (OW, OH), flags=cv2.INTER_LINEAR)[..., None]; com = fr.copy(); cola(com, o, 0, 0)
+                        fr = fr * pw + com * (1 - pw); continue
                     cola(fr, o, int(round(dx)) if (K == "h" and plano[j["id"]]["tipo"] == "sobreposicao") else 0, 0)
     for l, img in ([] if LIMPO else LEG):
         if l["ini"] <= t < l["fim"]:
