@@ -13,7 +13,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 P, K, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 RASC = "--rascunho" in sys.argv
 SEM_LEDS = "--sem-leds" in sys.argv      # cenário sem os tubos de luz laterais
-LIMPO = "--limpo" in sys.argv            # só o cenário: plano aberto fixo, sem animações nem legendas
+LIMPO = "--limpo" in sys.argv
+PROF = "--profundo" in sys.argv          # cenário com profundidade: fundo desfocado (bokeh), paralaxe, sombra e luz de contorno            # só o cenário: plano aberto fixo, sem animações nem legendas
 ATE = float(sys.argv[sys.argv.index("--ate") + 1]) if "--ate" in sys.argv else None
 DE = float(sys.argv[sys.argv.index("--de") + 1]) if "--de" in sys.argv else 0.0
 C = f"{P}/_CLAUDE"; FPS = 30; SW, SH = 1920, 1080
@@ -43,7 +44,25 @@ def fundo(w, h, ox, oy, leds):
         bg += tubo[..., None] * np.array([215, 200, 255], np.float32) / 255 * .75 + halo[..., None] * np.array([139, 92, 246], np.float32) / 255
     return np.clip(bg, 0, 1)
 BGS = fundo(STW, STH, PADX, PADY, () if SEM_LEDS else (175, 1745))
+def cenario_profundo(w, h):
+    """estúdio fora de foco: brilho roxo, luzes ao longe desfocadas (bokeh), névoa junto à mesa"""
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32); x -= PADX; y -= PADY
+    bg = np.zeros((h, w, 3), np.float32) + (np.array([13, 10, 24]) + (y / SH).clip(0, 1)[..., None] * np.array([6, 4, 12])) / 255
+    def glow(cx, cy, r, c, a): return np.exp(-(((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r)))[..., None] * np.array(c, np.float32) / 255 * a
+    bg += glow(SW * .5, SH * .42, SW * .33, (139, 92, 246), .26) + glow(SW * .08, SH * .1, SW * .25, (91, 60, 200), .18) + glow(SW * .95, SH * .15, SW * .25, (91, 60, 200), .18)
+    rng = np.random.default_rng(7); bok = np.zeros_like(bg)
+    cores = [(139, 92, 246)] * 5 + [(196, 181, 253)] * 3 + [(255, 214, 170)] * 1
+    for _ in range(38):
+        cx, cy = rng.uniform(-PADX, SW + PADX), rng.uniform(SH * .05, SH * .6); r = rng.uniform(10, 38)
+        c = np.array(cores[rng.integers(len(cores))], np.float32) / 255 * rng.uniform(.07, .2)
+        disc = np.zeros((h, w), np.float32); cv2.circle(disc, (int(cx + PADX), int(cy + PADY)), int(r), 1.0, -1, cv2.LINE_AA)
+        bok += disc[..., None] * c
+    bok = cv2.GaussianBlur(bok, (0, 0), 6); bg = 1 - (1 - bg) * (1 - bok)
+    bg += glow(SW * .5, SH * .8, SW * .6, (120, 90, 200), .10)                     # névoa junto à mesa
+    return np.clip(cv2.GaussianBlur(bg, (0, 0), 2), 0, 1)
+if PROF: BGS = cenario_profundo(STW, STH)
 BGsrc = BGS[PADY:, PADX:PADX + SW]
+VIG = None
 yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
 MESA = np.clip((yy - (799 + 10 * xx / SW) + 3) / 6, 0, 1)[..., None]   # a mesa branca fica do vídeo original
 BGV = fundo(1080, 1920, 0, 0, ()) if K == "v" else None
@@ -90,6 +109,10 @@ def compor(im, al):
     A = np.maximum(a, MESA)
     out = fg * A + BGsrc * (1 - A)
     ST = BGS.copy(); ST[PADY:, PADX:PADX + SW] = np.clip(out, 0, 1)
+    if PROF:                                     # camadas separadas para a paralaxe
+        global PF, PA
+        PF = np.zeros((STH, STW, 3), np.float32); PA = np.zeros((STH, STW, 1), np.float32)
+        PF[PADY:, PADX:PADX + SW] = np.clip(fg, 0, 1) * A; PA[PADY:, PADX:PADX + SW] = A
     return ST
 
 # ---------- câmara ----------
@@ -187,11 +210,29 @@ for n in range(N0, N):
         sys.exit(f"ERRO: a leitura da gravação parou no fotograma {n} (falta de memória?) — não entregar este vídeo")
     (x0, y0, cw, ch, dx), tipo = camara(t)
     if LIMPO: x0, y0, cw, ch, dx, tipo = 0.0, 0.0, float(SW), float(SH), 0, "aberto_h"
+    if LIMPO and PROF:                           # aproximação lenta para se ver a paralaxe
+        e = ease((t - DE) / max(.1, (N - N0) / FPS)); z = 1 + .09 * e; cw, ch = SW / z, SH / z; x0 = (SW - cw) / 2 + 40 * e; y0 = 0.0
     if tipo == "aberto" and K == "v":
         fr = BGV.copy(); fr[560:1168] = cv2.resize(ST[PADY:, PADX:PADX + SW], (1080, 608), interpolation=cv2.INTER_AREA)
     else:
         s = OW / cw; M = np.array([[s, 0, -(x0 + PADX) * s], [0, s, -(y0 + PADY) * s]], np.float32)
-        fr = cv2.warpAffine(ST, M, (OW, OH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        if not PROF: fr = cv2.warpAffine(ST, M, (OW, OH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        else:
+            # fundo mexe-se 40% do que a câmara mexe (está "longe"); pessoas mexem-se 100%
+            z = SW / cw; zb = 1 + (z - 1) * .4; cwb, chb = SW / zb, SH / zb
+            c0x, c0y = PADX + SW / 2, PADY + SH / 2; cx, cy = x0 + PADX + cw / 2, y0 + PADY + ch / 2
+            bx, by = c0x + (cx - c0x) * .4 - cwb / 2, c0y + (cy - c0y) * .4 - chb / 2; sb = OW / cwb
+            Mb = np.array([[sb, 0, -bx * sb], [0, sb, -by * sb]], np.float32)
+            bgw = cv2.warpAffine(BGS, Mb, (OW, OH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            pw = cv2.warpAffine(PF, M, (OW, OH), flags=cv2.INTER_CUBIC); aw = cv2.warpAffine(PA, M, (OW, OH), flags=cv2.INTER_CUBIC)[..., None].clip(0, 1)
+            som = cv2.GaussianBlur(np.roll(aw[..., 0], (16, 22), (0, 1)), (0, 0), 26)[..., None]      # sombra suave no fundo
+            bgw = bgw * (1 - .5 * som)
+            rim = np.clip(aw - cv2.GaussianBlur(aw, (0, 0), 4)[..., None], 0, 1)
+            rim[int(OH * .7):] = 0                                                               # luz de contorno só em cima
+            fr = pw + bgw * (1 - aw) + cv2.GaussianBlur(rim, (0, 0), 1.5)[..., None] * np.array([200, 180, 255], np.float32) / 255 * .22
+            if VIG is None:
+                yv, xv = np.mgrid[0:OH, 0:OW].astype(np.float32); VIG = (1 - .28 * (((xv / OW - .5) * 1.6) ** 2 + ((yv / OH - .5) * 1.4) ** 2)).clip(.6, 1)[..., None]
+            fr = np.clip(fr, 0, 1) * VIG
     # animações (as do meio mudam de lado no grande plano)
     for j in ([] if LIMPO else jobs):
         f = int(round((t - j["inicio_saida"]) * FPS))
