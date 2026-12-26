@@ -1,0 +1,66 @@
+<!doctype html><meta charset=utf8><body><script src=gsap.min.js></script><script src=w2.js></script><script src=lib.js></script><script>
+// marcador de hora
+g('hud',R(90,250,430,84,42,'#1d1a28',B)+`<circle id=hd cx=134 cy=292 r=11 fill="${P}"/>`,1);tl.fromTo('#hud',{opacity:0,y:-30},{opacity:1,y:0,duration:.35},.05);
+const H=[['SÁBADO','23:47',0,a0(5)],['DOMINGO','00:10',a0(5),a0(6)],['DOMINGO','10:00',a0(6),a0(8)],['UM MÊS DEPOIS','',a0(8)+99,0],['SÁBADO','23:47',a0(11),z1(12)+.4]];
+H.forEach(([d,h,a,b],i)=>{if(a>90)return;g('h'+i,T(164,306,36,d,Q,600)+T(490,308,42,h,X,700,'end'));tl.fromTo('#h'+i,{opacity:0,y:18},{opacity:1,y:0,duration:.25},Math.max(.05,a-.05)).to('#h'+i,{opacity:0,y:-18,duration:.18},b-.2);if(i)ev('tick',a)});
+tl.to('#hud',{opacity:0,duration:.2},a0(8)-.2).to('#hud',{opacity:1,duration:.2},a0(11)-.1).to('#hud',{opacity:0,duration:.2},z1(12)+.4);
+// palco
+const PS=[['voz','Ana',190],['guitarra','Rui',405],['bateria','Tiago',620],['teclado','Sara',835]];
+const palco=p=>`<path d="M90 1330H940L1010 1430H20Z" fill="#1a1528" stroke="${B}" stroke-width=3 />`+PS.map(([n,q,x],i)=>`<path class=${p}l d="M${x} 800L${x-105} 1370H${x+105}Z" fill="${P}" opacity=.10 /><ellipse cx=${x} cy=1370 rx=95 ry=20 fill="${P}" opacity=.22 /><g id=${p}v${i} opacity=0><circle cx=${x} cy=1190 r=84 stroke="#6b6485" stroke-width=4 stroke-dasharray="13 13"/>${T(x,1214,76,'?',L,700,'middle')}</g><g id=${p}${i}><circle cx=${x} cy=1190 r=88 fill="#2a2146" stroke="${P}" stroke-width=4 />${ic(n,x,1190,.95)}</g>`).join('');
+const cai=(p,i,at)=>{const x=PS[i][2];tl.to(`#${p}${i}`,{rotation:16,svgOrigin:`${x} 1190`,duration:.16},at).to(`#${p}${i}`,{y:620,rotation:75,opacity:0,duration:.6,ease:'power2.in'},at+.17).to(`#${p}v${i}`,{opacity:1,duration:.25},at+.35);ev('erro',at)};
+// 0
+txt(400,w(0,8)-.04,104,[[['Sábado,',.1,'b']],[['23h47',w(0,1),'k'],['da',w(0,6)],['noite.',w(0,7)]]]);
+txt(400,a0(1),88,[[['A',w(0,8)],['Marta',w(0,9),'b'],['acaba',w(0,10)]],[['de',w(0,11)],['perder',w(0,12)],['o',w(0,13)]],[['baterista.',w(0,14),'k']]]);
+g('p1',palco('pa'));IN('#p1',.15);cai('pa',2,w(0,12)+.1);OUT('#p1',a0(1));
+// 1
+txt(400,a0(2),88,[[['O',w(1,0)],['culto',w(1,1),'b'],['é',w(1,2)],['às',w(1,3)],['dez.',w(1,4),'k']],[['E',w(1,5)],['é',w(1,6)],['ela',w(1,7),'b'],['quem',w(1,8)]],[['faz',w(1,9)],['a',w(1,10)],['escala.',w(1,11)]]]);
+const marta=(y,k=1,dorme)=>`<g transform="translate(515 ${y}) scale(${k})"><path d="M-190 250C-190 120 -100 90 0 90C100 90 190 120 190 250" fill="#2a2146" stroke="${P}" stroke-width=7 /><circle cy=-20 r=112 fill="#1d1a28" stroke="${X}" stroke-width=7 /><circle cx=0 cy=-150 r=42 fill="${P}"/><path d="M-112 -28C-100 -130 100 -130 112 -28C60 -40 20 -70 0 -92C-20 -70 -60 -40 -112 -28Z" fill="${P}"/>${dorme?'':`<circle cx=-40 cy=0 r=10 fill="${X}"/><circle cx=40 cy=0 r=10 fill="${X}"/><path d="M-26 48Q0 34 26 48" stroke="${X}" stroke-width=7 />`}</g>`;
+g('ma',marta(1060)+T(515,1370,48,'Marta',X,700,'middle')+Array.from({length:10},(_,i)=>`<rect class=hr x=${150+i*74} y=1410 width=62 height=26 rx=13 fill="${P}"/>`).join('')+T(515,1492,34,'faltam 10 horas',Q,500,'middle'));IN('#ma',a0(1)-.05);
+tl.fromTo('.hr',{opacity:.2},{opacity:1,duration:.12,stagger:.07},w(1,1));OUT('#ma',a0(2));
+// 2 e 3
+txt(400,a0(3),88,[[['Escreve',w(2,0)],['no',w(2,1)],['grupo:',w(2,2),'b']],[['alguém',w(2,3)],['pode',w(2,4)],['tocar?',w(2,5),'k']]]);
+txt(400,a0(4),88,[[['23',w(3,0),'b'],['pessoas',w(3,3)],['viram.',w(3,4)]],[['Ninguém',w(3,5)]],[['respondeu.',w(3,6),'k']]]);
+g('ch',R(130,850,770,560,44)+`<path d="M130 960H900" stroke="${B}" stroke-width=3 /><circle cx=200 cy=905 r=30 fill="${P}"/>`+T(200,918,34,'L',X,700,'middle')+T(250,918,40,'Equipa de Louvor',X,600)+`<g id=msg>${R(270,1010,590,170,34,'#4c2f9c','none')}${T(310,1080,44,'Alguém pode tocar',X,500)}${T(310,1136,44,'bateria amanhã?',X,500)}${T(826,1158,26,'23:49',L,400,'end')}</g><g id=vi opacity=0><path d="M230 1300Q290 1240 350 1300Q290 1360 230 1300Z" stroke="${X}" stroke-width=6 /><circle cx=290 cy=1300 r=16 fill="${L}"/><text id=vn x=380 y=1318 font-size=52 font-weight=700 fill="${X}">0</text></g><g id=re opacity=0>${T(840,1318,46,'0 respostas',Q,600,'end')}</g>`);
+IN('#ch',a0(2)-.05);POP('#msg',w(2,3),'860 1180');tl.to('#vi',{opacity:1,duration:.2},a0(3));const vn={v:0};tl.to(vn,{v:23,duration:1,ease:'power1.inOut',onUpdate:()=>document.getElementById('vn').textContent=Math.round(vn.v)},a0(3));for(let i=0;i<7;i++)ev('tick',a0(3)+i*.14);tl.to('#re',{opacity:1,duration:.25},w(3,5));OUT('#ch',a0(4));
+// 4
+txt(400,a0(5),88,[[['Será',w(4,0)],['que',w(4,1)],['ela',w(4,2)],['encontra',w(4,3)]],[['alguém',w(4,4),'b']],[['a',w(4,5),'k'],['tempo?',w(4,6),'k']]]);
+const cq=2*Math.PI*230;g('qq',`<circle cx=515 cy=1130 r=230 stroke="#2a2638" stroke-width=16 /><circle id=qa cx=515 cy=1130 r=230 stroke="${P}" stroke-width=16 transform="rotate(-90 515 1130)" stroke-dasharray="${cq}" stroke-dashoffset="${cq}"/><g id=qs><text x=515 y=1230 font-size=330 fill="${L}" text-anchor=middle font-family=S font-style=italic>?</text></g>`);
+IN('#qq',a0(4)-.05);tl.to('#qa',{strokeDashoffset:0,duration:a0(5)-a0(4)-.2,ease:'none'},a0(4));POP('#qs',a0(4)+.15,'515 1130');for(let q=a0(4)+.3;q<a0(5)-.2;q+=.33)ev('tick',q);OUT('#qq',a0(5));
+// 5
+txt(400,w(5,3)-.03,88,[[['Meia-noite',w(5,0),'b']],[['e',w(5,1)],['dez.',w(5,2),'k']]]);
+txt(400,a0(6),88,[[['O',w(5,3)],['telemóvel',w(5,4)],['toca.',w(5,5)]],[['É',w(5,6)],['o',w(5,7)],['Tiago:',w(5,8),'b']],[['ele',w(5,10),'k'],['pode!',w(5,11),'k']]]);
+const tel=(h)=>`${R(330,820,370,640,60,'#100e18',X,7)}<rect x=455 y=848 width=120 height=24 rx=12 fill="#2a2638"/>${h}`;
+g('te',tel(T(515,980,84,'00:10',X,300,'middle')));IN('#te',a0(5)-.05);tl.to('#te',{x:7,rotation:1.2,svgOrigin:'515 1140',duration:.045,yoyo:true,repeat:15},w(5,4));ev('sino',w(5,4));ev('sino',w(5,4)+.35);
+g('tm',R(190,1080,650,170,40,'#2a2146',P,4)+`<circle cx=276 cy=1165 r=46 fill="${P}"/>`+T(276,1183,50,'T',X,700,'middle')+T(346,1150,40,'Tiago',L,600)+T(346,1206,46,'Eu posso tocar!',X,700));POP('#tm',w(5,8),'515 1165','sino');OUT(['#te','#tm'],a0(6));
+// 6 e 7
+txt(400,w(6,4)-.03,88,[[['Domingo,',w(6,0),'b']],[['dez',w(6,1),'k'],['da',w(6,2)],['manhã.',w(6,3)]]]);
+txt(400,a0(7),88,[[['A',w(6,4)],['Marta',w(6,5),'b'],['tem',w(6,6)]],[['baterista.',w(6,7),'k']]]);
+txt(400,a0(8),84,[[['Mas',w(7,0)],['não',w(7,1),'b'],['tem',w(7,2)]],[['guitarrista.',w(7,3),'k']],[['O',w(7,4)],['Rui',w(7,5),'b'],['não',w(7,6)],['sabia.',w(7,7)]]]);
+g('p2',palco('pb'));IN('#p2',a0(6)-.05);tl.set('#pb2',{opacity:0},0);tl.set('#pbv2',{opacity:1},0).to('#pbv2',{opacity:0,duration:.1},w(6,7));POP('#pb2',w(6,7),'620 1190','sino');cai('pb',1,w(7,1));
+g('ru',R(200,850,420,112,36,'#1d1a28',L,4)+T(410,922,46,'Hoje? Eu?!',X,700,'middle')+`<path d="M390 962L405 1000L440 962" fill="#1d1a28" stroke="${L}" stroke-width=4 />`);POP('#ru',w(7,6),'410 960');OUT(['#p2','#ru'],a0(8));
+// 8
+txt(330,a0(9),88,[[['O',w(8,0)],['problema',w(8,1),'b'],['nunca',w(8,2)]],[['foi',w(8,3)],['o',w(8,4)],['baterista.',w(8,5)]],[['Era',w(8,6),'k'],['a',w(8,7),'k'],['escala.',w(8,8),'k']]]);
+g('pp',`<g transform="rotate(-4 515 1140)">${R(210,850,610,580,18,'#1d1a28',Q,4)}${[0,1,2,3,4].map(i=>`<path d="M210 ${950+i*96}H820" stroke="${B}" stroke-width=3 />`).join('')}<path d="M415 850V1430M617 850V1430" stroke="${B}" stroke-width=3 />${[['Rui?',300,1012],['Ana',500,1012],['???',710,1012],['Tiago',300,1108],['Rui',500,1108],['Ana',710,1204],['quem?',500,1300],['Sara',300,1300],['?',710,1396]].map(([a,x,y])=>T(x,y,40,a,Q,500,'middle')).join('')}<path id=rk d="M240 990L380 1020M250 1030L370 980M430 1090L600 1120M640 1180L790 1220M650 1225L780 1175M430 1270C480 1330 560 1240 610 1320M260 1370C360 1330 420 1420 560 1370S740 1330 800 1290" stroke="${P}" stroke-width=10 stroke-dasharray=1700 stroke-dashoffset=1700 /></g>`);
+IN('#pp',a0(8)-.05);tl.to('#rk',{strokeDashoffset:0,duration:1.1,ease:'power1.inOut'},w(8,6)-.3);for(let i=0;i<8;i++)ev('tecla',w(8,6)-.25+i*.12);OUT('#pp',a0(9));
+// 9
+const F2=[['Voz','Ana'],['Guitarra','Rui'],['Bateria','Tiago'],['Teclado','Sara']];
+txt(300,w(9,8)-.05,88,[[['No',w(9,0)],['mês',w(9,1)],['seguinte,',w(9,2)]],[['a',w(9,3)],['Marta',w(9,4),'b'],['usou',w(9,5)]],[['o',w(9,6)],['Skalla.',w(9,7),'k']]]);
+txt(300,a0(10),88,[[['A',w(9,8)],['IA',w(9,9),'b'],['propôs,',w(9,11),'k']],[['ela',w(9,12)],['aprovou.',w(9,13),'k']]]);
+g('es',escala('x',F2)+botao('bt'));IN('#es',a0(9)-.05);enche('x',w(9,8),w(9,11)+.1);tl.fromTo('#bt',{opacity:0},{opacity:1,duration:.25},w(9,11)+.2);clica('bt',w(9,13));OUT('#es',a0(10)+.18);
+// 10
+txt(300,a0(11),86,[[['Cada',w(10,1)],['um',w(10,2)],['recebeu',w(10,3)]],[['a',w(10,4)],['sua',w(10,5)],['no',w(10,6)]],[['WhatsApp.',w(10,7),'k']]]);
+[['Rui','Guitarra'],['Tiago','Bateria']].forEach(([n,f],i)=>{const y=830+i*210;zap('z'+i,y,n,'Domingo, 10h · '+f);zin('z'+i,y,a0(10)+.25+i*.4);OUT('#z'+i,a0(11))});
+g('le',R(130,1250,770,150,40,'#2a2146',P,4)+ic('sino',218,1325,.75,L,7)+T(296,1342,46,'Lembrete enviado',X,700));POP('#le',w(10,9),'515 1325','sino');OUT('#le',a0(11));
+// 11
+txt(400,w(11,8)-.03,88,[[['Sábado,',w(11,0),'b'],['outra',w(11,0)+.12],['vez.',w(11,0)+.24]],[['23h47',w(11,1),'k']]]);
+txt(400,a0(12),88,[[['O',w(11,8)],['telemóvel',w(11,9),'b']],[['não',w(11,10),'k'],['toca.',w(11,11),'k']]]);
+g('t2',tel(T(515,980,84,'23:47',X,300,'middle')+T(515,1040,32,'sem notificações',Q,500,'middle')));IN('#t2',a0(11)-.05);OUT('#t2',a0(12));
+// 12
+txt(400,a0(13),88,[[['A',w(12,0)],['Marta',w(12,1),'b'],['já',w(12,2)],['está',w(12,3)]],[['a',w(12,4),'k'],['dormir.',w(12,5),'k']]]);
+g('lu',lua(1130));IN('#lu',a0(12)-.1,160);tl.fromTo('.es',{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.4,stagger:.08,ease:'back.out(2)'},a0(12)+.3);ev('brilho',a0(12)+.5);
+g('zz',[['z',560,1130,70],['z',620,1070,96],['Z',700,990,130]].map(([a,x,y,k])=>`<text class=zs x=${x} y=${y} font-size=${k} font-weight=700 fill="${X}">${a}</text>`).join(''),1);tl.fromTo('.zs',{opacity:0,y:20},{opacity:1,y:0,duration:.35,stagger:.22},w(12,5));OUT(['#lu','#zz'],a0(13));
+// 13
+txt(560,w(13,8)-.02,96,[[['E',w(13,0)],['na',w(13,1)],['sua',w(13,2),'b'],['igreja,',w(13,3),'b']],[['como',w(13,4)],['acaba',w(13,5)]],[['esta',w(13,6),'k'],['história?',w(13,7),'k']]]);
+g('fi',logo+`<g id=f1><text x=515 y=960 font-size=150 text-anchor=middle fill="${L}" font-family=S font-style=italic>30 dias grátis</text></g><g id=f3>${R(265,1080,500,130,65,P,'none')}${T(515,1164,58,'Link na bio',X,700,'middle')}</g>`,1);
+POP('#lo',w(13,8)-.05,'515 640','whoosh');POP('#f1',w(13,9),'515 920');POP('#f3',w(13,12),'515 1145');tl.to('#f3',{scale:1.05,duration:.22,yoyo:true,repeat:3},z1(13)+.1);
+fim();</script>

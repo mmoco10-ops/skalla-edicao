@@ -1,0 +1,5 @@
+const{chromium}=require('playwright'),fs=require('fs');const [,,v,mode,...a]=process.argv;(async()=>{const b=await chromium.launch();const dir='fr_'+v;fs.mkdirSync(dir,{recursive:true});
+const DUR=JSON.parse(fs.readFileSync(v+'.json')).dur,N=mode=='all'?4:2,n=Math.round(DUR*30);const fr=mode=='all'?[...Array(n).keys()]:a.map(x=>Math.round(x*30));
+await Promise.all([...Array(N).keys()].map(async i=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERRO',e.message));await p.goto('file://'+__dirname+'/'+v+'.html');await p.waitForFunction(()=>window.ready,null,{timeout:8000});await p.evaluate(()=>Promise.all([400,500,600,700,800].map(q=>document.fonts.load(q+' 40px O')).concat(document.fonts.load('italic 40px S'))));
+if(i==0)fs.writeFileSync('ev_'+v+'.json',JSON.stringify(await p.evaluate(()=>EV)));
+for(let k=i;k<fr.length;k+=N){await p.evaluate(t=>seek(t),fr[k]/30);await p.screenshot({path:(mode=='all'?dir+'/f':dir+'/c')+String(mode=='all'?fr[k]:k).padStart(4,'0')+'.jpg',type:'jpeg',quality:mode=='all'?96:80})}}));await b.close()})()

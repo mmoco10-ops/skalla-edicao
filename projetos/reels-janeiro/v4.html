@@ -1,0 +1,63 @@
+<!doctype html><meta charset=utf8><style>
+.H{position:absolute;left:60px;width:910px;text-align:center;top:290px;opacity:0;line-height:1.02;letter-spacing:-.025em}.H u{display:block;text-decoration:none;font-size:62px;font-weight:600}.H b{display:block;font-size:112px;font-weight:800;color:#c4b5fd;text-shadow:0 0 44px rgba(139,92,246,.8)}
+</style><body><script src=gsap.min.js></script><script src=w4.js></script><script src=lib.js></script><script>
+legendas();
+const head=(u,h,a,b,z)=>{const d=document.createElement('div');d.className='H';d.innerHTML=(u?`<u>${u}</u>`:'')+`<b ${z?`style="font-size:${z}px"`:''}>${h}</b>`;t.append(d);tl.fromTo(d,{opacity:0,y:50,scale:.8},{opacity:1,y:0,scale:1,duration:.34,ease:'back.out(1.7)'},Math.max(.02,a-.05)).to(d,{opacity:0,y:-40,duration:.2},b-.22);ev('pop',a)};
+// linha de progresso com 3 marcas
+g('ln',`<path d="M130 1450H900" stroke="${B}" stroke-width=5 /><path id=lp d="M130 1450H900" stroke="${P}" stroke-width=7 stroke-dasharray=770 stroke-dashoffset=770 /><circle id=lb cx=130 cy=1450 r=13 fill="${X}"/>`,1);tl.to('#lp',{strokeDashoffset:0,duration:D-.4,ease:'none'},0).to('#lb',{attr:{cx:900},duration:D-.4,ease:'none'},0);
+// multidão: 23 pessoas em 4 filas
+const PP=[];[[5,900,.72],[6,985,.84],[6,1085,.98],[6,1200,1.14]].forEach(([n,y,k])=>{for(let i=0;i<n;i++)PP.push([515+(i-(n-1)/2)*142*k,y,k])});
+const pes=(i,c1,c2)=>`<circle cy=-58 r=34 fill="url(#${c1})"/><path d="M-48 62C-52 0 -34 -18 0 -18C34 -18 52 0 48 62Z" fill="url(#${c1})"/>`;
+s.insertAdjacentHTML('afterbegin',`<defs><radialGradient id=ga cx=.35 cy=.25><stop offset=0 stop-color="#6a5a9c"/><stop offset=1 stop-color="#241d3b"/></radialGradient><radialGradient id=gb cx=.35 cy=.25><stop offset=0 stop-color="#efe7ff"/><stop offset=1 stop-color="${P}"/></radialGradient></defs>`);
+const RUI=14;
+g('mu',PP.map(([x,y,k],i)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class=pe id=pe${i}>${pes(i,'ga')}</g><g id=pq${i} class=pq opacity=0><text y=-108 font-size=52 font-weight=700 fill="${L}" text-anchor=middle>?</text></g></g>`).join(''));
+const foco=(a,b)=>{const [x,y,k]=PP[RUI];return x};
+// 0
+head('Pedir ajuda no grupo','e receber resposta',0,a0(1),100);
+const bal=(id,y,h,f='#4c2f9c')=>g(id,R(170,y,690,190,40,f,'none')+`<path d="M800 ${y+180}L860 ${y+235}L${840} ${y+150}Z" fill="${f}"/>`+h);
+bal('b0',760,T(515,872,56,'Quem pode servir?',X,700,'middle'));POP('#b0',.15,'515 850');
+g('r0',[0,1,2].map(i=>R(170,1040+i*118,430,92,34,'#1d1a28',G,3)+T(215,1099+i*118,42,['Eu posso!','Conta comigo!','Eu também!'][i],X,600)).map((h,i)=>`<g class=rs>${h}</g>`).join(''),1);
+document.querySelectorAll('.rs').forEach((e,i)=>POP(e,w(0,10)+i*.22,null,'sino'));OUT(['#b0','#r0'],a0(1));
+// 1
+head('A mensagem que','quase todos enviam',a0(1)+.02,a0(2),92);
+g('ch',R(130,640,770,560,44)+`<path d="M130 750H900" stroke="${B}" stroke-width=3 /><circle cx=200 cy=695 r=30 fill="${P}"/>`+T(200,708,34,'L',X,700,'middle')+T(250,708,40,'Equipa de Louvor',X,600)+`<g id=mg>${R(250,810,610,170,34,'#4c2f9c','none')}${T(290,880,46,'Quem pode servir',X,500)}${T(290,938,46,'no domingo?',X,500)}</g><g id=vi opacity=0><path d="M230 1090Q290 1030 350 1090Q290 1150 230 1090Z" stroke="${X}" stroke-width=6 /><circle cx=290 cy=1090 r=16 fill="${L}"/><text id=vn x=380 y=1108 font-size=52 font-weight=700 fill="${X}">0</text>${T(480,1106,42,'visto',Q,500)}</g>`);
+IN('#ch',a0(1));POP('#mg',w(1,7),'860 980');tl.to('#vi',{opacity:1,duration:.2},z1(1));const vn={v:0};tl.to(vn,{v:23,duration:.9,ease:'none',onUpdate:()=>document.getElementById('vn').textContent=Math.round(vn.v)},z1(1));OUT('#ch',a0(2)+.75);for(let i=0;i<6;i++)ev('tick',z1(1)+i*.15);
+// 2 multidão
+head('23 pessoas leram','ninguém responde',a0(2)+.02,a0(3),104);
+IN('#mu',a0(2)+.55,140);tl.fromTo('.pe',{scale:0,transformOrigin:'50% 100%'},{scale:1,duration:.3,stagger:.02,ease:'back.out(1.6)'},a0(2)+.6);
+document.querySelectorAll('.pq').forEach((e,i)=>{const a=w(2,6)+((i*7)%23)*.05;tl.fromTo(e,{opacity:0,y:18},{opacity:1,y:0,duration:.2},a);if(i%3==0)ev('tick',a)});
+tl.to('.pe',{rotation:i=>i%2?9:-9,transformOrigin:'50% 100%',duration:.4,stagger:.015,ease:'power2.inOut'},w(2,8));
+// 3
+head('Uma mensagem melhor?','certo?',a0(3)+.02,a0(4),150);tl.to('.pq',{opacity:0,duration:.25},a0(4)-.3).to('.pe',{rotation:0,duration:.35},a0(4)-.3);tl.to('#mu',{opacity:.28,duration:.3},a0(3)).to('#mu',{opacity:1,duration:.3},a0(4)+.4);
+bal('b3',900,T(515,1012,46,'',X,700,'middle')+`<text id=b3t x=215 y=1012 font-size=44 font-weight=600 fill="${X}"></text>`);POP('#b3',a0(3)+.05,'515 990');const msg='Malta, por favor, quem pode?',mt={v:0};tl.to(mt,{v:msg.length,duration:z1(3)-a0(3)-.2,ease:'none',onUpdate:()=>document.getElementById('b3t').textContent=msg.slice(0,Math.round(mt.v))},a0(3)+.15);for(let q=a0(3)+.2;q<z1(3)-.1;q+=.13)ev('tecla',q);
+g('xb',`<path id=x1 d="M230 860L800 1130" stroke="${L}" stroke-width=18 stroke-dasharray=640 stroke-dashoffset=640 /><path id=x2 d="M800 860L230 1130" stroke="${L}" stroke-width=18 stroke-dasharray=640 stroke-dashoffset=640 />`,1);tl.to('#x1',{strokeDashoffset:0,duration:.18},w(4,0)).to('#x2',{strokeDashoffset:0,duration:.18},w(4,0)+.14);ev('erro',w(4,0));OUT(['#b3','#xb'],w(4,1)+.3);
+// 4
+head('Errado.','não pergunte ao grupo',a0(4),a0(5),86);
+// 5 foco no Rui
+head('Fale com','uma pessoa',a0(5)+.02,a0(6),132);
+{const [x,y,k]=PP[RUI];g('sp',`<path d="M${x} 560L${x-130} ${y+80}H${x+130}Z" fill="${P}" opacity=.28 /><ellipse cx=${x} cy=${y+74} rx=130 ry=26 fill="${P}" opacity=.5 /><g transform="translate(${x} ${y}) scale(${k*1.12})">${pes(0,'gb')}</g>`);
+tl.to('.pe',{opacity:.3,duration:.3},w(5,2));tl.set('#pe'+RUI,{opacity:0},w(5,2)+.02);tl.fromTo('#sp',{opacity:0},{opacity:1,duration:.2},w(5,2));ev('click',w(5,2));OUT(['#mu','#sp'],a0(6));}
+// 6-7 cartão com nome, função, hora
+head('Diga','três coisas',a0(6)+.02,a0(7),132);
+const CA=[['1','o nome','Rui'],['2','a função','Guitarra'],['3','a hora','Domingo, 10h']];
+g('tc',CA.map(([n,a,b],i)=>{const y=610+i*250;return `<g class=tr>${R(130,y,770,214,40,'#1d1a28',P,4)}<circle cx=232 cy=${y+107} r=58 fill="${P}"/>${T(232,y+126,56,n,X,800,'middle')}<g id=ta${i}>${T(330,y+128,62,a,X,700)}</g><g id=tb${i} opacity=0>${T(330,y+82,36,a,Q,500)}${T(330,y+154,68,b,L,800)}</g></g>`}).join(''),1);
+document.querySelectorAll('.tr').forEach((e,i)=>{POP(e,w(6,[0,2,5][i]));const b=w(7,[0,1,2][i]);tl.to('#ta'+i,{opacity:0,duration:.1},b-.05).to('#tb'+i,{opacity:1,duration:.15},b);ev('click',b)});
+head('Uma mensagem','que tem dono',a0(7)+.02,a0(8),112);OUT('#tc',a0(8));
+// 8
+head('Ninguém fica','à espera dos outros',a0(8)+.02,a0(9),96);
+[['Ana','Voz'],['Rui','Guitarra'],['Tiago','Bateria']].forEach(([n,f],i)=>{const y=650+i*215;zap('z'+i,y,n,'Domingo, 10h · '+f);zin('z'+i,y,a0(8)+.1+i*.35);OUT('#z'+i,a0(9))});
+// 9 trabalho: pilha de 30
+head('Com 30 pessoas','todos os meses?',a0(9)+.02,a0(10),112);
+g('mt',Array.from({length:30},(_,i)=>{const x=150+(i%5)*150,y=620+Math.floor(i/5)*128;return `<g class=mi>${R(x,y,134,108,24,'#1d1a28',B,3)}<circle cx=${x+36} cy=${y+54} r=18 fill="${P}" opacity=.8 /><path d="M${x+66} ${y+44}h46M${x+66} ${y+66}h30" stroke="${Q}" stroke-width=7 /></g>`}).join(''),1);
+tl.fromTo('.mi',{opacity:0,scale:.3,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.22,stagger:.055,ease:'back.out(1.6)'},a0(9)+.1);for(let i=0;i<15;i++)ev('tick',a0(9)+.12+i*.11);
+tl.to('#mt',{x:5,duration:.05,yoyo:true,repeat:9},w(9,9));tl.to('.mi',{x:i=>(2-i%5)*150,y:i=>(2.5-Math.floor(i/5))*128,scale:.2,opacity:0,duration:.35,stagger:.004,ease:'power3.in'},a0(10)-.45);
+// 10
+head('O Skalla','faz por si',a0(10)+.02,w(10,9)-.05,132);head('Cada um recebe','no WhatsApp',w(10,9),a0(11),120);
+g('es',`<g transform="translate(0 -210)">${escala('x',[['Voz','Ana'],['Guitarra','Rui'],['Bateria','Tiago'],['Teclado','Sara']])}</g>`);IN('#es',a0(10)+.05);enche('x',w(10,5),w(10,8));OUT('#es',w(10,9)+.15);
+[['Ana','Voz'],['Rui','Guitarra'],['Sara','Teclado']].forEach(([n,f],i)=>{const y=650+i*215;zap('y'+i,y,n,'Domingo, 10h · '+f);zin('y'+i,y,w(10,9)+.15+i*.3);OUT('#y'+i,a0(11))});
+// 11
+g('fi',`<g id=gu><path d="M455 600H575V790L515 740L455 790Z" fill="${P}" stroke="${L}" stroke-width=6 /></g><g id=lz><g transform="translate(0 330)">${logo}</g></g><g id=f1><text x=515 y=1235 font-size=112 text-anchor=middle fill="${L}" font-family=S font-style=italic>30 dias grátis</text></g><g id=f3>${R(265,1290,500,116,58,P,'none')}${T(515,1366,54,'Link na bio',X,700,'middle')}</g>`,1);
+head('Guarde','para a próxima escala',a0(11)+.02,D+1,84);POP('#gu',w(11,0),'515 700','click');POP('#lz',w(11,3),'515 1000','whoosh');POP('#f1',w(11,7),'515 1200');POP('#f3',w(11,8),'515 1348');tl.to('#f3',{scale:1.05,svgOrigin:'515 1348',duration:.24,yoyo:true,repeat:3},z1(11)+.1);
+[[1,a0(1)],[2,a0(3)],[3,w(4,0)]].forEach(([n,a])=>{const x=130+770*a/D;g('fl'+n,`<path d="M${x} 1450V1392" stroke="${L}" stroke-width=4 />`+R(x-2,1386,46,46,8,'#1d1a28',L,3)+T(x+21,1420,30,n,X,700,'middle'));tl.to('#fl'+n,{opacity:1,duration:.15},a);});
+tl.to(['#ln','#fl1','#fl2','#fl3'],{opacity:0,duration:.2},a0(11)-.1);
+fim();</script>
